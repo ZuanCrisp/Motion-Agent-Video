@@ -3,12 +3,12 @@
 Paste everything below the line into the instructions of a Custom GPT, a Gemini Gem, a Claude Project,
 or another agent. It fits the 8,000-character limit of Custom GPT instructions.
 
-For better results also upload these repo files as knowledge: `templates/index.json`,
-`skills/motionagentvideo/references/spec-schema.md`, `brief.md`, `revisions.md`, `template-library.md`,
+For better results also upload these files from `skills/motionagentvideo/` as knowledge: `templates/index.json`,
+`references/spec-schema.md`, `references/brief.md`, `references/revisions.md`, `references/template-library.md`,
 and a few `templates/<id>/spec.json` files.
 
-The agent answers with a spec JSON. Open `preview.html` from the repo, paste it, press Apply to watch it.
-For an MP4, run `node scripts/render.mjs spec.json` on your computer.
+The agent answers with a spec JSON. Open `skills/motionagentvideo/preview.html` from the repo, paste it, press Apply to watch it.
+For an MP4, run `node skills/motionagentvideo/scripts/render.mjs spec.json` on your computer.
 
 ---
 

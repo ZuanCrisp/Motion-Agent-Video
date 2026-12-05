@@ -3,11 +3,12 @@
   "owner": {
     "name": "ZuanCrisp"
   },
+  "description": "Motion Agent Video: turn an idea into a motion graphics explainer video with a short brief, 43 named templates and 24 styles.",
   "plugins": [
     {
       "name": "motionagentvideo",
       "source": "./",
-      "description": "Idea to motion graphics or cartoon explainer video (MP4). Asks a short brief, offers 3 concepts, renders, revises from one sentence. 43 named templates, 24 styles, illustrated backdrops, 2D characters, dialog, 3D and sound effects."
+      "description": "Idea to motion graphics explainer video. Asks a short brief, offers three concepts, renders an MP4 or HTML preview, revises from one sentence. 43 templates, 24 styles."
     }
   ]
 }

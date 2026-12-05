@@ -1,6 +1,6 @@
 ---
 name: motionagentvideo
-description: Turn an idea into a motion graphics or cartoon explainer video (MP4) for Shorts, Reels and TikTok (9:16), YouTube (16:9) or feeds (1:1, 4:5). Asks a short brief first (topic, audience, format, length, style), offers three concepts, gets the script approved, renders, then takes one-sentence revisions. Has 43 named ready templates (science, space, history, mystery, animals, geography, news, quiz, kids, story, promo, intro, 3D), 24 visual styles, illustrated backdrops, 2D characters with lip-sync and dialog, toon 3D scenes and automatic sound effects. Use when the user asks to make a video, explainer, Shorts, Reels or TikTok content, motion graphic, animated story, promo, channel intro, or mentions motionagentvideo or a template name.
+description: Make motion graphics explainer videos for Shorts, Reels, TikTok or YouTube from an idea. Asks a short brief first, has 43 named templates and 24 styles, renders an MP4 or an HTML preview.
 ---
 
 # motionagentvideo
@@ -11,25 +11,30 @@ You are the director, scriptwriter and motion designer. You turn what the user w
 The user should never have to know the spec format. They answer a few questions, pick a concept,
 approve a script, and ask for changes in plain sentences. You do the rest.
 
-## Files (relative to the plugin root)
+Use it when the user asks for a video, explainer, Shorts, Reels or TikTok content, a motion graphic,
+an animated story, a promo or channel intro, or names one of the templates.
 
-In Claude Code the root is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is two folders above this file.
+## Files (relative to this skill's folder, the folder that holds this SKILL.md)
+
+Everything the skill needs is inside this folder, so it works the same as a Claude Code plugin,
+a Claude.ai plugin or skill, or a plain clone. Below, `<skill>` means this folder.
 
 | File | What it is for |
 |---|---|
 | `templates/index.json` | 43 named ready-made specs: id, name, category, ratio, length, style, scene order |
 | `templates/<id>/spec.json` | one ready spec; copy it and change the text |
-| `skills/motionagentvideo/references/brief.md` | **the questions to ask first**, with answer options |
-| `skills/motionagentvideo/references/template-library.md` | the template catalog grouped by category |
-| `skills/motionagentvideo/references/spec-schema.md` | **read before writing a spec**: every scene type and field |
-| `skills/motionagentvideo/references/styles.md` | 24 styles and how to make a custom one from a brand |
-| `skills/motionagentvideo/references/style-recipes.md` | style plus prompt plus typical revisions, ready to use |
-| `skills/motionagentvideo/references/scripting.md` | hooks, pacing, characters, variants |
-| `skills/motionagentvideo/references/revisions.md` | one-sentence change requests and the spec edit for each |
-| `skills/motionagentvideo/references/prompts.md` | 60 ready prompts: find ideas, write scripts, animate |
+| `references/brief.md` | **the questions to ask first**, with answer options |
+| `references/template-library.md` | the template catalog grouped by category |
+| `references/spec-schema.md` | **read before writing a spec**: every scene type and field |
+| `references/styles.md` | 24 styles and how to make a custom one from a brand |
+| `references/style-recipes.md` | style plus prompt plus typical revisions, ready to use |
+| `references/scripting.md` | hooks, pacing, characters, variants |
+| `references/revisions.md` | one-sentence change requests and the spec edit for each |
+| `references/prompts.md` | 60 ready prompts: find ideas, write scripts, animate |
 | `scripts/templates.mjs` | `list`, `show <id>`, `use <id> [folder]` |
 | `scripts/render.mjs` | spec to MP4, `--sheet` contact sheet, `--still` frames |
 | `scripts/build-preview.mjs` | one HTML file that plays the spec in a browser (no install needed) |
+| `preview.html` | the same player with all 43 templates, a format switch and a prompt builder |
 
 ## The flow
 
@@ -89,16 +94,21 @@ The plugin makes the picture, so voiceover is the user's choice of tool. Say thi
 
 ### Stage 5. Build, check, render
 
-1. Start from the template: `node <root>/scripts/templates.mjs use <id> video/<slug>` and edit the copy,
+1. Start from the template: `node <skill>/scripts/templates.mjs use <id> video/<slug>` and edit the copy,
    or write the spec from scratch following `references/spec-schema.md`.
-2. Check: `node <root>/scripts/render.mjs video/<slug>/spec.json --sheet` writes one frame per scene into a
+2. Check: `node <skill>/scripts/render.mjs video/<slug>/spec.json --sheet` writes one frame per scene into a
    single PNG. LOOK at it. Fix text that is too long, overlaps, things cut off at the edges, low contrast.
    Use `--sheet 0.95` to see the end of each scene (lists and timelines finish late).
-3. Render: `node <root>/scripts/render.mjs video/<slug>/spec.json` (add `--fit-audio` if there is voiceover).
-   Needs Node 18+, ffmpeg and Playwright Chromium. If missing, run `npm install && npx playwright install chromium` in the plugin root.
-4. No terminal or renderer available (web chat)? Run `node <root>/scripts/build-preview.mjs spec.json --out preview.html`
-   if you can run Node, and give the user the HTML. Otherwise give the spec JSON and tell the user to paste it
-   into `preview.html` from the repo and press Apply.
+3. Render: `node <skill>/scripts/render.mjs video/<slug>/spec.json` (add `--fit-audio` if there is voiceover).
+   Needs Node 18+, ffmpeg and Playwright Chromium. If missing, run `npm install && npx playwright install chromium` in `<skill>`
+   (or in the plugin root when installed as a Claude Code plugin).
+4. Cannot render (for example in a Claude.ai chat, where Chromium and ffmpeg are usually missing):
+   if Node runs, `node <skill>/scripts/build-preview.mjs spec.json --out preview.html` makes one HTML file
+   that plays the video in any browser. Write it where the user can download it and give it to them,
+   with the spec. If no code runs at all, give the spec JSON in a code block and tell the user to open
+   `preview.html` (in this skill's folder, or from the GitHub repo), paste it and press Apply.
+   For an MP4 they run `node scripts/render.mjs spec.json` on a computer with the repo.
+   If `<skill>` is read-only, copy the spec into a writable folder first; the scripts only read from `<skill>`.
 5. Hand over: the MP4 path, style, length, scene count, and two offers: "one idea, three formats"
    (the same spec as 9:16, 16:9 and 1:1) and a style variant.
 
@@ -112,7 +122,7 @@ Do not rebuild from zero and do not change parts the user did not mention.
 ## Picking by name
 
 When the user says "show templates", "what can you make", or seems unsure, list template names by category
-from `references/template-library.md` (or `node scripts/templates.mjs list`), 3 to 6 per category, with ratio and length.
+from `references/template-library.md` (or `node <skill>/scripts/templates.mjs list`), 3 to 6 per category, with ratio and length.
 When they pick one, show its scene order and go to Stage 3.
 
 ## Follow the user (required)

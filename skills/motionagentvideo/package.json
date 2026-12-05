@@ -1,0 +1,17 @@
+{
+  "name": "motionagentvideo-skill",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "The motionagentvideo skill: engine, templates and render scripts.",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "preview": "node scripts/build-preview.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "templates": "node scripts/templates.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  },
+  "license": "MIT"
+}

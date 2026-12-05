@@ -12,7 +12,7 @@ script, builds the video from one of 43 named templates, and then changes it fro
 </p>
 
 <p align="center">
-  Made from <a href="examples/moon-trip/spec.json">one spec file</a>.
+  Made from <a href="skills/motionagentvideo/examples/moon-trip/spec.json">one spec file</a>.
   Full 37-second video: <a href="docs/demo-moon-trip.mp4">docs/demo-moon-trip.mp4</a>
 </p>
 
@@ -66,20 +66,31 @@ npm install && npx playwright install chromium
 
 If they are missing, the agent usually offers to run it for you.
 
-### Claude.ai as an uploaded skill
+### Claude.ai chat, Claude Desktop and Cowork (upload the ZIP)
 
-Download the repo with **Code > Download ZIP** on GitHub and upload the ZIP as a custom skill.
-The [`SKILL.md`](SKILL.md) at the root is the entry point. The ZIP leaves out `docs/` (demo videos and README
-images, 13 MB), so it is about 0.5 MB. Where the chat can run code, the agent builds an HTML preview of
-the video for you; where it cannot, it gives you the spec to paste into `preview.html`.
+1. On GitHub, press **Code > Download ZIP** (or download **Source code (zip)** from the
+   [latest release](https://github.com/ZuanCrisp/Motion-Agent-Video/releases/latest)). Do not unzip it.
+2. In Claude, open **Customize > Plugins**, choose **Add > Upload plugin** and pick the ZIP.
+3. Start a new chat and ask for a video, or type the name of a template.
+
+The ZIP holds `.claude-plugin/plugin.json` inside one top-level folder, which is the layout the plugin upload
+expects. It leaves out `docs/` (demo videos and README images, 13 MB), so it is about 0.5 MB.
+Plugins in Claude chat need a paid plan, and the skill needs **Settings > Capabilities > Code execution and file creation** turned on.
+
+To upload it as a single skill instead (**Customize > Skills**), use `motionagentvideo-skill.zip` from the
+[latest release](https://github.com/ZuanCrisp/Motion-Agent-Video/releases/latest). A skill ZIP must contain one folder
+named after the skill, so the GitHub source ZIP does not work there. To build it yourself: `npm run pack:skill`.
+
+In the chat sandbox Chromium and ffmpeg are usually missing, so the agent builds an HTML file that plays
+the video in any browser, and gives you the spec. The MP4 is rendered on a computer with the renderer installed.
 
 ### ChatGPT, Gemini or another chat agent
 
 Copy [`portable/SYSTEM_PROMPT.md`](portable/SYSTEM_PROMPT.md) into a Custom GPT, a Gem or
 Project instructions (it is under the 8,000-character limit of Custom GPT instructions).
-The agent follows the same flow and answers with a spec JSON. Open [`preview.html`](preview.html)
+The agent follows the same flow and answers with a spec JSON. Open [`preview.html`](skills/motionagentvideo/preview.html)
 in a browser, paste the JSON and press Apply. Turning it into an MP4 needs the renderer on your
-computer (`node scripts/render.mjs spec.json`).
+computer (`npm run render -- spec.json`).
 
 ### Codex, Cursor, Antigravity, Gemini CLI
 
@@ -137,23 +148,23 @@ against Everest, Tambora and the year without a summer). The business and news t
 [`references/template-library.md`](skills/motionagentvideo/references/template-library.md). From the terminal:
 
 ```bash
-node scripts/templates.mjs list history
+npm run templates -- list history
 ```
 
 ```bash
-node scripts/templates.mjs use ghost-ship video/titanic
+npm run templates -- use ghost-ship video/titanic
 ```
 
 ## Preview in the browser
 
-[`preview.html`](preview.html) opens without a server or install. It has:
+[`preview.html`](skills/motionagentvideo/preview.html) opens without a server or install. It has:
 
 - a template picker with all 43 templates by category,
 - a format switch (9:16, 16:9, 1:1, 4:5) and a style switch,
 - a prompt builder: topic, audience, format, length, style, details, brand and sound turn into a prompt you copy into any chat agent,
 - a box to paste a spec JSON from an agent and play it.
 
-To build a preview for one spec: `node scripts/build-preview.mjs spec.json --out preview.html`.
+To build a preview for one spec: `npm run preview -- spec.json --out my-video.html`.
 
 ## Characters, dialog and 3D
 
@@ -198,7 +209,7 @@ Spec colors are written as tokens (`@accent`, `@warm`), so characters and 3D obj
 and the same spec re-renders in another style:
 
 ```bash
-node scripts/render.mjs examples/moon-trip/spec.json --style night-science
+npm run render -- skills/motionagentvideo/examples/moon-trip/spec.json --style night-science
 ```
 
 [`references/styles.md`](skills/motionagentvideo/references/styles.md) lists them with what each suits, and
@@ -277,51 +288,52 @@ Your request always beats the style and template defaults. A few requests and ho
 ## Rendering from the terminal
 
 ```bash
-node scripts/render.mjs spec.json                   # MP4 in the spec's style
+npm run render -- spec.json                   # MP4 in the spec's style
 ```
 
 ```bash
-node scripts/render.mjs spec.json --sheet           # one frame per scene in one PNG, for checking
+npm run render -- spec.json --sheet           # one frame per scene in one PNG, for checking
 ```
 
 ```bash
-node scripts/render.mjs spec.json --still 1,6,12    # PNGs at given seconds
+npm run render -- spec.json --still 1,6,12    # PNGs at given seconds
 ```
 
 ```bash
-node scripts/render.mjs spec.json --style history-archive --out history.mp4
+npm run render -- spec.json --style history-archive --out history.mp4
 ```
 
 ```bash
-node scripts/gallery.mjs spec.json                  # one frame per style, tiled into one image
+npm run gallery -- spec.json                  # one frame per style, tiled into one image
 ```
 
 ```bash
-node scripts/build-preview.mjs spec.json --out preview.html
+npm run preview -- spec.json --out my-video.html
 ```
 
 ## Repo layout
 
 ```
-SKILL.md            entry point when the repo is uploaded as a skill
 .claude-plugin/     plugin and marketplace manifests
+assets/icon.png     plugin icon
 commands/           /create, /template, /brief, /revise, /variants, /styles
 skills/motionagentvideo/
   SKILL.md          the agent's workflow
   references/       brief questions, spec schema, template library, styles, style recipes,
                     revisions, 60 prompts, scripting guide
-templates/          43 ready specs, one folder each, and index.json
-engine/             motion-engine.js, scenery.js, character.js, three-scene.js, styles.json, player.html
-engine/vendor/      three.js r170 (MIT), bundled so 3D works offline
-scripts/            render.mjs, templates.mjs, gallery.mjs, build-preview.mjs
+  templates/        43 ready specs, one folder each, and index.json
+  examples/         moon-trip (characters, dialog, 3D), why-is-the-sky-blue, coffee-showcase
+  engine/           motion-engine.js, scenery.js, character.js, three-scene.js, styles.json, player.html
+  engine/vendor/    three.js r170 (MIT), bundled so 3D works offline
+  scripts/          render.mjs, templates.mjs, gallery.mjs, build-preview.mjs
+  preview.html      standalone preview with the template picker and prompt builder
 portable/           prompt for ChatGPT, Gemini and other agents
-examples/           moon-trip (characters, dialog, 3D), why-is-the-sky-blue, coffee-showcase
-preview.html        standalone preview with the template picker and prompt builder
+docs/               README images and demo videos (not in the ZIP download)
 ```
 
 To add a scene type, prop or icon without editing the core, register it from your own script:
 `MotionAgent.registerScene(type, { build, autoDuration })`, `MotionAgent.registerProp(key, build)` and
-`MotionAgent.registerIcon(name, draw)`. `engine/scenery.js`, `engine/character.js` and `engine/three-scene.js` are built this way.
+`MotionAgent.registerIcon(name, draw)`. `scenery.js`, `character.js` and `three-scene.js` in the engine folder are built this way.
 
 ## Limits
 
@@ -335,4 +347,4 @@ To add a scene type, prop or icon without editing the core, register it from you
 
 ## License
 
-[MIT](LICENSE), © 2026 ZuanCrisp. The bundled three.js in `engine/vendor/` is MIT licensed by the three.js authors ([license](engine/vendor/THREE-LICENSE.txt)).
+[MIT](LICENSE), © 2026 ZuanCrisp. The bundled three.js in `skills/motionagentvideo/engine/vendor/` is MIT licensed by the three.js authors ([license](skills/motionagentvideo/engine/vendor/THREE-LICENSE.txt)).

@@ -1,7 +1,9 @@
 {
   "name": "motionagentvideo",
-  "version": "1.2.0",
-  "description": "Idea to video: a short brief, three concepts, a script per scene, then a motion graphics or cartoon explainer MP4, revised from plain sentences. 43 named ready templates, 24 visual styles, 23 scene types, illustrated backdrops, 2D characters with lip-sync and dialog, toon 3D and isometric scenes, automatic sound effects. Follows the brand colors, fonts, logo, images, ratio and length the user asks for.",
+  "displayName": "Motion Agent Video",
+  "version": "1.3.0",
+  "description": "Idea to motion graphics explainer video. Asks a short brief, offers three concepts, shows the script, renders an MP4 or an HTML preview, and revises from one sentence. 43 named templates, 24 styles.",
+  "icon": "assets/icon.png",
   "author": {
     "name": "ZuanCrisp"
   },

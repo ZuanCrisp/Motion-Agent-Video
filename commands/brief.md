@@ -5,7 +5,9 @@ argument-hint: [optional topic]
 
 Use the `motionagentvideo` skill. Topic so far: $ARGUMENTS
 
-Ask the brief from `${CLAUDE_PLUGIN_ROOT}/skills/motionagentvideo/references/brief.md` in one message:
+Paths below are relative to the `motionagentvideo` skill folder (`skills/motionagentvideo/` in this plugin).
+
+Ask the brief from `references/brief.md` in one message:
 topic, audience, format (9:16 / 16:9 / 1:1 / 4:5), length (15 s / 30 s / 60 s / 2 to 3 min),
 visual style (4 to 6 options that fit the topic, or a reference), and optional details
 (objects, camera feel, mood, brand, sound).

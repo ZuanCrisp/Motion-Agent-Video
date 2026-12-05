@@ -2,5 +2,6 @@ node_modules/
 video/
 *.log
 .DS_Store
-examples/**/*.mp4
+**/examples/**/*.mp4
 !docs/*.mp4
+*.zip

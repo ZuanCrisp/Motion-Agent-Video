@@ -3,11 +3,13 @@ description: Make 3 variants of a video (different style, hook and pacing) so th
 argument-hint: <topic, or the path to an existing spec.json>
 ---
 
-Use the `motionagentvideo` skill. Make 3 variants of:
+Use the `motionagentvideo` skill. Paths below are relative to its folder (`skills/motionagentvideo/` in this plugin).
+
+Make 3 variants of:
 
 $ARGUMENTS
 
-Follow `${CLAUDE_PLUGIN_ROOT}/skills/motionagentvideo/references/scripting.md` § Variants:
+Follow `references/scripting.md` § Variants:
 - A, safe: the best-fitting style, a question hook, standard pacing.
 - B, bold: a contrasting style, a contradiction or number hook, fast pacing.
 - C, premium or a different audience: a calm style or a character-led version, a story hook.

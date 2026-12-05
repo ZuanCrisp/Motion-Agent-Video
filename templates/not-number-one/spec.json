@@ -1,0 +1,99 @@
+{
+  "title": "Is Everest really number one?",
+  "format": "16:9",
+  "fps": 30,
+  "style": "storybook-day",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "kicker": "Tallest mountain?",
+      "title": "Everest is not number one?",
+      "highlight": [
+        "not"
+      ],
+      "y": 0.3,
+      "scenery": "mountains",
+      "vo": "Everest is the highest mountain above sea level. But is it the tallest?"
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Measure from the sea floor",
+      "scenery": {
+        "scenery": "sea",
+        "horizon": 0.5,
+        "island": {
+          "x": 0.5,
+          "top": 0.3,
+          "width": 0.7
+        },
+        "fish": 2
+      },
+      "props": [
+        {
+          "tag": "Mauna Kea, from its base",
+          "value": "about 10,210 m",
+          "x": 0.22,
+          "y": 0.62,
+          "at": 1
+        }
+      ],
+      "vo": "Mauna Kea in Hawaii starts deep under the sea. From its base it is about ten thousand two hundred metres tall."
+    },
+    {
+      "type": "compare",
+      "duration": 5,
+      "title": "Base to peak",
+      "unit": " m",
+      "items": [
+        {
+          "label": "Mauna Kea",
+          "value": 10210,
+          "icon": "mountain"
+        },
+        {
+          "label": "Everest",
+          "value": 8849,
+          "icon": "mountain"
+        }
+      ],
+      "vo": "Everest stands eight thousand eight hundred forty nine metres above sea level. Mauna Kea wins on total height."
+    },
+    {
+      "type": "crossSection",
+      "duration": 5,
+      "title": "Way #3: from Earth's center",
+      "layers": [
+        {
+          "name": "Crust",
+          "color": "#5EA35B"
+        },
+        {
+          "name": "Mantle",
+          "color": "#E07B39"
+        },
+        {
+          "name": "Core",
+          "color": "#F5C34B"
+        }
+      ],
+      "note": "Earth bulges at the equator, so Chimborazo's summit is farthest from the center",
+      "highlight": [
+        "Chimborazo's"
+      ],
+      "vo": "Earth bulges at the equator, so Chimborazo in Ecuador has the summit farthest from Earth's center."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Three records, three winners",
+      "cta": "Which one counts?",
+      "vo": "Three ways to measure, three winners. Which one counts for you?"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Guess the animal sound (kids)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "kids-play",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "Guess the animal!",
+      "props": [
+        {
+          "character": "sora",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 30,
+          "action": "wave",
+          "mood": "excited"
+        }
+      ],
+      "vo": "Let's guess the animal!"
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "Who says MOO?",
+      "options": [
+        "🐶 Dog",
+        "🐮 Cow",
+        "🐱 Cat"
+      ],
+      "answer": 1,
+      "vo": "Who says moo? The cow!"
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "Who says QUACK?",
+      "options": [
+        "🦆 Duck",
+        "🐷 Pig",
+        "🐑 Sheep"
+      ],
+      "answer": 0,
+      "vo": "Who says quack? The duck!"
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "Who says BAA?",
+      "options": [
+        "🐴 Horse",
+        "🐔 Hen",
+        "🐑 Sheep"
+      ],
+      "answer": 2,
+      "vo": "Who says baa? The sheep!"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Great job!",
+      "cta": "Play again tomorrow",
+      "props": [
+        {
+          "character": "sora",
+          "x": 0.18,
+          "y": 0.9,
+          "size": 30,
+          "action": "cheer",
+          "mood": "excited"
+        }
+      ],
+      "vo": "Great job!"
+    }
+  ]
+}

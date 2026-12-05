@@ -7,7 +7,7 @@
     {
       "name": "motionagentvideo",
       "source": "./",
-      "description": "Prompt to motion graphics or cartoon explainer video (MP4): 16 styles, 28 templates, 2D characters, dialog and 3D scenes."
+      "description": "Idea to motion graphics or cartoon explainer video (MP4). Asks a short brief, offers 3 concepts, renders, revises from one sentence. 43 named templates, 24 styles, illustrated backdrops, 2D characters, dialog, 3D and sound effects."
     }
   ]
 }

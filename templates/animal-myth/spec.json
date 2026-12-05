@@ -1,0 +1,112 @@
+{
+  "title": "Do chameleons change color to hide?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "storybook-day",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "Chameleons change color to HIDE?",
+      "highlight": [
+        "HIDE"
+      ],
+      "props": [
+        {
+          "emoji": "🦎",
+          "x": 0.5,
+          "y": 0.58,
+          "size": 30,
+          "at": 0.3,
+          "loop": "sway"
+        },
+        {
+          "stamp": "MYTH?",
+          "x": 0.68,
+          "y": 0.42,
+          "at": 1.4,
+          "size": 8
+        }
+      ],
+      "y": 0.22,
+      "vo": "Everyone says chameleons change color to hide. Mostly, that is a myth."
+    },
+    {
+      "type": "mythFact",
+      "duration": 5,
+      "myth": "They match the background",
+      "fact": "They mostly signal mood and control heat",
+      "vo": "Their usual colors already blend in. Big color changes are mostly messages to other chameleons, and a way to control body heat."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "How it works",
+      "props": [
+        {
+          "shape": "circle",
+          "x": 0.35,
+          "y": 0.45,
+          "size": 18,
+          "color": "@cool",
+          "at": 0.3
+        },
+        {
+          "shape": "circle",
+          "x": 0.65,
+          "y": 0.45,
+          "size": 18,
+          "color": "@warm",
+          "at": 0.6
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.44,
+            0.45
+          ],
+          "to": [
+            0.56,
+            0.45
+          ],
+          "at": 1,
+          "dur": 0.8
+        }
+      ],
+      "note": "Tiny crystals in the skin change spacing, so the skin reflects different light",
+      "noteY": 0.64,
+      "vo": "Their skin has a layer of tiny crystals. Relax or tense the skin, the crystals change spacing, and so does the color."
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "Color means",
+      "items": [
+        {
+          "emoji": "😡",
+          "text": "Bright: angry or showing off"
+        },
+        {
+          "emoji": "😌",
+          "text": "Dull: calm or giving up"
+        },
+        {
+          "emoji": "☀️",
+          "text": "Dark: soaking up warmth"
+        }
+      ],
+      "vo": "Bright colors warn rivals. Dull colors mean calm. Dark colors help them warm up."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "It's talk, not hiding",
+      "cta": "Follow for more animal facts",
+      "vo": "So it is talk, not hide and seek. Follow for more."
+    }
+  ]
+}

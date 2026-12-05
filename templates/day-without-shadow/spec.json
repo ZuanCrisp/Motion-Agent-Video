@@ -1,0 +1,76 @@
+{
+  "title": "The day your shadow disappears",
+  "format": "16:9",
+  "fps": 30,
+  "style": "low-poly",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "One day a year, your shadow VANISHES",
+      "highlight": [
+        "VANISHES"
+      ],
+      "scenery": {
+        "scenery": "hills",
+        "time": "day"
+      },
+      "y": 0.22,
+      "vo": "On some days, at noon, your shadow almost disappears."
+    },
+    {
+      "type": "sunPath",
+      "duration": 8,
+      "title": "A normal day",
+      "noonAltitude": 60,
+      "from": 7,
+      "to": 17,
+      "sweepDur": 5.5,
+      "vo": "On a normal day the Sun never gets straight overhead, so even at noon you have a short shadow."
+    },
+    {
+      "type": "sunPath",
+      "duration": 8.5,
+      "title": "Sun straight overhead",
+      "noonAltitude": 90,
+      "subject": "buddy",
+      "from": 9,
+      "to": 15,
+      "sweepDur": 5,
+      "holdNoon": 1.6,
+      "noonNote": "No shadow!",
+      "vo": "But between the tropics, twice a year, the Sun passes straight overhead at noon. Shadows hide right under your feet."
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "Where it happens",
+      "items": [
+        {
+          "icon": "earth",
+          "text": "Only between the two tropics"
+        },
+        {
+          "icon": "clock",
+          "text": "Twice a year, at local noon"
+        },
+        {
+          "icon": "pin",
+          "text": "The dates depend on your latitude"
+        }
+      ],
+      "vo": "It only happens between the tropics, twice a year, on dates that depend on where you live."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Look down at noon",
+      "cta": "Follow for more",
+      "vo": "Look down at noon. Follow for more."
+    }
+  ]
+}

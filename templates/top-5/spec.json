@@ -1,0 +1,71 @@
+{
+  "title": "Top 5 countdown (fill in)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "breaking-news",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "kicker": "Top 5",
+      "title": "[Topic] you didn't know",
+      "vo": "[Hook: why this list matters.]"
+    },
+    {
+      "type": "ranking",
+      "duration": 3.5,
+      "rank": 5,
+      "title": "[Pick 5]",
+      "desc": "[One line why]",
+      "icon": "star",
+      "vo": "[Number five.]"
+    },
+    {
+      "type": "ranking",
+      "duration": 3.5,
+      "rank": 4,
+      "title": "[Pick 4]",
+      "desc": "[One line why]",
+      "icon": "star",
+      "vo": "[Number four.]"
+    },
+    {
+      "type": "ranking",
+      "duration": 3.5,
+      "rank": 3,
+      "title": "[Pick 3]",
+      "desc": "[One line why]",
+      "icon": "star",
+      "vo": "[Number three.]"
+    },
+    {
+      "type": "ranking",
+      "duration": 3.5,
+      "rank": 2,
+      "title": "[Pick 2]",
+      "desc": "[One line why]",
+      "icon": "star",
+      "vo": "[Number two.]"
+    },
+    {
+      "type": "ranking",
+      "duration": 4,
+      "rank": 1,
+      "title": "[Pick 1]",
+      "desc": "[The big reveal]",
+      "icon": "crown",
+      "vo": "[And number one.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Did we miss one?",
+      "cta": "Comment below",
+      "vo": "[Ask for comments.]"
+    }
+  ]
+}

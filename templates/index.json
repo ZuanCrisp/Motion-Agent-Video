@@ -1,0 +1,840 @@
+{
+  "about": "Ready-made specs. Pick one by id or name, then change the topic, text, style or ratio. fillIn = true means the text has [brackets] to replace.",
+  "count": 43,
+  "templates": [
+    {
+      "id": "ice-floats",
+      "name": "Why does ice float?",
+      "category": "Science",
+      "type": "explainer",
+      "style": "pop-cartoon",
+      "format": "9:16",
+      "seconds": 28,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "compare",
+        "illustration",
+        "illustration",
+        "outro"
+      ],
+      "summary": "The course study case: an iceberg, density bars, the 90 percent rule, and why it matters for fish.",
+      "path": "templates/ice-floats/spec.json"
+    },
+    {
+      "id": "moon-follows-us",
+      "name": "Why does the Moon follow us?",
+      "category": "Science",
+      "type": "explainer",
+      "style": "night-storybook",
+      "format": "16:9",
+      "seconds": 26,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "illustration",
+        "illustration",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Everyday mystery explained: night road, a car, a thought bubble, a NO stamp and a distance tag.",
+      "path": "templates/moon-follows-us/spec.json"
+    },
+    {
+      "id": "two-person-chat",
+      "name": "Why is the sea salty? (two-person chat)",
+      "category": "Science",
+      "type": "dialog",
+      "style": "pop-cartoon",
+      "format": "9:16",
+      "seconds": 21,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "dialog",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Two characters talk through a question, then a number and a short wrap-up.",
+      "path": "templates/two-person-chat/spec.json"
+    },
+    {
+      "id": "what-if-hole",
+      "name": "What if you fell through a hole in Earth?",
+      "category": "Science",
+      "type": "what-if",
+      "style": "holo-hud",
+      "format": "9:16",
+      "seconds": 26,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "crossSection",
+        "bigNumber",
+        "bigNumber",
+        "illustration",
+        "outro"
+      ],
+      "summary": "A what-if scenario: planet cross-section with a hole, temperatures, the fall time, the real problem.",
+      "path": "templates/what-if-hole/spec.json"
+    },
+    {
+      "id": "why-is-the-sky-blue",
+      "name": "Why is the sky blue?",
+      "category": "Science",
+      "type": "explainer",
+      "style": "pop-cartoon",
+      "format": "9:16",
+      "seconds": 39,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "illustration",
+        "illustration",
+        "bigNumber",
+        "mythFact",
+        "list",
+        "outro"
+      ],
+      "summary": "The main 2D example: hook, mechanism, number, myth, list.",
+      "path": "examples/why-is-the-sky-blue/spec.json"
+    },
+    {
+      "id": "day-without-shadow",
+      "name": "The day your shadow disappears",
+      "category": "Astronomy",
+      "type": "explainer",
+      "style": "low-poly",
+      "format": "16:9",
+      "seconds": 29,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "sunPath",
+        "sunPath",
+        "list",
+        "outro"
+      ],
+      "summary": "Sun-angle explainer: the sun arc over a pole, shadow length through the day, then the noon without a shadow.",
+      "path": "templates/day-without-shadow/spec.json"
+    },
+    {
+      "id": "earth-day-length",
+      "name": "Is a day really 24 hours?",
+      "category": "Astronomy",
+      "type": "explainer",
+      "style": "night-science",
+      "format": "16:9",
+      "seconds": 24,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "clock",
+        "illustration",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Clock-dial explainer: one full spin, the missing four minutes, and days in the dinosaur era.",
+      "path": "templates/earth-day-length/spec.json"
+    },
+    {
+      "id": "how-far-is-it",
+      "name": "How far is the Sun?",
+      "category": "Astronomy",
+      "type": "explainer",
+      "style": "night-storybook",
+      "format": "16:9",
+      "seconds": 25,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "flipCounter",
+        "bigNumber",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Distance made human: a big number, a car trip that would take generations, and a flip counter arrival year.",
+      "path": "templates/how-far-is-it/spec.json"
+    },
+    {
+      "id": "moon-trip",
+      "name": "How far away is the Moon? (characters + 3D)",
+      "category": "Astronomy",
+      "type": "explainer",
+      "style": "pop-cartoon",
+      "format": "9:16",
+      "seconds": 35,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "scene3d",
+        "bigNumber",
+        "scene3d",
+        "dialog",
+        "outro"
+      ],
+      "summary": "Characters, dialog and two 3D scenes.",
+      "path": "examples/moon-trip/spec.json"
+    },
+    {
+      "id": "planet-3d",
+      "name": "How big is Jupiter? (3D)",
+      "category": "Astronomy",
+      "type": "explainer",
+      "style": "night-science",
+      "format": "16:9",
+      "seconds": 18,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "scene3d",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "3D scale explainer: planets side by side with labels, a camera dolly, and a big number.",
+      "path": "templates/planet-3d/spec.json"
+    },
+    {
+      "id": "fell-from-space",
+      "name": "It fell from space",
+      "category": "Space",
+      "type": "short",
+      "style": "holo-hud",
+      "format": "9:16",
+      "seconds": 24,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "flipCounter",
+        "bigNumber",
+        "illustration",
+        "illustration",
+        "outro"
+      ],
+      "summary": "HUD-style space story: a falling object, the year, where it landed, and a twist ending.",
+      "path": "templates/fell-from-space/spec.json"
+    },
+    {
+      "id": "greenland-vs-africa",
+      "name": "Is Greenland as big as Africa?",
+      "category": "Geography",
+      "type": "short",
+      "style": "vintage-map",
+      "format": "9:16",
+      "seconds": 21,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "mythFact",
+        "compare",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Map myth: the projection trick, the real areas, how many Greenlands fit in Africa.",
+      "path": "templates/greenland-vs-africa/spec.json"
+    },
+    {
+      "id": "lake-was-volcano",
+      "name": "This lake was once a volcano",
+      "category": "Geography",
+      "type": "short",
+      "style": "calm-nature",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "crossSection",
+        "bigNumber",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Geology short: a lake scene, a cross-section with a magma chamber, the eruption scale, the island in the middle.",
+      "path": "templates/lake-was-volcano/spec.json"
+    },
+    {
+      "id": "not-number-one",
+      "name": "Is Everest really number one?",
+      "category": "Geography",
+      "type": "explainer",
+      "style": "storybook-day",
+      "format": "16:9",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "compare",
+        "crossSection",
+        "outro"
+      ],
+      "summary": "Challenge a famous record: sea cross-section with an island, a stamp, a ranking and a planet cross-section.",
+      "path": "templates/not-number-one/spec.json"
+    },
+    {
+      "id": "deep-sea",
+      "name": "How deep is the ocean?",
+      "category": "Nature",
+      "type": "explainer",
+      "style": "night-science",
+      "format": "9:16",
+      "seconds": 20,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "compare",
+        "bigNumber",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Depth scale: sea backdrop, a compare chart of depths, the deepest point and a pressure number.",
+      "path": "templates/deep-sea/spec.json"
+    },
+    {
+      "id": "hidden-giant",
+      "name": "The biggest living thing is hiding",
+      "category": "Nature",
+      "type": "explainer",
+      "style": "calm-nature",
+      "format": "16:9",
+      "seconds": 27,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "crossSection",
+        "bigNumber",
+        "bigNumber",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Hidden giant reveal: a forest, what lives under it, the area as a number, the age estimate.",
+      "path": "templates/hidden-giant/spec.json"
+    },
+    {
+      "id": "animal-myth",
+      "name": "Do chameleons change color to hide?",
+      "category": "Animals",
+      "type": "short",
+      "style": "storybook-day",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "mythFact",
+        "illustration",
+        "list",
+        "outro"
+      ],
+      "summary": "Myth-busting an animal fact: a MYTH? stamp, the real reason, how it works, a quick list.",
+      "path": "templates/animal-myth/spec.json"
+    },
+    {
+      "id": "living-dinosaur",
+      "name": "Is a chicken a dinosaur?",
+      "category": "Animals",
+      "type": "explainer",
+      "style": "paper-collage",
+      "format": "16:9",
+      "seconds": 27,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "bigNumber",
+        "branches",
+        "mythFact",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Evolution story in cut paper: a ransom-note title, a family tree that traces one branch, and a farm finale.",
+      "path": "templates/living-dinosaur/spec.json"
+    },
+    {
+      "id": "older-than",
+      "name": "Sharks are older than trees",
+      "category": "Animals",
+      "type": "short",
+      "style": "calm-nature",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "compare",
+        "timeline",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "X is older than Y: two ages, a timeline, a comparison bar and a surprising ending.",
+      "path": "templates/older-than/spec.json"
+    },
+    {
+      "id": "weird-animal-fact",
+      "name": "The animal that makes cube-shaped poop",
+      "category": "Animals",
+      "type": "short",
+      "style": "paper-collage",
+      "format": "9:16",
+      "seconds": 26,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "illustration",
+        "illustration",
+        "bigNumber",
+        "illustration",
+        "outro"
+      ],
+      "summary": "Funny animal fact in cut paper: the reveal, the why, a number, a thought bubble ending.",
+      "path": "templates/weird-animal-fact/spec.json"
+    },
+    {
+      "id": "frozen-city",
+      "name": "The city that stopped in a day",
+      "category": "History",
+      "type": "short",
+      "style": "painted-dusk",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "timeline",
+        "flipCounter",
+        "quote",
+        "outro"
+      ],
+      "summary": "Disaster history: volcano backdrop, timeline of hours, a rediscovery year.",
+      "path": "templates/frozen-city/spec.json"
+    },
+    {
+      "id": "lost-kingdom",
+      "name": "The kingdom history forgot",
+      "category": "History",
+      "type": "short",
+      "style": "royal-manuscript",
+      "format": "9:16",
+      "seconds": 24,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "timeline",
+        "bigNumber",
+        "flipCounter",
+        "outro"
+      ],
+      "summary": "History short in gold-on-indigo: a forgotten empire, its peak, a big number, how it was rediscovered.",
+      "path": "templates/lost-kingdom/spec.json"
+    },
+    {
+      "id": "route-of-labor",
+      "name": "A road built in one year",
+      "category": "History",
+      "type": "short",
+      "style": "vintage-map",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "timeline",
+        "illustration",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "A route on an old-map look: the distance, the deadline, the cost in lives.",
+      "path": "templates/route-of-labor/spec.json"
+    },
+    {
+      "id": "year-without-summer",
+      "name": "The volcano that erased summer",
+      "category": "History",
+      "type": "explainer",
+      "style": "painted-dusk",
+      "format": "16:9",
+      "seconds": 27,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "flipCounter",
+        "illustration",
+        "list",
+        "quote",
+        "outro"
+      ],
+      "summary": "Cause and effect across the world: an eruption, the ash, a cold year, and what it led to.",
+      "path": "templates/year-without-summer/spec.json"
+    },
+    {
+      "id": "ghost-ship",
+      "name": "The ship with no one aboard",
+      "category": "Mystery",
+      "type": "short",
+      "style": "night-science",
+      "format": "9:16",
+      "seconds": 27,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "flipCounter",
+        "illustration",
+        "mythFact",
+        "list",
+        "outro"
+      ],
+      "summary": "Mystery short: year flip, characters as the missing crew, a myth stamp, open ending.",
+      "path": "templates/ghost-ship/spec.json"
+    },
+    {
+      "id": "why-seven-days",
+      "name": "Why does a week have 7 days?",
+      "category": "Everyday facts",
+      "type": "explainer",
+      "style": "royal-manuscript",
+      "format": "16:9",
+      "seconds": 30,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "steps",
+        "list",
+        "versus",
+        "flipCounter",
+        "outro"
+      ],
+      "summary": "Origin story of something everyone uses: Moon phases, seven wandering lights, the weekday names.",
+      "path": "templates/why-seven-days/spec.json"
+    },
+    {
+      "id": "body-explainer",
+      "name": "How hard does your heart work?",
+      "category": "Health",
+      "type": "explainer",
+      "style": "pop-cartoon",
+      "format": "9:16",
+      "seconds": 21,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "bigNumber",
+        "steps",
+        "list",
+        "outro"
+      ],
+      "summary": "Body explainer: one organ, two big numbers, the four parts, a healthy-habit list.",
+      "path": "templates/body-explainer/spec.json"
+    },
+    {
+      "id": "news-60",
+      "name": "News in 60 seconds (fill in)",
+      "category": "News",
+      "type": "news",
+      "style": "breaking-news",
+      "format": "9:16",
+      "seconds": 21,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "timeline",
+        "bigNumber",
+        "list",
+        "outro"
+      ],
+      "summary": "Fast news format: headline, what happened, the number, what it means, what is next. Replace every [bracket].",
+      "path": "templates/news-60/spec.json"
+    },
+    {
+      "id": "news-feature",
+      "name": "Strange news story (fill in your story)",
+      "category": "News",
+      "type": "explainer",
+      "style": "storybook-day",
+      "format": "16:9",
+      "seconds": 29,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "flipCounter",
+        "dialog",
+        "bigNumber",
+        "list",
+        "outro"
+      ],
+      "summary": "Explain a real news story: location card, year flip, a room scene with two characters talking, numbers and a takeaway. Replace every [bracket].",
+      "path": "templates/news-feature/spec.json"
+    },
+    {
+      "id": "quiz-3",
+      "name": "Three-question quiz",
+      "category": "Education",
+      "type": "quiz",
+      "style": "pixel-game",
+      "format": "9:16",
+      "seconds": 24,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "quiz",
+        "quiz",
+        "quiz",
+        "outro"
+      ],
+      "summary": "Viewer quiz with timers: three questions, a score prompt at the end.",
+      "path": "templates/quiz-3/spec.json"
+    },
+    {
+      "id": "kids-animals",
+      "name": "Guess the animal sound (kids)",
+      "category": "Kids",
+      "type": "quiz",
+      "style": "kids-play",
+      "format": "16:9",
+      "seconds": 24,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "quiz",
+        "quiz",
+        "quiz",
+        "outro"
+      ],
+      "summary": "Kids quiz: a sound clue, three picture options, the answer with a cheering character.",
+      "path": "templates/kids-animals/spec.json"
+    },
+    {
+      "id": "folk-tale",
+      "name": "The ant and the grasshopper (story)",
+      "category": "Stories",
+      "type": "story",
+      "style": "night-storybook",
+      "format": "16:9",
+      "seconds": 28,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "dialog",
+        "illustration",
+        "dialog",
+        "quote",
+        "outro"
+      ],
+      "summary": "A short fable with two characters, dialog bubbles and a moral card. Aesop, public domain.",
+      "path": "templates/folk-tale/spec.json"
+    },
+    {
+      "id": "ramadan-habits",
+      "name": "Five Ramadan habits",
+      "category": "Religion",
+      "type": "list",
+      "style": "islamic-serene",
+      "format": "9:16",
+      "seconds": 18,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "steps",
+        "quote",
+        "outro"
+      ],
+      "summary": "Calm reminder list: five habits, one per beat, ends with a gentle call to share.",
+      "path": "templates/ramadan-habits/spec.json"
+    },
+    {
+      "id": "kinetic-quote",
+      "name": "Kinetic typography quote",
+      "category": "Motivation",
+      "type": "kinetic",
+      "style": "sport-energy",
+      "format": "9:16",
+      "seconds": 14,
+      "fillIn": true,
+      "scenes": [
+        "textPunch",
+        "textPunch",
+        "textPunch",
+        "quote",
+        "outro"
+      ],
+      "summary": "Words-only video: short punches, one highlighted word per beat, ends on a name. Works with music.",
+      "path": "templates/kinetic-quote/spec.json"
+    },
+    {
+      "id": "top-5",
+      "name": "Top 5 countdown (fill in)",
+      "category": "Entertainment",
+      "type": "ranking",
+      "style": "breaking-news",
+      "format": "9:16",
+      "seconds": 24,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "ranking",
+        "ranking",
+        "ranking",
+        "ranking",
+        "ranking",
+        "outro"
+      ],
+      "summary": "Countdown from 5 to 1 with a reason per pick. Replace every [bracket].",
+      "path": "templates/top-5/spec.json"
+    },
+    {
+      "id": "how-to-steps",
+      "name": "How-to tutorial (fill in)",
+      "category": "Tutorial",
+      "type": "tutorial",
+      "style": "school-notebook",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "list",
+        "steps",
+        "mythFact",
+        "outro"
+      ],
+      "summary": "Step-by-step tutorial: the result first, what you need, the steps, one common mistake. Replace every [bracket].",
+      "path": "templates/how-to-steps/spec.json"
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after (fill in)",
+      "category": "Business",
+      "type": "promo",
+      "style": "neo-brutal",
+      "format": "9:16",
+      "seconds": 22,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "versus",
+        "steps",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Transformation: the before, the change, the after, the result in numbers. Replace every [bracket].",
+      "path": "templates/before-after/spec.json"
+    },
+    {
+      "id": "brand-intro",
+      "name": "Channel intro / logo opener (5 s)",
+      "category": "Business",
+      "type": "intro",
+      "style": "neo-brutal",
+      "format": "16:9",
+      "seconds": 5,
+      "fillIn": true,
+      "scenes": [
+        "textPunch",
+        "outro"
+      ],
+      "summary": "Five-second channel opener: punchy words, then your name and tagline. Put your logo in meta.logo.",
+      "path": "templates/brand-intro/spec.json"
+    },
+    {
+      "id": "coffee-showcase",
+      "name": "Coffee facts (every data scene)",
+      "category": "Business",
+      "type": "data",
+      "style": "neo-brutal",
+      "format": "9:16",
+      "seconds": 52,
+      "fillIn": false,
+      "scenes": [
+        "textPunch",
+        "timeline",
+        "versus",
+        "chart",
+        "quiz",
+        "steps",
+        "compare",
+        "ranking",
+        "quote",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Timeline, versus, chart, quiz, steps and ranking in one spec.",
+      "path": "examples/coffee-showcase/spec.json"
+    },
+    {
+      "id": "data-report",
+      "name": "Data report (fill in)",
+      "category": "Business",
+      "type": "data",
+      "style": "minimal-swiss",
+      "format": "16:9",
+      "seconds": 21,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "chart",
+        "compare",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Numbers story: the headline number, a bar chart, a comparison, the takeaway. Replace every [bracket].",
+      "path": "templates/data-report/spec.json"
+    },
+    {
+      "id": "event-invite",
+      "name": "Event invitation (fill in)",
+      "category": "Business",
+      "type": "event",
+      "style": "luxury-gold",
+      "format": "9:16",
+      "seconds": 15,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "flipCounter",
+        "list",
+        "outro"
+      ],
+      "summary": "Invitation: name, date flip, place, what to expect, RSVP. Replace every [bracket].",
+      "path": "templates/event-invite/spec.json"
+    },
+    {
+      "id": "product-ad",
+      "name": "Product ad (fill in your product)",
+      "category": "Business",
+      "type": "promo",
+      "style": "retro-pastel",
+      "format": "9:16",
+      "seconds": 19,
+      "fillIn": true,
+      "scenes": [
+        "hook",
+        "illustration",
+        "list",
+        "bigNumber",
+        "outro"
+      ],
+      "summary": "Short vertical ad: problem hook, the product, three benefits, the price and a call to action. Replace every [bracket].",
+      "path": "templates/product-ad/spec.json"
+    },
+    {
+      "id": "isometric-exploded",
+      "name": "What is inside a phone? (exploded view)",
+      "category": "3D",
+      "type": "explainer",
+      "style": "minimal-swiss",
+      "format": "16:9",
+      "seconds": 20,
+      "fillIn": false,
+      "scenes": [
+        "hook",
+        "scene3d",
+        "list",
+        "outro"
+      ],
+      "summary": "Isometric 3D exploded view: layers lift apart one by one with labels, then come back together.",
+      "path": "templates/isometric-exploded/spec.json"
+    }
+  ]
+}

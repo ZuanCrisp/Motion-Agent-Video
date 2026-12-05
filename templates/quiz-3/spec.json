@@ -1,0 +1,64 @@
+{
+  "title": "Three-question quiz",
+  "format": "9:16",
+  "fps": 30,
+  "style": "pixel-game",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "Only 1 in 10 get all 3 RIGHT",
+      "highlight": [
+        "RIGHT"
+      ],
+      "vo": "Only one in ten people get all three right. Ready?"
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "Which planet is the hottest?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars"
+      ],
+      "answer": 1,
+      "vo": "Which planet is the hottest? Venus. Its thick air traps the heat."
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "How many hearts does an octopus have?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "vo": "How many hearts does an octopus have? Three."
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "What is the hardest natural material?",
+      "options": [
+        "Gold",
+        "Diamond",
+        "Iron"
+      ],
+      "answer": 1,
+      "vo": "What is the hardest natural material? Diamond."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "What's your score?",
+      "cta": "Comment your score",
+      "vo": "What is your score? Comment below."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Kinetic typography quote",
+  "format": "9:16",
+  "fps": 30,
+  "style": "sport-energy",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "textPunch",
+      "duration": 2.5,
+      "lines": [
+        "You don't need",
+        "MORE TIME"
+      ],
+      "highlight": [
+        "MORE",
+        "TIME"
+      ]
+    },
+    {
+      "type": "textPunch",
+      "duration": 2.5,
+      "lines": [
+        "You need",
+        "ONE START"
+      ],
+      "highlight": [
+        "ONE"
+      ]
+    },
+    {
+      "type": "textPunch",
+      "duration": 2.5,
+      "lines": [
+        "Small steps",
+        "every day"
+      ],
+      "highlight": [
+        "every"
+      ]
+    },
+    {
+      "type": "quote",
+      "duration": 4,
+      "text": "Start before you feel ready.",
+      "author": "[your name]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Save this",
+      "cta": "Follow for daily push"
+    }
+  ],
+  "captions": false
+}

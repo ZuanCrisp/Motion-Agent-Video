@@ -1,0 +1,3 @@
+# Keep the GitHub "Download ZIP" small enough to upload as a skill.
+# The demo videos and README images stay in the repo, only the archive skips them.
+docs/ export-ignore

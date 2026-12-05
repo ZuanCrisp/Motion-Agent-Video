@@ -1,0 +1,103 @@
+{
+  "title": "Sharks are older than trees",
+  "format": "9:16",
+  "fps": 30,
+  "style": "calm-nature",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "Sharks are OLDER than trees",
+      "highlight": [
+        "OLDER"
+      ],
+      "props": [
+        {
+          "icon": "fish",
+          "x": 0.3,
+          "y": 0.62,
+          "size": 20,
+          "at": 0.3,
+          "loop": "float"
+        },
+        {
+          "icon": "tree",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 20,
+          "at": 0.6
+        }
+      ],
+      "y": 0.3,
+      "vo": "Sharks have been around longer than trees."
+    },
+    {
+      "type": "compare",
+      "duration": 5,
+      "title": "First appeared (million years ago)",
+      "unit": "",
+      "items": [
+        {
+          "label": "Sharks",
+          "value": 450,
+          "icon": "fish"
+        },
+        {
+          "label": "Trees",
+          "value": 385,
+          "icon": "tree"
+        },
+        {
+          "label": "Dinosaurs",
+          "value": 230,
+          "icon": "dino"
+        }
+      ],
+      "vo": "The first sharks show up about four hundred fifty million years ago. The first trees, about three hundred eighty five million."
+    },
+    {
+      "type": "timeline",
+      "duration": 6,
+      "title": "Survivors",
+      "events": [
+        {
+          "year": "450 Ma",
+          "text": "Early sharks swim the seas",
+          "icon": "fish"
+        },
+        {
+          "year": "385 Ma",
+          "text": "The first forests grow",
+          "icon": "tree"
+        },
+        {
+          "year": "66 Ma",
+          "text": "Asteroid: sharks make it through",
+          "icon": "fire"
+        }
+      ],
+      "vo": "They lived through several mass extinctions, including the one that ended the dinosaurs."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Mass extinctions survived",
+      "value": 5,
+      "suffix": "",
+      "label": "the big five, all of them",
+      "icon": "fish",
+      "vo": "Sharks survived all five of the big mass extinctions."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Respect the shark",
+      "cta": "Follow for more",
+      "vo": "Respect the shark. Follow for more."
+    }
+  ]
+}

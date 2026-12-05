@@ -1,0 +1,74 @@
+{
+  "title": "Five Ramadan habits",
+  "format": "9:16",
+  "fps": 30,
+  "style": "islamic-serene",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "kicker": "Ramadan",
+      "title": "5 habits to keep this month",
+      "props": [
+        {
+          "icon": "moon",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 26,
+          "loop": "float",
+          "at": 0.3,
+          "face": true,
+          "color": "@accent"
+        }
+      ],
+      "y": 0.32,
+      "vo": "Five small habits to keep this Ramadan."
+    },
+    {
+      "type": "steps",
+      "duration": 8,
+      "title": "Small and steady",
+      "items": [
+        {
+          "head": "Pray on time",
+          "text": "set reminders"
+        },
+        {
+          "head": "Read daily",
+          "text": "a few pages a day"
+        },
+        {
+          "head": "Give",
+          "text": "even a little, often"
+        },
+        {
+          "head": "Eat sahur",
+          "text": "it gives strength"
+        },
+        {
+          "head": "Guard your words",
+          "text": "less complaining"
+        }
+      ],
+      "vo": "Pray on time. Read a few pages every day. Give, even a little. Eat sahur. And guard your words."
+    },
+    {
+      "type": "quote",
+      "duration": 4,
+      "text": "Small deeds done often add up.",
+      "author": "a reminder",
+      "vo": "Small deeds done often add up."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Share with someone",
+      "cta": "Save and share",
+      "vo": "Share this with someone you love."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "title": "This lake was once a volcano",
+  "format": "9:16",
+  "fps": 30,
+  "style": "calm-nature",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "This lake used to be a VOLCANO",
+      "highlight": [
+        "VOLCANO"
+      ],
+      "scenery": {
+        "scenery": "sea",
+        "horizon": 0.55,
+        "fish": 1,
+        "time": "dusk"
+      },
+      "y": 0.25,
+      "vo": "This huge lake used to be a volcano."
+    },
+    {
+      "type": "crossSection",
+      "duration": 6,
+      "mode": "strata",
+      "title": "Under Lake Toba",
+      "layers": [
+        {
+          "name": "Lake water",
+          "color": "#3E86C6"
+        },
+        {
+          "name": "Volcanic ash and tuff",
+          "color": "#B9A58C"
+        },
+        {
+          "name": "Rock",
+          "color": "#8A6E57",
+          "h": 1.6
+        }
+      ],
+      "chamber": {
+        "at": 2
+      },
+      "vo": "About seventy four thousand years ago a supervolcano erupted here. The ground collapsed into a giant crater."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Crater length",
+      "value": 100,
+      "prefix": "~",
+      "suffix": " km",
+      "label": "now filled with water",
+      "vo": "The crater is about one hundred kilometres long, now a lake."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Ash reached India",
+      "props": [
+        {
+          "icon": "volcano",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 24
+        },
+        {
+          "tag": "Toba",
+          "value": "Sumatra",
+          "x": 0.7,
+          "y": 0.72,
+          "at": 0.3,
+          "size": 3.6
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.64,
+            0.5
+          ],
+          "to": [
+            0.28,
+            0.34
+          ],
+          "curve": 0.2,
+          "dashed": true,
+          "label": "ash",
+          "at": 0.8,
+          "dur": 1.6
+        },
+        {
+          "icon": "pin",
+          "x": 0.24,
+          "y": 0.3,
+          "size": 10,
+          "at": 2.2
+        },
+        {
+          "tag": "",
+          "value": "India",
+          "x": 0.24,
+          "y": 0.4,
+          "at": 2.3,
+          "size": 3.6
+        }
+      ],
+      "vo": "Its ash fell as far away as India."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Samosir sits in the middle",
+      "cta": "Follow for more",
+      "vo": "The island in the middle, Samosir, rose up afterwards. Follow for more."
+    }
+  ]
+}

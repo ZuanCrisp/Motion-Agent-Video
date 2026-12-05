@@ -1,0 +1,89 @@
+{
+  "title": "How hard does your heart work?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "pop-cartoon",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "Your heart never takes a DAY off",
+      "highlight": [
+        "DAY"
+      ],
+      "props": [
+        {
+          "icon": "heart",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 30,
+          "loop": "pulse",
+          "at": 0.3
+        }
+      ],
+      "y": 0.28,
+      "vo": "Your heart has never taken a day off."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Beats per day",
+      "value": 100000,
+      "prefix": "~",
+      "label": "at a resting rate of about 70 per minute",
+      "icon": "heart",
+      "vo": "It beats about a hundred thousand times a day."
+    },
+    {
+      "type": "steps",
+      "duration": 6,
+      "title": "One loop, two sides",
+      "items": [
+        {
+          "head": "Right side",
+          "text": "sends blood to the lungs"
+        },
+        {
+          "head": "Lungs",
+          "text": "add oxygen"
+        },
+        {
+          "head": "Left side",
+          "text": "pumps it to the body"
+        }
+      ],
+      "vo": "The right side sends blood to the lungs for oxygen. The left side pumps it to the rest of your body."
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "Be kind to it",
+      "items": [
+        {
+          "emoji": "🚶",
+          "text": "Move every day"
+        },
+        {
+          "emoji": "😴",
+          "text": "Sleep 7 to 9 hours"
+        },
+        {
+          "emoji": "🥦",
+          "text": "Eat more plants"
+        }
+      ],
+      "vo": "Move every day, sleep well, eat more plants."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Thank your heart",
+      "cta": "Follow for more",
+      "vo": "Thank your heart. Follow for more."
+    }
+  ]
+}

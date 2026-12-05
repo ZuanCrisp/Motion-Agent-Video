@@ -1,0 +1,106 @@
+{
+  "title": "The volcano that erased summer",
+  "format": "16:9",
+  "fps": 30,
+  "style": "painted-dusk",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "The year summer never came",
+      "highlight": [
+        "never"
+      ],
+      "scenery": {
+        "scenery": "volcano",
+        "erupt": true
+      },
+      "y": 0.2,
+      "vo": "In one year, summer simply did not arrive."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4,
+      "title": "Mount Tambora erupts",
+      "value": "1815",
+      "from": "1800",
+      "label": "Sumbawa, Indonesia",
+      "vo": "In April eighteen fifteen, Mount Tambora in Indonesia erupted."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Ash around the world",
+      "props": [
+        {
+          "icon": "volcano",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 22
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.25,
+            0.5
+          ],
+          "to": [
+            0.7,
+            0.44
+          ],
+          "curve": -0.25,
+          "dashed": true,
+          "label": "ash and gas",
+          "at": 0.6,
+          "dur": 1.8
+        },
+        {
+          "icon": "earth",
+          "x": 0.82,
+          "y": 0.42,
+          "size": 18,
+          "at": 1.4
+        }
+      ],
+      "vo": "It was the biggest eruption in recorded history. Ash and gas spread high around the planet and dimmed the Sun."
+    },
+    {
+      "type": "list",
+      "duration": 6,
+      "title": "1816, the year without a summer",
+      "items": [
+        {
+          "icon": "cloud",
+          "text": "Snow in June in New England"
+        },
+        {
+          "icon": "cross",
+          "text": "Failed harvests in Europe"
+        },
+        {
+          "icon": "book",
+          "text": "Frankenstein was written on a stormy holiday"
+        }
+      ],
+      "vo": "In eighteen sixteen it snowed in June in New England, crops failed in Europe, and stuck indoors by storms, Mary Shelley wrote Frankenstein."
+    },
+    {
+      "type": "quote",
+      "duration": 4.5,
+      "text": "One mountain changed the weather of the whole world.",
+      "author": "1815 to 1816",
+      "vo": "One mountain changed the weather of the whole world."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Remember Tambora",
+      "cta": "Follow for more history",
+      "vo": "Follow for more history."
+    }
+  ]
+}

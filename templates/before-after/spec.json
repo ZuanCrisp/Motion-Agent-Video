@@ -1,0 +1,79 @@
+{
+  "title": "Before and after (fill in)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "neo-brutal",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "[From X] to [Y] in [time]",
+      "vo": "[Hook with the result.]"
+    },
+    {
+      "type": "versus",
+      "duration": 6,
+      "title": "Before vs after",
+      "a": {
+        "name": "Before",
+        "icon": "cross"
+      },
+      "b": {
+        "name": "After",
+        "icon": "check"
+      },
+      "rows": [
+        {
+          "label": "[Metric 1]",
+          "a": "[old]",
+          "b": "[new]",
+          "win": "b"
+        },
+        {
+          "label": "[Metric 2]",
+          "a": "[old]",
+          "b": "[new]",
+          "win": "b"
+        }
+      ],
+      "vo": "[Compare before and after.]"
+    },
+    {
+      "type": "steps",
+      "duration": 6,
+      "title": "What changed",
+      "items": [
+        {
+          "head": "[Change 1]"
+        },
+        {
+          "head": "[Change 2]"
+        },
+        {
+          "head": "[Change 3]"
+        }
+      ],
+      "vo": "[The changes.]"
+    },
+    {
+      "type": "bigNumber",
+      "duration": 3.5,
+      "title": "[Result]",
+      "value": 3,
+      "suffix": "×",
+      "label": "[what improved]",
+      "vo": "[The number.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "[Want the same?]",
+      "cta": "[DM us]",
+      "vo": "[Call to action.]"
+    }
+  ]
+}

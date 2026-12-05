@@ -1,0 +1,75 @@
+{
+  "title": "Is Greenland as big as Africa?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "vintage-map",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "Greenland looks as big as AFRICA",
+      "highlight": [
+        "AFRICA"
+      ],
+      "props": [
+        {
+          "stamp": "WRONG",
+          "x": 0.5,
+          "y": 0.6,
+          "at": 1.4,
+          "size": 10
+        }
+      ],
+      "y": 0.32,
+      "vo": "On many maps, Greenland looks as big as Africa. It is not even close."
+    },
+    {
+      "type": "mythFact",
+      "duration": 5,
+      "myth": "Flat maps show true sizes",
+      "fact": "Most world maps stretch land near the poles",
+      "vo": "The usual world map stretches everything near the poles to keep shapes right."
+    },
+    {
+      "type": "compare",
+      "duration": 5,
+      "title": "Real area (million km²)",
+      "unit": "",
+      "items": [
+        {
+          "label": "Africa",
+          "value": 30.4,
+          "icon": "earth"
+        },
+        {
+          "label": "Greenland",
+          "value": 2.2,
+          "icon": "flag"
+        }
+      ],
+      "decimals": 1,
+      "vo": "Africa covers about thirty million square kilometres. Greenland covers about two point two."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Greenlands that fit inside Africa",
+      "value": 14,
+      "prefix": "~",
+      "suffix": "",
+      "label": "about fourteen",
+      "vo": "You could fit about fourteen Greenlands inside Africa."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Don't trust the map",
+      "cta": "Follow for more geography",
+      "vo": "Do not trust the map. Follow for more."
+    }
+  ]
+}

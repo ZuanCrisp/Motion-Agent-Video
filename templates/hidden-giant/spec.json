@@ -1,0 +1,106 @@
+{
+  "title": "The biggest living thing is hiding",
+  "format": "16:9",
+  "fps": 30,
+  "style": "calm-nature",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "The biggest living thing is UNDERGROUND",
+      "highlight": [
+        "UNDERGROUND"
+      ],
+      "scenery": {
+        "scenery": "forest",
+        "time": "day"
+      },
+      "y": 0.22,
+      "vo": "The largest living thing on Earth is not a whale. It is hiding underground."
+    },
+    {
+      "type": "crossSection",
+      "duration": 6,
+      "mode": "strata",
+      "title": "Under a forest in Oregon",
+      "layers": [
+        {
+          "name": "Forest floor",
+          "color": "#5E9F58"
+        },
+        {
+          "name": "Honey fungus threads",
+          "color": "#E9C46A"
+        },
+        {
+          "name": "Soil and rock",
+          "color": "#8A6E57",
+          "h": 1.4
+        }
+      ],
+      "vo": "In a forest in Oregon, one honey fungus has spread threads through the soil for a very long time."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Area",
+      "value": 9.6,
+      "decimals": 1,
+      "suffix": " km²",
+      "label": "about 1,300 football fields",
+      "vo": "It covers about nine point six square kilometres."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Estimated age",
+      "value": 2400,
+      "prefix": "",
+      "suffix": "+ years",
+      "label": "possibly much older",
+      "vo": "Scientists estimate it is at least two thousand four hundred years old, maybe far older."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "What you see above ground",
+      "props": [
+        {
+          "emoji": "🍄",
+          "x": 0.35,
+          "y": 0.62,
+          "size": 14,
+          "at": 0.3
+        },
+        {
+          "emoji": "🍄",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 18,
+          "at": 0.5
+        },
+        {
+          "emoji": "🍄",
+          "x": 0.65,
+          "y": 0.62,
+          "size": 12,
+          "at": 0.7
+        }
+      ],
+      "note": "Just a few mushrooms in autumn",
+      "noteY": 0.82,
+      "vo": "Above ground you only see a few mushrooms in autumn."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Look under your feet",
+      "cta": "Follow for more",
+      "vo": "Follow for more."
+    }
+  ]
+}

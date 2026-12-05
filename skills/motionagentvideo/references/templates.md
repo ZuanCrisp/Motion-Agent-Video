@@ -1,6 +1,9 @@
-# 28 video templates
+# 28 video outlines
 
-A template is a scene order. Pick one, fill it with the user's script, then change it freely
+These are scene orders to write from scratch. For **ready, rendered specs** you can pick by name,
+see `template-library.md` (43 templates in `templates/`). Use an outline here when no ready template fits.
+
+An outline is a scene order. Pick one, fill it with the user's script, then change it freely
 (add or drop scenes, swap scene types) to match the request. Lengths below are for 9:16;
 for YouTube 16:9 they can run twice as long with more body scenes.
 

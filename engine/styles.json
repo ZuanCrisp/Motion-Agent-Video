@@ -2,8 +2,25 @@
   "pop-cartoon": {
     "name": "Pop Cartoon",
     "bestFor": "science and general-knowledge explainers, education, casual content",
-    "fonts": { "display": "Fredoka", "body": "Fredoka", "google": "Fredoka:wght@500;600;700" },
-    "colors": { "bg": "#FFF3D6", "bg2": "#FFE2A0", "ink": "#1F1A33", "line": "#1F1A33", "card": "#FFFFFF", "accent": "#FF5A5F", "accent2": "#2EC4B6", "accent3": "#3A86FF", "warm": "#FFC93C", "cool": "#4D9DE0", "green": "#7BC950", "muted": "#8A7F99" },
+    "fonts": {
+      "display": "Fredoka",
+      "body": "Fredoka",
+      "google": "Fredoka:wght@500;600;700"
+    },
+    "colors": {
+      "bg": "#FFF3D6",
+      "bg2": "#FFE2A0",
+      "ink": "#1F1A33",
+      "line": "#1F1A33",
+      "card": "#FFFFFF",
+      "accent": "#FF5A5F",
+      "accent2": "#2EC4B6",
+      "accent3": "#3A86FF",
+      "warm": "#FFC93C",
+      "cool": "#4D9DE0",
+      "green": "#7BC950",
+      "muted": "#8A7F99"
+    },
     "outline": 5,
     "radius": 34,
     "shadow": "hard",
@@ -19,8 +36,25 @@
   "night-science": {
     "name": "Night Science",
     "bestFor": "space, physics, technology, mysteries of nature",
-    "fonts": { "display": "Sora", "body": "Sora", "google": "Sora:wght@400;600;800" },
-    "colors": { "bg": "#0B1026", "bg2": "#1B2250", "ink": "#EAF0FF", "line": "#EAF0FF", "card": "#151C3F", "accent": "#7CF5FF", "accent2": "#FF7AD9", "accent3": "#9D8CFF", "warm": "#FFD166", "cool": "#5AA9FF", "green": "#5EF2A0", "muted": "#8D95C2" },
+    "fonts": {
+      "display": "Sora",
+      "body": "Sora",
+      "google": "Sora:wght@400;600;800"
+    },
+    "colors": {
+      "bg": "#0B1026",
+      "bg2": "#1B2250",
+      "ink": "#EAF0FF",
+      "line": "#EAF0FF",
+      "card": "#151C3F",
+      "accent": "#7CF5FF",
+      "accent2": "#FF7AD9",
+      "accent3": "#9D8CFF",
+      "warm": "#FFD166",
+      "cool": "#5AA9FF",
+      "green": "#5EF2A0",
+      "muted": "#8D95C2"
+    },
     "outline": 3,
     "radius": 26,
     "shadow": "glow",
@@ -36,8 +70,25 @@
   "school-notebook": {
     "name": "School Notebook",
     "bestFor": "tutorials, study notes, tips, summaries",
-    "fonts": { "display": "Patrick Hand", "body": "Patrick Hand", "google": "Patrick+Hand" },
-    "colors": { "bg": "#FBF8EF", "bg2": "#F1EBD9", "ink": "#2B2B2B", "line": "#2B2B2B", "card": "#FFFFFF", "accent": "#E63946", "accent2": "#1D4ED8", "accent3": "#2A9D8F", "warm": "#F4C542", "cool": "#5B8DEF", "green": "#6BBF59", "muted": "#9A948A" },
+    "fonts": {
+      "display": "Patrick Hand",
+      "body": "Patrick Hand",
+      "google": "Patrick+Hand"
+    },
+    "colors": {
+      "bg": "#FBF8EF",
+      "bg2": "#F1EBD9",
+      "ink": "#2B2B2B",
+      "line": "#2B2B2B",
+      "card": "#FFFFFF",
+      "accent": "#E63946",
+      "accent2": "#1D4ED8",
+      "accent3": "#2A9D8F",
+      "warm": "#F4C542",
+      "cool": "#5B8DEF",
+      "green": "#6BBF59",
+      "muted": "#9A948A"
+    },
     "outline": 4,
     "radius": 14,
     "shadow": "soft",
@@ -53,8 +104,25 @@
   "neo-brutal": {
     "name": "Neo Brutal",
     "bestFor": "business, products, startups, strong opinions",
-    "fonts": { "display": "Space Grotesk", "body": "Space Grotesk", "google": "Space+Grotesk:wght@500;700" },
-    "colors": { "bg": "#F2F0E6", "bg2": "#FFE600", "ink": "#000000", "line": "#000000", "card": "#FFFFFF", "accent": "#FF4D00", "accent2": "#4D7CFE", "accent3": "#FF6AD5", "warm": "#FFE600", "cool": "#4D7CFE", "green": "#3BD16F", "muted": "#555555" },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Space Grotesk",
+      "google": "Space+Grotesk:wght@500;700"
+    },
+    "colors": {
+      "bg": "#F2F0E6",
+      "bg2": "#FFE600",
+      "ink": "#000000",
+      "line": "#000000",
+      "card": "#FFFFFF",
+      "accent": "#FF4D00",
+      "accent2": "#4D7CFE",
+      "accent3": "#FF6AD5",
+      "warm": "#FFE600",
+      "cool": "#4D7CFE",
+      "green": "#3BD16F",
+      "muted": "#555555"
+    },
     "outline": 6,
     "radius": 6,
     "shadow": "brutal",
@@ -70,8 +138,25 @@
   "breaking-news": {
     "name": "Breaking News",
     "bestFor": "news, trending topics, quick recaps, surprising facts",
-    "fonts": { "display": "Anton", "body": "Inter", "google": "Anton&family=Inter:wght@500;700" },
-    "colors": { "bg": "#121212", "bg2": "#D7263D", "ink": "#FFFFFF", "line": "#000000", "card": "#1E1E1E", "accent": "#FFD400", "accent2": "#D7263D", "accent3": "#00B4D8", "warm": "#FFD400", "cool": "#00B4D8", "green": "#38B000", "muted": "#9A9A9A" },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "google": "Anton&family=Inter:wght@500;700"
+    },
+    "colors": {
+      "bg": "#121212",
+      "bg2": "#D7263D",
+      "ink": "#FFFFFF",
+      "line": "#000000",
+      "card": "#1E1E1E",
+      "accent": "#FFD400",
+      "accent2": "#D7263D",
+      "accent3": "#00B4D8",
+      "warm": "#FFD400",
+      "cool": "#00B4D8",
+      "green": "#38B000",
+      "muted": "#9A9A9A"
+    },
     "outline": 0,
     "radius": 4,
     "shadow": "none",
@@ -87,8 +172,25 @@
   "minimal-swiss": {
     "name": "Minimal Swiss",
     "bestFor": "data, economics, corporate, serious presentations",
-    "fonts": { "display": "Inter", "body": "Inter", "google": "Inter:wght@400;600;800" },
-    "colors": { "bg": "#F5F5F2", "bg2": "#E8E8E3", "ink": "#111111", "line": "#111111", "card": "#FFFFFF", "accent": "#E10600", "accent2": "#111111", "accent3": "#0057FF", "warm": "#FFB000", "cool": "#0057FF", "green": "#00A86B", "muted": "#8C8C8C" },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "google": "Inter:wght@400;600;800"
+    },
+    "colors": {
+      "bg": "#F5F5F2",
+      "bg2": "#E8E8E3",
+      "ink": "#111111",
+      "line": "#111111",
+      "card": "#FFFFFF",
+      "accent": "#E10600",
+      "accent2": "#111111",
+      "accent3": "#0057FF",
+      "warm": "#FFB000",
+      "cool": "#0057FF",
+      "green": "#00A86B",
+      "muted": "#8C8C8C"
+    },
     "outline": 0,
     "radius": 0,
     "shadow": "none",
@@ -104,8 +206,25 @@
   "retro-pastel": {
     "name": "Retro Pastel",
     "bestFor": "lifestyle, food, music, nostalgia",
-    "fonts": { "display": "Righteous", "body": "Nunito", "google": "Righteous&family=Nunito:wght@600;800" },
-    "colors": { "bg": "#FDE2E4", "bg2": "#CDEAC0", "ink": "#3D2C5C", "line": "#3D2C5C", "card": "#FFF8F0", "accent": "#FF7B9C", "accent2": "#5BC0BE", "accent3": "#A78BFA", "warm": "#FFC75F", "cool": "#7EC8E3", "green": "#8BD3A7", "muted": "#A08DB5" },
+    "fonts": {
+      "display": "Righteous",
+      "body": "Nunito",
+      "google": "Righteous&family=Nunito:wght@600;800"
+    },
+    "colors": {
+      "bg": "#FDE2E4",
+      "bg2": "#CDEAC0",
+      "ink": "#3D2C5C",
+      "line": "#3D2C5C",
+      "card": "#FFF8F0",
+      "accent": "#FF7B9C",
+      "accent2": "#5BC0BE",
+      "accent3": "#A78BFA",
+      "warm": "#FFC75F",
+      "cool": "#7EC8E3",
+      "green": "#8BD3A7",
+      "muted": "#A08DB5"
+    },
     "outline": 4,
     "radius": 40,
     "shadow": "hard",
@@ -121,8 +240,25 @@
   "history-archive": {
     "name": "History Archive",
     "bestFor": "history, kingdoms, old mysteries, biographies",
-    "fonts": { "display": "Playfair Display", "body": "Lora", "google": "Playfair+Display:wght@700;900&family=Lora:wght@500;700" },
-    "colors": { "bg": "#EFE4CC", "bg2": "#E2D2AE", "ink": "#3B2F2F", "line": "#3B2F2F", "card": "#F8F1E1", "accent": "#A23E48", "accent2": "#2F5D62", "accent3": "#B9852F", "warm": "#D9A441", "cool": "#5C8A94", "green": "#6E8B3D", "muted": "#8C7B65" },
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Lora",
+      "google": "Playfair+Display:wght@700;900&family=Lora:wght@500;700"
+    },
+    "colors": {
+      "bg": "#EFE4CC",
+      "bg2": "#E2D2AE",
+      "ink": "#3B2F2F",
+      "line": "#3B2F2F",
+      "card": "#F8F1E1",
+      "accent": "#A23E48",
+      "accent2": "#2F5D62",
+      "accent3": "#B9852F",
+      "warm": "#D9A441",
+      "cool": "#5C8A94",
+      "green": "#6E8B3D",
+      "muted": "#8C7B65"
+    },
     "outline": 3,
     "radius": 8,
     "shadow": "soft",
@@ -138,8 +274,25 @@
   "cyber-neon": {
     "name": "Cyber Neon",
     "bestFor": "gaming, AI, technology, the future",
-    "fonts": { "display": "Chakra Petch", "body": "Chakra Petch", "google": "Chakra+Petch:wght@500;700" },
-    "colors": { "bg": "#07060F", "bg2": "#15102E", "ink": "#E8E6FF", "line": "#00F0FF", "card": "#100C24", "accent": "#00F0FF", "accent2": "#FF2E97", "accent3": "#B6FF00", "warm": "#FFB800", "cool": "#00F0FF", "green": "#B6FF00", "muted": "#7B78A6" },
+    "fonts": {
+      "display": "Chakra Petch",
+      "body": "Chakra Petch",
+      "google": "Chakra+Petch:wght@500;700"
+    },
+    "colors": {
+      "bg": "#07060F",
+      "bg2": "#15102E",
+      "ink": "#E8E6FF",
+      "line": "#00F0FF",
+      "card": "#100C24",
+      "accent": "#00F0FF",
+      "accent2": "#FF2E97",
+      "accent3": "#B6FF00",
+      "warm": "#FFB800",
+      "cool": "#00F0FF",
+      "green": "#B6FF00",
+      "muted": "#7B78A6"
+    },
     "outline": 3,
     "radius": 2,
     "shadow": "glow",
@@ -155,8 +308,25 @@
   "calm-nature": {
     "name": "Calm Nature",
     "bestFor": "nature, health, environment, mindfulness",
-    "fonts": { "display": "DM Serif Display", "body": "DM Sans", "google": "DM+Serif+Display&family=DM+Sans:wght@500;700" },
-    "colors": { "bg": "#EEF3E8", "bg2": "#DDE8D2", "ink": "#1F3A2D", "line": "#1F3A2D", "card": "#FFFFFF", "accent": "#E07A5F", "accent2": "#3D8361", "accent3": "#81B29A", "warm": "#F2CC8F", "cool": "#6FA8DC", "green": "#3D8361", "muted": "#7C8F80" },
+    "fonts": {
+      "display": "DM Serif Display",
+      "body": "DM Sans",
+      "google": "DM+Serif+Display&family=DM+Sans:wght@500;700"
+    },
+    "colors": {
+      "bg": "#EEF3E8",
+      "bg2": "#DDE8D2",
+      "ink": "#1F3A2D",
+      "line": "#1F3A2D",
+      "card": "#FFFFFF",
+      "accent": "#E07A5F",
+      "accent2": "#3D8361",
+      "accent3": "#81B29A",
+      "warm": "#F2CC8F",
+      "cool": "#6FA8DC",
+      "green": "#3D8361",
+      "muted": "#7C8F80"
+    },
     "outline": 0,
     "radius": 28,
     "shadow": "soft",
@@ -172,8 +342,25 @@
   "comic-halftone": {
     "name": "Comic Halftone",
     "bestFor": "funny stories, drama, plot twists",
-    "fonts": { "display": "Bangers", "body": "Comic Neue", "google": "Bangers&family=Comic+Neue:wght@700" },
-    "colors": { "bg": "#FFF7E0", "bg2": "#FFD400", "ink": "#111111", "line": "#111111", "card": "#FFFFFF", "accent": "#FF3B3B", "accent2": "#1E90FF", "accent3": "#FFD400", "warm": "#FFD400", "cool": "#1E90FF", "green": "#2ECC71", "muted": "#777777" },
+    "fonts": {
+      "display": "Bangers",
+      "body": "Comic Neue",
+      "google": "Bangers&family=Comic+Neue:wght@700"
+    },
+    "colors": {
+      "bg": "#FFF7E0",
+      "bg2": "#FFD400",
+      "ink": "#111111",
+      "line": "#111111",
+      "card": "#FFFFFF",
+      "accent": "#FF3B3B",
+      "accent2": "#1E90FF",
+      "accent3": "#FFD400",
+      "warm": "#FFD400",
+      "cool": "#1E90FF",
+      "green": "#2ECC71",
+      "muted": "#777777"
+    },
     "outline": 6,
     "radius": 10,
     "shadow": "brutal",
@@ -189,8 +376,25 @@
   "pixel-game": {
     "name": "Pixel Game",
     "bestFor": "gaming, nostalgia, quizzes, level-up progress",
-    "fonts": { "display": "Press Start 2P", "body": "VT323", "google": "Press+Start+2P&family=VT323" },
-    "colors": { "bg": "#1A1C2C", "bg2": "#333C57", "ink": "#F4F4F4", "line": "#000000", "card": "#29366F", "accent": "#FFCD75", "accent2": "#38B764", "accent3": "#41A6F6", "warm": "#FFCD75", "cool": "#41A6F6", "green": "#38B764", "muted": "#94B0C2" },
+    "fonts": {
+      "display": "Press Start 2P",
+      "body": "VT323",
+      "google": "Press+Start+2P&family=VT323"
+    },
+    "colors": {
+      "bg": "#1A1C2C",
+      "bg2": "#333C57",
+      "ink": "#F4F4F4",
+      "line": "#000000",
+      "card": "#29366F",
+      "accent": "#FFCD75",
+      "accent2": "#38B764",
+      "accent3": "#41A6F6",
+      "warm": "#FFCD75",
+      "cool": "#41A6F6",
+      "green": "#38B764",
+      "muted": "#94B0C2"
+    },
     "outline": 5,
     "radius": 0,
     "shadow": "brutal",
@@ -206,8 +410,25 @@
   "luxury-gold": {
     "name": "Luxury Gold",
     "bestFor": "real estate, fashion, premium brands, motivation",
-    "fonts": { "display": "Cormorant Garamond", "body": "Montserrat", "google": "Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;700" },
-    "colors": { "bg": "#0E0E0E", "bg2": "#1C1A16", "ink": "#F5EFE6", "line": "#D4AF37", "card": "#16140F", "accent": "#D4AF37", "accent2": "#8C6D2C", "accent3": "#F5EFE6", "warm": "#D4AF37", "cool": "#9DB4C0", "green": "#9CB380", "muted": "#8A8170" },
+    "fonts": {
+      "display": "Cormorant Garamond",
+      "body": "Montserrat",
+      "google": "Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;700"
+    },
+    "colors": {
+      "bg": "#0E0E0E",
+      "bg2": "#1C1A16",
+      "ink": "#F5EFE6",
+      "line": "#D4AF37",
+      "card": "#16140F",
+      "accent": "#D4AF37",
+      "accent2": "#8C6D2C",
+      "accent3": "#F5EFE6",
+      "warm": "#D4AF37",
+      "cool": "#9DB4C0",
+      "green": "#9CB380",
+      "muted": "#8A8170"
+    },
     "outline": 2,
     "radius": 2,
     "shadow": "none",
@@ -223,8 +444,25 @@
   "islamic-serene": {
     "name": "Islamic Serene",
     "bestFor": "religious talks, Ramadan, inspiring stories, quotes",
-    "fonts": { "display": "Marcellus", "body": "Nunito", "google": "Marcellus&family=Nunito:wght@600;800" },
-    "colors": { "bg": "#F3EEE3", "bg2": "#E5DCC7", "ink": "#1E4D40", "line": "#1E4D40", "card": "#FFFDF7", "accent": "#C9A227", "accent2": "#2E7D6B", "accent3": "#1E4D40", "warm": "#C9A227", "cool": "#5A9E95", "green": "#2E7D6B", "muted": "#8E8A7A" },
+    "fonts": {
+      "display": "Marcellus",
+      "body": "Nunito",
+      "google": "Marcellus&family=Nunito:wght@600;800"
+    },
+    "colors": {
+      "bg": "#F3EEE3",
+      "bg2": "#E5DCC7",
+      "ink": "#1E4D40",
+      "line": "#1E4D40",
+      "card": "#FFFDF7",
+      "accent": "#C9A227",
+      "accent2": "#2E7D6B",
+      "accent3": "#1E4D40",
+      "warm": "#C9A227",
+      "cool": "#5A9E95",
+      "green": "#2E7D6B",
+      "muted": "#8E8A7A"
+    },
     "outline": 2,
     "radius": 22,
     "shadow": "soft",
@@ -240,8 +478,25 @@
   "kids-play": {
     "name": "Kids Play",
     "bestFor": "kids education, songs, learning letters, numbers, animals",
-    "fonts": { "display": "Baloo 2", "body": "Baloo 2", "google": "Baloo+2:wght@600;800" },
-    "colors": { "bg": "#E8F7FF", "bg2": "#FFF1B8", "ink": "#253858", "line": "#253858", "card": "#FFFFFF", "accent": "#FF6B6B", "accent2": "#4ECDC4", "accent3": "#A66CFF", "warm": "#FFD93D", "cool": "#4D96FF", "green": "#6BCB77", "muted": "#8899AA" },
+    "fonts": {
+      "display": "Baloo 2",
+      "body": "Baloo 2",
+      "google": "Baloo+2:wght@600;800"
+    },
+    "colors": {
+      "bg": "#E8F7FF",
+      "bg2": "#FFF1B8",
+      "ink": "#253858",
+      "line": "#253858",
+      "card": "#FFFFFF",
+      "accent": "#FF6B6B",
+      "accent2": "#4ECDC4",
+      "accent3": "#A66CFF",
+      "warm": "#FFD93D",
+      "cool": "#4D96FF",
+      "green": "#6BCB77",
+      "muted": "#8899AA"
+    },
     "outline": 5,
     "radius": 40,
     "shadow": "hard",
@@ -257,8 +512,25 @@
   "sport-energy": {
     "name": "Sport Energy",
     "bestFor": "sports, fitness, motivation, match highlights",
-    "fonts": { "display": "Bebas Neue", "body": "Barlow", "google": "Bebas+Neue&family=Barlow:wght@600;800" },
-    "colors": { "bg": "#0D0D0D", "bg2": "#1F1F1F", "ink": "#FFFFFF", "line": "#000000", "card": "#1A1A1A", "accent": "#C6FF00", "accent2": "#FF3D00", "accent3": "#00E5FF", "warm": "#FFC400", "cool": "#00E5FF", "green": "#C6FF00", "muted": "#8A8A8A" },
+    "fonts": {
+      "display": "Bebas Neue",
+      "body": "Barlow",
+      "google": "Bebas+Neue&family=Barlow:wght@600;800"
+    },
+    "colors": {
+      "bg": "#0D0D0D",
+      "bg2": "#1F1F1F",
+      "ink": "#FFFFFF",
+      "line": "#000000",
+      "card": "#1A1A1A",
+      "accent": "#C6FF00",
+      "accent2": "#FF3D00",
+      "accent3": "#00E5FF",
+      "warm": "#FFC400",
+      "cool": "#00E5FF",
+      "green": "#C6FF00",
+      "muted": "#8A8A8A"
+    },
     "outline": 0,
     "radius": 0,
     "shadow": "none",
@@ -269,6 +541,279 @@
     "highlight": "box",
     "titleCase": "uppercase",
     "titleSkew": -8,
+    "blobs": false,
+    "progress": true
+  },
+  "night-storybook": {
+    "name": "Night Storybook",
+    "bestFor": "flat night landscapes, \"why does X happen\" explainers, astronomy for everyone",
+    "fonts": {
+      "display": "Fredoka",
+      "body": "Nunito",
+      "google": "Fredoka:wght@500;700&family=Nunito:wght@600;800"
+    },
+    "colors": {
+      "bg": "#1B2347",
+      "bg2": "#2A3466",
+      "ink": "#FFF6E0",
+      "line": "#141A33",
+      "card": "#2B3568",
+      "accent": "#FF6B5B",
+      "accent2": "#FFD36E",
+      "accent3": "#7FD1AE",
+      "warm": "#FFE9A8",
+      "cool": "#6FA8FF",
+      "green": "#3FA66B",
+      "muted": "#9AA3CF"
+    },
+    "outline": 3,
+    "radius": 18,
+    "shadow": "soft",
+    "pattern": "stars",
+    "motion": "bouncy",
+    "transition": "zoom",
+    "caption": "pill",
+    "highlight": "box",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true
+  },
+  "storybook-day": {
+    "name": "Storybook Day",
+    "bestFor": "geography, nature, travel, \"is X really number one?\"",
+    "fonts": {
+      "display": "Fredoka",
+      "body": "Nunito",
+      "google": "Fredoka:wght@500;700&family=Nunito:wght@600;800"
+    },
+    "colors": {
+      "bg": "#DCEBF2",
+      "bg2": "#F4E7C8",
+      "ink": "#1E2A3A",
+      "line": "#1E2A3A",
+      "card": "#FFFFFF",
+      "accent": "#E2453C",
+      "accent2": "#2F8F9D",
+      "accent3": "#F2A541",
+      "warm": "#F6C945",
+      "cool": "#3B82C4",
+      "green": "#4FA35A",
+      "muted": "#6B7C8F"
+    },
+    "outline": 3,
+    "radius": 18,
+    "shadow": "soft",
+    "pattern": "none",
+    "motion": "bouncy",
+    "transition": "zoom",
+    "caption": "pill",
+    "highlight": "box",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true
+  },
+  "paper-collage": {
+    "name": "Paper Collage",
+    "bestFor": "evolution, nature stories, quirky facts, scrapbook look",
+    "fonts": {
+      "display": "Rubik",
+      "body": "Rubik",
+      "google": "Rubik:wght@500;700;900"
+    },
+    "colors": {
+      "bg": "#B98A5A",
+      "bg2": "#D9B27C",
+      "ink": "#2A1C12",
+      "line": "#2A1C12",
+      "card": "#F3E6CC",
+      "accent": "#C8372D",
+      "accent2": "#2E6E5E",
+      "accent3": "#E3A32F",
+      "warm": "#F2C14E",
+      "cool": "#4C7FA8",
+      "green": "#6E9B3A",
+      "muted": "#7A5C40"
+    },
+    "outline": 3,
+    "radius": 4,
+    "shadow": "hard",
+    "pattern": "grain",
+    "motion": "wobbly",
+    "transition": "slide",
+    "caption": "box",
+    "highlight": "box",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true,
+    "titleEffect": "ransom"
+  },
+  "royal-manuscript": {
+    "name": "Royal Manuscript",
+    "bestFor": "kingdoms, empires, legends, Southeast Asian and ancient history",
+    "fonts": {
+      "display": "Cinzel",
+      "body": "Cormorant Garamond",
+      "google": "Cinzel:wght@600;800&family=Cormorant+Garamond:wght@500;700"
+    },
+    "colors": {
+      "bg": "#141B3A",
+      "bg2": "#2B1F4A",
+      "ink": "#F6E7C1",
+      "line": "#C9A04A",
+      "card": "#1E2650",
+      "accent": "#E8B84A",
+      "accent2": "#B8323A",
+      "accent3": "#4E7BB8",
+      "warm": "#F2D27A",
+      "cool": "#6F8FD6",
+      "green": "#5E9C76",
+      "muted": "#A99A7A"
+    },
+    "outline": 2,
+    "radius": 18,
+    "shadow": "glow",
+    "pattern": "geometric",
+    "motion": "smooth",
+    "transition": "flash",
+    "caption": "plain",
+    "highlight": "color",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true
+  },
+  "vintage-map": {
+    "name": "Vintage Map",
+    "bestFor": "routes, expeditions, colonial history, geography over time",
+    "fonts": {
+      "display": "IM Fell English",
+      "body": "Libre Baskerville",
+      "google": "IM+Fell+English&family=Libre+Baskerville:wght@400;700"
+    },
+    "colors": {
+      "bg": "#E9DCBE",
+      "bg2": "#D8C49A",
+      "ink": "#3A2A1A",
+      "line": "#3A2A1A",
+      "card": "#F5ECD6",
+      "accent": "#A3322A",
+      "accent2": "#2F5D62",
+      "accent3": "#8A6A2F",
+      "warm": "#D9A441",
+      "cool": "#4F7A8C",
+      "green": "#6B7F3A",
+      "muted": "#8C7A5C"
+    },
+    "outline": 2,
+    "radius": 6,
+    "shadow": "soft",
+    "pattern": "grain",
+    "motion": "smooth",
+    "transition": "slide",
+    "caption": "box",
+    "highlight": "color",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true
+  },
+  "holo-hud": {
+    "name": "Holo HUD",
+    "bestFor": "\"what if\" simulations, space debris, satellites, data-heavy science",
+    "fonts": {
+      "display": "Rajdhani",
+      "body": "Rajdhani",
+      "google": "Rajdhani:wght@500;600;700"
+    },
+    "colors": {
+      "bg": "#05090F",
+      "bg2": "#0B1622",
+      "ink": "#E6FBFF",
+      "line": "#4DE3FF",
+      "card": "#0C1A26",
+      "accent": "#4DE3FF",
+      "accent2": "#FF9F43",
+      "accent3": "#7B61FF",
+      "warm": "#FFC857",
+      "cool": "#38BDF8",
+      "green": "#3BF5A4",
+      "muted": "#6C8A99"
+    },
+    "outline": 2,
+    "radius": 4,
+    "shadow": "glow",
+    "pattern": "scanlines",
+    "motion": "crisp",
+    "transition": "flash",
+    "caption": "plain-dark",
+    "highlight": "color",
+    "titleCase": "uppercase",
+    "blobs": false,
+    "progress": true
+  },
+  "painted-dusk": {
+    "name": "Painted Dusk",
+    "bestFor": "disasters, volcanoes, deep time, dramatic history",
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Lora",
+      "google": "Playfair+Display:wght@600;800&family=Lora:wght@500;700"
+    },
+    "colors": {
+      "bg": "#2A1E3F",
+      "bg2": "#5A2E46",
+      "ink": "#FBEAD5",
+      "line": "#1A1226",
+      "card": "#3A2950",
+      "accent": "#FF8A3D",
+      "accent2": "#E2B04A",
+      "accent3": "#B06AB3",
+      "warm": "#FFC46B",
+      "cool": "#7EA6E0",
+      "green": "#6FA37A",
+      "muted": "#B59AA8"
+    },
+    "outline": 2,
+    "radius": 18,
+    "shadow": "soft",
+    "pattern": "grain",
+    "motion": "smooth",
+    "transition": "zoom",
+    "caption": "plain",
+    "highlight": "color",
+    "titleCase": "none",
+    "blobs": false,
+    "progress": true
+  },
+  "low-poly": {
+    "name": "Low Poly",
+    "bestFor": "geometry of sun and shadow, simple 3D explainers, playful science",
+    "fonts": {
+      "display": "Baloo 2",
+      "body": "Baloo 2",
+      "google": "Baloo+2:wght@600;800"
+    },
+    "colors": {
+      "bg": "#CFE8F5",
+      "bg2": "#F7D9B5",
+      "ink": "#1F2A44",
+      "line": "#1F2A44",
+      "card": "#FFFFFF",
+      "accent": "#F26B3A",
+      "accent2": "#2BB3A3",
+      "accent3": "#7A5CFA",
+      "warm": "#FFC93C",
+      "cool": "#3A8DDE",
+      "green": "#5DBB63",
+      "muted": "#7D8BA6"
+    },
+    "outline": 3,
+    "radius": 18,
+    "shadow": "hard",
+    "pattern": "none",
+    "motion": "bouncy",
+    "transition": "zoom",
+    "caption": "pill",
+    "highlight": "box",
+    "titleCase": "none",
     "blobs": false,
     "progress": true
   }

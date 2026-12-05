@@ -1,0 +1,144 @@
+{
+  "title": "The ant and the grasshopper (story)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "night-storybook",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "kicker": "A short fable",
+      "title": "The Ant and the Grasshopper",
+      "scenery": {
+        "scenery": "farm",
+        "time": "day"
+      },
+      "vo": "A fable about summer, winter and planning ahead."
+    },
+    {
+      "type": "dialog",
+      "title": "Summer",
+      "scenery": {
+        "scenery": "hills",
+        "time": "day"
+      },
+      "cast": [
+        {
+          "id": "ant",
+          "character": {
+            "base": "max",
+            "shirt": "#B5502E"
+          }
+        },
+        {
+          "id": "hop",
+          "character": {
+            "base": "kai",
+            "shirt": "#5E9F58"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "who": "hop",
+          "text": "Why work? Come and sing!",
+          "action": "cheer",
+          "mood": "happy"
+        },
+        {
+          "who": "ant",
+          "text": "I'm storing food for winter.",
+          "action": "point"
+        },
+        {
+          "who": "hop",
+          "text": "Winter is far away!",
+          "action": "shrug"
+        }
+      ]
+    },
+    {
+      "type": "illustration",
+      "duration": 4,
+      "title": "Then winter came",
+      "scenery": {
+        "scenery": "hills",
+        "time": "night",
+        "ground": "#E8EEF5"
+      },
+      "props": [
+        {
+          "emoji": "❄️",
+          "x": 0.3,
+          "y": 0.35,
+          "size": 8,
+          "loop": "float"
+        },
+        {
+          "emoji": "❄️",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 6,
+          "loop": "float"
+        }
+      ],
+      "vo": "Then winter came. The fields were empty and cold."
+    },
+    {
+      "type": "dialog",
+      "title": "Winter",
+      "scenery": {
+        "scenery": "room",
+        "outside": "night",
+        "screen": false
+      },
+      "cast": [
+        {
+          "id": "ant",
+          "character": {
+            "base": "max",
+            "shirt": "#B5502E"
+          }
+        },
+        {
+          "id": "hop",
+          "character": {
+            "base": "kai",
+            "shirt": "#5E9F58"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "who": "hop",
+          "text": "Please, I'm so hungry.",
+          "action": "idle",
+          "mood": "sad"
+        },
+        {
+          "who": "ant",
+          "text": "Come in. Next summer, we plan together.",
+          "action": "wave",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "duration": 4,
+      "text": "Work today for what you need tomorrow.",
+      "author": "the moral",
+      "vo": "Work today for what you need tomorrow."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "The end",
+      "cta": "More stories every week"
+    }
+  ]
+}

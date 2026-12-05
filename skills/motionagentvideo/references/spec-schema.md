@@ -14,6 +14,8 @@
     "locale": "en-US"          // number format (5.8 vs 5,8)
   },
   "audio": { "src": "music.mp3", "volume": 0.15 },   // optional background music
+  "sfx": true,                 // automatic sound effects (false = off)
+  "sfxVolume": 0.55,           // sound effect volume
   "scenes": [ /* see below */ ]
 }
 ```
@@ -32,8 +34,10 @@
 | `props` | free illustration elements (see § Props) |
 | `bg` | scene background color, for example `"@bg2"` or `"#101010"` |
 | `transition` | transition INTO this scene: `wipe` `slide` `zoom` `flash` `cut` |
+| `scenery` | illustrated backdrop behind the scene: a kind name (`"night-road"`) or an object (§ Scenery) |
+| `sfx` | `false` = no sound effects in this scene; or a list `[{ "at": 1.2, "sound": "pop", "volume": 0.8 }]` to add some |
 
-## 18 scene types
+## 23 scene types
 
 | type | Use | Specific fields |
 |---|---|---|
@@ -55,6 +59,11 @@
 | `dialog` | characters talking, with bubbles and lip-sync | `title`, `cast` [..], `lines` [..], `groundY`, `ground`, `gap`, `startAt` (see § Dialog) |
 | `scene3d` | toon-shaded 3D stage | `title`, `note`, `noteY`, `camera`, `objects` [..], `floor`, `floorRadius` (see § 3D) |
 | `outro` | closing and call to action | `title`, `sub`, `cta`, `handle` |
+| `clock` | a dial whose hand sweeps (a day, a year as a day) | `title`, `hours` (24), `from`, `to`, `sweepAt`, `sweepDur`, `segments` [{from, to, color}], `marks` [{at, label, time, color}], `label`, `showTime`, `ease`, `y` |
+| `flipCounter` | odometer that rolls to a year or number | `title`, `value` (string, e.g. "1872"), `from`, `label`, `spins`, `rollDur`, `tileColor`, `digitColor`, `plate` |
+| `crossSection` | layers of a planet (`mode: "sphere"`) or of the ground (`mode: "strata"`) | `layers` [{name, color, r, note, h}], `hole` {at, dur, color} (sphere), `chamber` {at} (strata), `note`, `noteY`, `noteAt`, `times`, `top`, `bottom` |
+| `branches` | family tree from one root to several tips, one branch lights up | `root`, `tips` [{emoji \| icon \| src, label}], `highlight` (index), `hlColor`, `highlightAt`, `growDur`, `note`, `highlightWords`, `top`, `bottom` |
+| `sunPath` | the sun's arc over a pole or icon, with a moving shadow | `noonAltitude` (90 = straight overhead), `subject` ("pole", icon or emoji), `from`, `to` (hours), `sweepDur`, `holdNoon`, `noonNote`, `showTime`, `groundColor`, `subjectSize` |
 
 Tip: `list` and `steps` items appear evenly from 0.55 s to about 72% of the scene; set `times: [0.5, 1.8, 3.1]` to match the narration.
 
@@ -88,6 +97,16 @@ Visual source (pick one):
 
 Colors are hex (`"#FF4D4D"`) or style palette tokens: `@bg @bg2 @ink @line @card @accent @accent2 @accent3 @warm @cool @green @muted`.
 Use tokens so a style change recolors everything.
+
+### Stamp, thought and tag props
+
+```jsonc
+{ "stamp": "MYTH?", "x": 0.6, "y": 0.35, "at": 1.2, "rotate": -8, "size": 9, "color": "@accent" }   // rubber stamp that slams in
+{ "thought": ["🌳", "🏠", "🌙"], "x": 0.66, "y": 0.3, "from": [0.4, 0.5], "at": 0.6 }               // thought cloud with trailing bubbles from `from`
+{ "tag": "Distance to the Moon", "value": "384,400 km", "x": 0.3, "y": 0.3, "at": 0.4 }             // label card with a big value
+```
+
+Extra icons for props: `car ship volcano mountain tree fish house dino magnifier wombat`.
 
 ## Characters
 
@@ -167,13 +186,59 @@ Object fields:
 Camera: `distance` (default 13.5 portrait, 8 landscape) and `dollyTo`, `orbit` (degrees turned during the scene, default 25), `angle` (start angle),
 `height` and `heightTo`, `fov`, `target`. `floor` (default true) draws a round floor of `floorRadius` 4.2.
 In portrait frames keep objects within about x -1.8 to 1.8 at the default distance.
+Isometric: `"camera": { "iso": true, "zoom": 9, "zoomTo": 7, "orbit": 8 }` switches to an orthographic camera at 45° (diorama look).
+`zoom` is the visible height in world units (default 11 portrait, 7 landscape). Good for exploded views: flat `box` layers with `label`s
+and a `moveTo` each, started 0.2 s apart (see the `isometric-exploded` template).
+
+## Scenery (illustrated backdrops)
+
+Any scene can sit on a backdrop. Short form: `"scenery": "forest"`. Long form: an object.
+Loose titles and notes get a soft halo automatically when the sky would make them hard to read.
+
+| Kind | Draws |
+|---|---|
+| `night-road` | night sky, moon, hills, trees, a road (night by default) |
+| `road` | road with lane marks in the chosen time of day |
+| `hills`, `farm`, `mountains`, `forest`, `desert` | layered landscapes (farm has a barn and fence, desert has cacti) |
+| `volcano` | a volcano with smoke; `"erupt": true` adds lava (dusk by default) |
+| `city` | skyline with lit windows at night |
+| `sea` | waves, underwater light, bubbles, fish, sand bed; `island` or `iceberg` |
+| `room` | wall, floor, window, sofa, screen |
+| `space` | stars and nebula |
+
+| Option | Meaning |
+|---|---|
+| `time` | `day`, `dusk` or `night` (default from the style: dark styles get night) |
+| `horizon` | y of the horizon, 0 to 1 |
+| `sky`, `ground` | colors (`["#top", "#bottom"]` for the sky) |
+| `pan` | parallax drift speed (units per second) |
+| `clouds` | number of clouds, or `false` |
+| `sun`, `moon` | `true`, `false` or a position `[x, y]` |
+| `sunSize`, `moonSize` | size multiplier (1 = default) |
+| `sunFace`, `moonFace` | `true` draws a friendly face |
+| `car` | `{ "color", "from", "to", "at", "dur", "size", "dir" }`: a car that drives along the road |
+| `roadSpeed` | how fast the lane marks scroll |
+| `fish` | number of fish (sea) |
+| `island` | `{ "x", "top", "width" }`: a mountain rising from the sea floor |
+| `iceberg` | `true` or `{ "x", "width", "depth", "above" }`: a small tip above water, most of it below |
+| `seabed` | `false` hides the sand |
+| `erupt` | lava for `volcano` |
+| `window`, `screen`, `sofa`, `outside`, `wall`, `floor` | room details (`window`/`screen` take an x position or `false`; `outside` is the window's time of day) |
+| `dim` | darken the backdrop (0 to 1) |
+| `seed` | changes the random layout of trees and stars |
+
+Example: `"scenery": { "scenery": "night-road", "car": { "from": 0.2, "to": 0.7, "dur": 4 }, "moon": [0.8, 0.3], "moonSize": 1.5, "moonFace": true }`
+
+## Sound effects
+
+On by default. The renderer places them by itself: a whoosh at each scene change, a pop on the hook, a stamp when a fact card flips or a stamp prop lands, a ding when a quiz answer shows or a number finishes counting, a boom on a ranking reveal, quiet pops when icons appear. At most one sound every 0.12 s. Sounds are generated by ffmpeg, so no audio files ship with the plugin. Turn off with `"sfx": false` (whole video or one scene); add your own with a scene's `sfx` list (`pop whoosh stamp ding tick swoosh boom`, or a file path).
 
 ## Safe zones
 
 | Format | Title | Content | Caption |
 |---|---|---|---|
 | 9:16 | y ≈ 0.15 | y 0.25 to 0.70 | y ≈ 0.79 (avoid 0.74 to 0.86 in the middle) |
-| 16:9 | y ≈ 0.14 | y 0.27 to 0.80 | y ≈ 0.88 |
+| 16:9 | y ≈ 0.14 | y 0.27 to 0.80 | y ≈ 0.88 (keep content above 0.84) |
 
 ## Render commands
 
@@ -181,6 +246,7 @@ In portrait frames keep objects within about x -1.8 to 1.8 at the default distan
 node scripts/render.mjs spec.json                       # MP4 in the spec's style
 node scripts/render.mjs spec.json --style night-science --out variant.mp4
 node scripts/render.mjs spec.json --still 1,5.5,12      # PNGs for checking
+node scripts/render.mjs spec.json --sheet               # one frame per scene in one PNG (--sheet 0.95 = end of each scene)
 node scripts/render.mjs spec.json --fit-audio           # scene length follows the user's voFile audio
 node scripts/build-preview.mjs spec.json                # interactive HTML preview
 ```

@@ -154,7 +154,8 @@
   // viewBox is -50..50. `face` adds blinking eyes + smile.
   const ICONS = {
     sun: (c) => `<g class="rays">${[...Array(8)].map((_, i) => `<rect x="-4" y="-47" width="8" height="16" rx="4" transform="rotate(${i * 45})" fill="${c.warm}" stroke="${c.line}"/>`).join('')}</g><circle r="27" fill="${c.warm}" stroke="${c.line}"/>`,
-    moon: (c) => `<path d="M10,-38 A38,38 0 1,0 10,38 A30,30 0 1,1 10,-38Z" fill="${c.warm}" stroke="${c.line}"/><circle cx="-14" cy="12" r="4" fill="${hexA(c.line, 0.25)}"/>`,
+    moon: (c) => `<g transform="translate(12,0)"><path d="M10,-38 A38,38 0 1,0 10,38 A48,48 0 0,1 10,-38Z" fill="${c.warm}" stroke="${c.line}"/><circle cx="-24" cy="14" r="4" fill="${hexA(c.line, 0.25)}"/></g>`,
+    moonFull: (c) => `<circle r="38" fill="${c.warm}" stroke="${c.line}"/><circle cx="-18" cy="-16" r="5" fill="${hexA(c.line, 0.15)}"/><circle cx="20" cy="18" r="4" fill="${hexA(c.line, 0.15)}"/>`,
     cloud: (c) => `<g fill="${c.line}" stroke="${c.line}"><circle cx="-20" cy="6" r="18"/><circle cx="2" cy="-8" r="24"/><circle cx="24" cy="6" r="17"/><rect x="-38" y="6" width="78" height="18" rx="9"/></g><g fill="#FFFFFF"><circle cx="-20" cy="6" r="16"/><circle cx="2" cy="-8" r="22"/><circle cx="24" cy="6" r="15"/><rect x="-36" y="8" width="74" height="14" rx="7"/></g>`,
     earth: (c) => `<circle r="40" fill="${c.cool}" stroke="${c.line}"/><path d="M-30,-12 q8,-14 22,-8 q6,8 -4,14 q-10,4 -8,14 q-10,-6 -10,-20Z M8,-30 q16,2 22,14 q-10,2 -14,10 q-8,-8 -8,-24Z M4,14 q14,-2 20,8 q-6,14 -18,12 q-6,-10 -2,-20Z" fill="${c.green}" stroke="${c.line}"/>`,
     molecule: (c) => `<line x1="-18" y1="10" x2="16" y2="-12" stroke="${c.line}" stroke-width="7"/><circle cx="-18" cy="10" r="18" fill="${c.accent3}" stroke="${c.line}"/><circle cx="18" cy="-12" r="14" fill="${c.accent2}" stroke="${c.line}"/><circle cx="-24" cy="4" r="4" fill="#fff" opacity=".7"/>`,
@@ -183,10 +184,10 @@
   function iconSvg(name, st, opts = {}) {
     const c = { ...st.colors };
     if (opts.color) c.accent = c.accent2 = opts.color;
-    const draw = ICONS[name];
+    const wantsFace = opts.face ?? name === 'buddy';
+    const draw = name === 'moon' && wantsFace ? ICONS.moonFull : ICONS[name];
     if (!draw) return null;
     const sw = Math.max(2.5, st.outline || 3);
-    const wantsFace = opts.face ?? name === 'buddy';
     const face = wantsFace ? faceSvg(c, name === 'buddy' ? -6 : name === 'cloud' ? 2 : 0, name === 'buddy' ? 1.2 : 1) : '';
     return `<svg viewBox="-56 -56 112 112" width="100%" height="100%" style="overflow:visible" stroke-width="${sw}">${draw(c)}${face}</svg>`;
   }
@@ -303,11 +304,27 @@
         if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(' ')); continue; }
         const isHl = hl.has(normWord(part));
         const w = mk('span', el, 'mav-w', { display: 'inline-block', whiteSpace: 'pre', position: 'relative' });
-        w.textContent = part;
-        if (isHl) styleHighlight(w);
+        if (st.titleEffect === 'ransom' && !o.font && (o.size || 10) >= 5) ransomWord(w, part, isHl, words.length);
+        else w.textContent = part;
+        if (isHl && st.titleEffect !== 'ransom') styleHighlight(w);
         words.push({ el: w, hl: isHl });
       }
       return { el, words };
+    }
+
+    // Cut-out letters on paper scraps, each slightly rotated (style titleEffect: "ransom").
+    function ransomWord(w, word, isHl, seed) {
+      const r = rng(seed * 31 + word.length * 7 + 3);
+      const papers = isHl ? [C.accent, C.accent3, C.warm] : [C.card, '#FFFFFF', C.bg2, C.warm];
+      [...word].forEach((ch) => {
+        const bg = papers[Math.floor(r() * papers.length)];
+        mk('span', w, '', {
+          display: 'inline-block', padding: '0 0.08em', margin: '0 0.015em', background: bg,
+          color: luminance(bg) > 0.5 ? C.ink : '#FFFFFF', transform: `rotate(${(r() - 0.5) * 12}deg) translateY(${(r() - 0.5) * 0.08}em)`,
+          fontFamily: r() < 0.5 ? `'${st.fonts.display}'` : 'Georgia, serif', fontWeight: r() < 0.5 ? 900 : 700,
+          boxShadow: `0.04em 0.05em 0 ${hexA('#000000', 0.25)}`,
+        }).textContent = ch;
+      });
     }
 
     function styleHighlight(w) {
@@ -639,7 +656,7 @@
           const row = mk('div', root, '', { width: 0.86 * W + 'px', display: 'flex', flexDirection: 'column', gap: 0.8 * U + 'px' });
           place(row, 0.5, y);
           const head = mk('div', row, '', { display: 'flex', alignItems: 'center', gap: 1.6 * U + 'px', fontFamily: `'${st.fonts.body}'`, fontWeight: 800, fontSize: (P ? 4.4 : 3.4) * U + 'px' });
-          if (it.icon) visual(head, it.icon, P ? 7 : 5.5);
+          if (it.icon || it.emoji) visual(head, it.icon || it.emoji, P ? 7 : 5.5);
           mk('div', head, '', { flex: 1 }).textContent = caseT(it.label);
           const val = mk('div', head, '', { color: color(it.color, C.accent), fontFamily: `'${st.fonts.display}'` });
           const track = mk('div', row, '', { height: (P ? 4.2 : 3.4) * U + 'px', borderRadius: Math.min(st.radius, 2.1 * U) + 'px', background: hexA(C.ink, 0.08), overflow: 'hidden', border: st.outline ? `${Math.max(2, st.outline - 2)}px solid ${C.line}` : 'none' });
@@ -999,7 +1016,7 @@
           const b = mk('div', card, '', { width: 8 * U + 'px', height: 8 * U + 'px', flex: 'none', borderRadius: Math.min(st.radius, 4 * U) + 'px', background: [C.accent, C.accent2, C.accent3, C.warm][i % 4], color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: `'${st.fonts.display}'`, fontWeight: 800, fontSize: 4.6 * U + 'px' });
           b.textContent = i + 1;
         }
-        if (obj.icon) visual(card, obj.icon, grid ? 12 : (P ? 8.5 : 7));
+        if (obj.icon || obj.emoji) visual(card, obj.icon || obj.emoji, grid ? 12 : (P ? 8.5 : 7));
         const tx = mk('div', card, '', { flex: 1 });
         if (obj.head) mk('div', tx, '', { fontFamily: `'${st.fonts.display}'`, fontWeight: 800, fontSize: (P ? 4.8 : 3.8) * U + 'px', color: color(obj.color, C.accent), lineHeight: 1.1 }).textContent = caseT(obj.head);
         mk('div', tx, '', { fontFamily: `'${st.fonts.body}'`, fontWeight: 700, fontSize: (P ? (n > 4 ? 3.7 : 4.2) : 3.2) * U + 'px', lineHeight: 1.18 }).textContent = obj.text || '';
@@ -1067,7 +1084,9 @@
       const ext = EXT_SCENES[s.type];
       const builder = ext ? (r, sc) => ext.build(ctx, r, sc) : SCENES[s.type] || SCENES.illustration;
       const ups = builder(root, s) || [];
-      if (s.props) ups.push(buildProps(root, svg, s.props, s));
+      // `scenery` on a scene is shorthand for a full-frame backdrop prop drawn behind everything.
+      const props = s.scenery ? [{ ...(typeof s.scenery === 'object' ? s.scenery : { scenery: s.scenery }), at: 0, _backdrop: true }, ...(s.props || [])] : s.props;
+      if (props) ups.push(buildProps(root, svg, props, s));
       root.style.display = 'none';
       const start = tCursor;
       tCursor += s.duration;
@@ -1230,7 +1249,9 @@
   }
 
   global.MotionAgent = {
-    FORMATS, ICONS: Object.keys(ICONS), Ease,
+    FORMATS, Ease,
+    get ICONS() { return Object.keys(ICONS); },
+    registerIcon(name, draw) { ICONS[name] = draw; },
     async mount(stage, spec, styles, opts = {}) {
       await loadFonts(spec, styles, opts.styleId);
       return createEngine(stage, JSON.parse(JSON.stringify(spec)), styles, opts);

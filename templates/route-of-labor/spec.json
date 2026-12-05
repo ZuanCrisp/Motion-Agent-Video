@@ -1,0 +1,99 @@
+{
+  "title": "A road built in one year",
+  "format": "9:16",
+  "fps": 30,
+  "style": "vintage-map",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "1,000 km in ONE year?!",
+      "highlight": [
+        "ONE"
+      ],
+      "props": [
+        {
+          "icon": "pin",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 14,
+          "at": 0.4
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.24,
+            0.6
+          ],
+          "to": [
+            0.8,
+            0.55
+          ],
+          "curve": -0.2,
+          "dashed": true,
+          "at": 0.8,
+          "dur": 1.5
+        },
+        {
+          "icon": "pin",
+          "x": 0.82,
+          "y": 0.52,
+          "size": 14,
+          "at": 1.8
+        }
+      ],
+      "vo": "A road about a thousand kilometres long, built in roughly a year."
+    },
+    {
+      "type": "timeline",
+      "duration": 6,
+      "title": "The Great Post Road",
+      "events": [
+        {
+          "year": "1808",
+          "text": "Java's governor orders a road across the island",
+          "icon": "flag"
+        },
+        {
+          "year": "1809",
+          "text": "Anyer to Panarukan, mostly finished",
+          "icon": "pin"
+        }
+      ],
+      "vo": "In eighteen oh eight, the Dutch governor ordered a road from Anyer to Panarukan across Java."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Forced labor",
+      "scenery": {
+        "scenery": "hills",
+        "time": "dusk"
+      },
+      "note": "Thousands of workers died",
+      "noteY": 0.32,
+      "vo": "Local people were forced to build it. Thousands died."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Still in use today",
+      "value": 1000,
+      "prefix": "~",
+      "suffix": " km",
+      "label": "much of it under today's main roads",
+      "vo": "Much of its path still carries traffic today."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "A road with a cost",
+      "cta": "Follow for more history",
+      "vo": "Follow for more history."
+    }
+  ]
+}

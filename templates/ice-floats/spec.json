@@ -1,0 +1,177 @@
+{
+  "title": "Why does ice float?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "pop-cartoon",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "Ice is solid. So why does it FLOAT?",
+      "highlight": [
+        "FLOAT"
+      ],
+      "props": [
+        {
+          "emoji": "🧊",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 26,
+          "loop": "float",
+          "at": 0.3
+        }
+      ],
+      "y": 0.28,
+      "vo": "Ice is solid water. Solids usually sink. So why does ice float?"
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Most of it hides underwater",
+      "scenery": {
+        "scenery": "sea",
+        "horizon": 0.38,
+        "iceberg": {
+          "above": 0.1
+        },
+        "fish": 2
+      },
+      "props": [
+        {
+          "tag": "Below the surface",
+          "value": "about 90%",
+          "x": 0.5,
+          "y": 0.68,
+          "at": 1
+        }
+      ],
+      "vo": "Look at an iceberg. Only about a tenth shows. The rest is underwater."
+    },
+    {
+      "type": "compare",
+      "duration": 5,
+      "title": "Weight of one liter",
+      "unit": " kg",
+      "items": [
+        {
+          "label": "Liquid water",
+          "value": 1.0,
+          "icon": "fish"
+        },
+        {
+          "label": "Ice",
+          "value": 0.92,
+          "icon": "cloud"
+        }
+      ],
+      "decimals": 2,
+      "vo": "A liter of ice weighs about zero point nine two kilograms. A liter of water weighs one. Ice is lighter for its size."
+    },
+    {
+      "type": "illustration",
+      "duration": 5.5,
+      "title": "Frozen molecules spread out",
+      "props": [
+        {
+          "icon": "molecule",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 14,
+          "at": 0.3
+        },
+        {
+          "icon": "molecule",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 14,
+          "at": 0.5
+        },
+        {
+          "icon": "molecule",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 14,
+          "at": 0.7
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.36,
+            0.43
+          ],
+          "to": [
+            0.64,
+            0.43
+          ],
+          "dashed": true,
+          "at": 1.2,
+          "dur": 0.6
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.33,
+            0.47
+          ],
+          "to": [
+            0.46,
+            0.57
+          ],
+          "dashed": true,
+          "at": 1.4,
+          "dur": 0.6
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.67,
+            0.47
+          ],
+          "to": [
+            0.54,
+            0.57
+          ],
+          "dashed": true,
+          "at": 1.6,
+          "dur": 0.6
+        }
+      ],
+      "note": "When water freezes, its molecules lock into an open pattern with gaps",
+      "noteY": 0.7,
+      "vo": "When water freezes, its molecules lock into an open pattern with gaps between them. More space, same mass, so it floats."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Lucky for fish",
+      "scenery": {
+        "scenery": "sea",
+        "horizon": 0.34,
+        "fish": 4,
+        "seabed": true
+      },
+      "props": [
+        {
+          "tag": "Ice on top",
+          "value": "a lid that keeps the warmth in",
+          "x": 0.5,
+          "y": 0.26,
+          "at": 0.6,
+          "size": 2.6
+        }
+      ],
+      "vo": "That is lucky for fish. Lakes freeze from the top down, and the ice works like a lid."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Ice floats because it spreads out",
+      "cta": "Follow for more",
+      "vo": "Ice floats because it spreads out. Follow for more."
+    }
+  ]
+}

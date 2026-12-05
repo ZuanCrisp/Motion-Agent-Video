@@ -1,0 +1,86 @@
+{
+  "title": "How big is Jupiter? (3D)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "night-science",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "How big is JUPITER really?",
+      "highlight": [
+        "JUPITER"
+      ],
+      "vo": "How big is Jupiter, really?"
+    },
+    {
+      "type": "scene3d",
+      "duration": 7,
+      "title": "Side by side",
+      "camera": {
+        "distance": 14,
+        "dollyTo": 11.5,
+        "orbit": 8,
+        "height": 1
+      },
+      "floor": false,
+      "objects": [
+        {
+          "shape": "earth",
+          "pos": [
+            -4.2,
+            -0.5,
+            0
+          ],
+          "scale": 0.36,
+          "spin": [
+            0,
+            0.4,
+            0
+          ],
+          "label": "Earth",
+          "at": 0.3
+        },
+        {
+          "shape": "sphere",
+          "pos": [
+            1.4,
+            -0.6,
+            0
+          ],
+          "scale": 4,
+          "color": "#D9A066",
+          "spin": [
+            0,
+            0.15,
+            0
+          ],
+          "label": "Jupiter",
+          "at": 0.8
+        }
+      ],
+      "vo": "Put Earth next to Jupiter. Jupiter is about eleven times wider."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Earths that fit inside",
+      "value": 1300,
+      "prefix": "~",
+      "label": "if you could fill it up",
+      "icon": "earth",
+      "vo": "About thirteen hundred Earths could fit inside it."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "A giant next door",
+      "cta": "Follow for more space",
+      "vo": "Follow for more space."
+    }
+  ]
+}

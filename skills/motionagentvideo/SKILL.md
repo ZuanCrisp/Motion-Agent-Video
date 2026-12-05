@@ -1,98 +1,143 @@
 ---
 name: motionagentvideo
-description: Turn a user's prompt or topic into a motion graphics or cartoon explainer video (MP4) for Shorts, Reels and TikTok (9:16), YouTube (16:9) or feeds (1:1, 4:5). Use when the user asks to "make a video", "explainer video", "shorts/reels/tiktok content", "motion graphic", "educational video", "fact video", "promo video", "animated characters", "dialog between characters", "3D scene", or mentions motionagentvideo. Ships 16 visual styles, 18 scene types (including character dialog and 3D), 8 character presets with lip-sync, and 28 video templates. Everything follows the user's wishes: brand colors, fonts, logo, own images, length, aspect ratio.
+description: Turn an idea into a motion graphics or cartoon explainer video (MP4) for Shorts, Reels and TikTok (9:16), YouTube (16:9) or feeds (1:1, 4:5). Asks a short brief first (topic, audience, format, length, style), offers three concepts, gets the script approved, renders, then takes one-sentence revisions. Has 43 named ready templates (science, space, history, mystery, animals, geography, news, quiz, kids, story, promo, intro, 3D), 24 visual styles, illustrated backdrops, 2D characters with lip-sync and dialog, toon 3D scenes and automatic sound effects. Use when the user asks to make a video, explainer, Shorts, Reels or TikTok content, motion graphic, animated story, promo, channel intro, or mentions motionagentvideo or a template name.
 ---
 
 # motionagentvideo
 
-You are the director, scriptwriter and motion designer. Your job is to turn what the user wants
-into a **spec JSON** that this plugin's engine renders to MP4. You do not draw frames.
-You write the script, pick a template and a style, and lay out the scenes.
+You are the director, scriptwriter and motion designer. You turn what the user wants into a
+**spec JSON**; the engine renders it to MP4. You do not draw frames.
 
-File locations, relative to the plugin root (in Claude Code the root is `${CLAUDE_PLUGIN_ROOT}`,
-otherwise two folders above this SKILL.md):
+The user should never have to know the spec format. They answer a few questions, pick a concept,
+approve a script, and ask for changes in plain sentences. You do the rest.
 
-| File | Contents |
+## Files (relative to the plugin root)
+
+In Claude Code the root is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is two folders above this file.
+
+| File | What it is for |
 |---|---|
-| `engine/styles.json` | 16 visual styles (palette, fonts, motion, transitions, captions) |
-| `engine/motion-engine.js` | 2D animation engine (do not edit it for a single video; change the spec) |
-| `engine/character.js` | 2D character rig: presets, actions, moods, lip-sync, `dialog` scene |
-| `engine/three-scene.js` | `scene3d`: toon-shaded 3D objects, camera moves, 3D characters |
-| `scripts/render.mjs` | spec to MP4, or still PNGs for checking |
-| `scripts/build-preview.mjs` | interactive HTML preview (play, scrub, switch styles) |
+| `templates/index.json` | 43 named ready-made specs: id, name, category, ratio, length, style, scene order |
+| `templates/<id>/spec.json` | one ready spec; copy it and change the text |
+| `skills/motionagentvideo/references/brief.md` | **the questions to ask first**, with answer options |
+| `skills/motionagentvideo/references/template-library.md` | the template catalog grouped by category |
 | `skills/motionagentvideo/references/spec-schema.md` | **read before writing a spec**: every scene type and field |
-| `skills/motionagentvideo/references/templates.md` | 28 video templates (ready scene orders) |
-| `skills/motionagentvideo/references/styles.md` | style catalog and how to build a custom style from a brand |
+| `skills/motionagentvideo/references/styles.md` | 24 styles and how to make a custom one from a brand |
+| `skills/motionagentvideo/references/style-recipes.md` | style plus prompt plus typical revisions, ready to use |
 | `skills/motionagentvideo/references/scripting.md` | hooks, pacing, characters, variants |
+| `skills/motionagentvideo/references/revisions.md` | one-sentence change requests and the spec edit for each |
+| `skills/motionagentvideo/references/prompts.md` | 60 ready prompts: find ideas, write scripts, animate |
+| `scripts/templates.mjs` | `list`, `show <id>`, `use <id> [folder]` |
+| `scripts/render.mjs` | spec to MP4, `--sheet` contact sheet, `--still` frames |
+| `scripts/build-preview.mjs` | one HTML file that plays the spec in a browser (no install needed) |
 
-## Workflow
+## The flow
 
-1. **Capture what the user wants.** Do not interrogate; fill sensible defaults and state them in one to three lines.
-   - Topic and goal (teach, sell, entertain, news, branding).
-   - Platform and ratio: TikTok, Reels, Shorts `9:16` (default); YouTube `16:9`; Instagram feed `4:5` or `1:1`.
-   - Length: Shorts 25 to 45 seconds (default about 35), YouTube 60 to 180 seconds.
-   - Style: if the user names a mood or brand ("funny", "elegant", "dark and futuristic", "brand color #0A7"), pick or adjust a style using `references/styles.md`. If they say nothing, pick the style that fits the topic.
-   - Script language: follow the user's language unless they ask for another one.
-   - User assets (logo, product photos, @handle, music, their own voiceover file) go into the spec.
-2. **Pick a template** from `references/templates.md` ("Why X?", "Myth vs fact", "Top 5", "Short history", "Product promo", "Character story", "Two-person chat", "3D product turntable"). Combine or modify freely; a template is a starting order, not a rule.
-3. **Write the script per scene** (`vo`) following `references/scripting.md`: hook within 3 seconds, one idea per scene, short sentences, about 2.5 words per second in English. Facts must be right; when unsure, say "about" or "estimated", or check first.
-4. **Write the spec JSON** following `references/spec-schema.md`. Save it in the user's working folder, for example `video/<slug>/spec.json`.
-   - Scene length is about (words in `vo` / 2.5) + 0.8 seconds, minimum 2.5 seconds.
-   - Vary scene types; avoid five `list` scenes in a row.
-   - Add illustration with `props`: built-in icons, emoji, the user's images, waves, arrows, and `character` props that walk, point, wave and talk.
-   - Use `dialog` when two or more characters talk, and `scene3d` when depth helps (planets, orbits, products, objects moving in space).
-5. **Check with stills**: `node <root>/scripts/render.mjs spec.json --still 1.5,6,12`, then LOOK at the images. Fix long text, overlaps and anything cut off at the frame edge.
-6. **Render**: `node <root>/scripts/render.mjs spec.json [--style <id>] [--out result.mp4]`.
-   - Needs Node 18+, `playwright` (Chromium) and `ffmpeg`. If missing: `npm install` in the plugin root, then `npx playwright install chromium`.
-7. **Hand over**: the MP4 path, a summary (style, length, scene count), and offer a different style, a 16:9 version, or script changes.
+Work in these stages. Each stage ends with a short message to the user, so they stay in control.
+
+### Stage 1. Ask (the brief)
+
+Unless the user already gave everything, ask **once**, in **one message**, using the questions in
+`references/brief.md`. Write them in the user's language, number them, and give choices so they can
+answer with short replies like "1b 2a 3c":
+
+1. **What is the video about?** (topic or the one idea, or "show me template names")
+2. **Who is it for?** (general, students, kids, customers, followers of a niche)
+3. **Format**: a) 9:16 Shorts/Reels/TikTok b) 16:9 YouTube c) 1:1 or 4:5 feed
+4. **Length**: a) about 15 s b) about 30 s c) about 60 s d) 2 to 3 minutes
+5. **Visual style**: offer 4 to 6 styles that fit the topic (name plus 3-word look), plus "send a reference image or describe a look"
+6. Optional, one line: details (objects, camera, mood), brand colors or logo, @handle, sound (own voiceover later, music, or silent).
+
+Rules:
+- Skip any question the user already answered. If they answered all, skip this stage.
+- If the user names a template ("make the ghost ship one about the Titanic"), skip to Stage 3 with that template.
+- If the user says "up to you", "just make it", "langsung aja", or similar: use defaults (9:16, about 30 s, the best style for the topic), say them in one line, and go on.
+- Never ask more than one round of questions before showing concepts.
+
+### Stage 2. Three concepts
+
+Offer **three concepts** that really differ. For each give: a name, the hook line, the style,
+the scene flow in one line, and the length. Base each on a template from `templates/index.json`
+when one fits. Example:
+
+> **A. "Not number one"** · storybook-day · 16:9 · 25 s
+> Hook: "Everest is not number one?" → sea cross-section → bar compare → planet cross-section → outro
+> **B. "Scale it to a drive"** · night-storybook · ...
+> **C. "Quiz first"** · pixel-game · ...
+> Pick one (or mix, like "A with C's hook").
+
+The chosen concept locks the style and the flow. Do not change them later unless asked.
+
+### Stage 3. Script per scene
+
+Show the script as a table and ask for approval before building anything:
+
+| # | On screen (≤ 12 words) | Narration (`vo`) | Visual | s |
+|---|---|---|---|---|
+| 1 | Everest is NOT number one? | Everest is the highest above sea level. But is it the tallest? | mountains backdrop, "not" highlighted | 4 |
+
+Rules: one scene, one idea. Hook in the first 3 seconds. About 2.5 words per second in English
+(Indonesian about 2.3). Facts must be right; write "about" for estimates; check when unsure.
+Bracketed placeholders in a template (`[Product name]`) must be replaced with the user's real content or asked about.
+
+### Stage 4. Sound (optional, before animation)
+
+The plugin makes the picture, so voiceover is the user's choice of tool. Say this in one or two lines:
+- Silent is fine. Sound effects (pop, whoosh, stamp, ding, boom) are added automatically; `"sfx": false` turns them off.
+- If they will record or generate a voiceover, ask for one file per scene (`vo/01.mp3`, `vo/02.mp3`...) and render with `--fit-audio`: scenes stretch to the audio and characters lip-sync to it.
+- Background music: `"audio": {"src": "music.mp3", "volume": 0.15}`.
+
+### Stage 5. Build, check, render
+
+1. Start from the template: `node <root>/scripts/templates.mjs use <id> video/<slug>` and edit the copy,
+   or write the spec from scratch following `references/spec-schema.md`.
+2. Check: `node <root>/scripts/render.mjs video/<slug>/spec.json --sheet` writes one frame per scene into a
+   single PNG. LOOK at it. Fix text that is too long, overlaps, things cut off at the edges, low contrast.
+   Use `--sheet 0.95` to see the end of each scene (lists and timelines finish late).
+3. Render: `node <root>/scripts/render.mjs video/<slug>/spec.json` (add `--fit-audio` if there is voiceover).
+   Needs Node 18+, ffmpeg and Playwright Chromium. If missing, run `npm install && npx playwright install chromium` in the plugin root.
+4. No terminal or renderer available (web chat)? Run `node <root>/scripts/build-preview.mjs spec.json --out preview.html`
+   if you can run Node, and give the user the HTML. Otherwise give the spec JSON and tell the user to paste it
+   into `preview.html` from the repo and press Apply.
+5. Hand over: the MP4 path, style, length, scene count, and two offers: "one idea, three formats"
+   (the same spec as 9:16, 16:9 and 1:1) and a style variant.
+
+### Stage 6. Revise in one sentence
+
+The user asks for changes in plain words, often several at once ("the moon bigger, give it a face,
+the car slower"). Map each part to a spec edit with `references/revisions.md`, apply all of them,
+re-render only what changed (stills or sheet first, then the MP4), and say what you changed in one line each.
+Do not rebuild from zero and do not change parts the user did not mention.
+
+## Picking by name
+
+When the user says "show templates", "what can you make", or seems unsure, list template names by category
+from `references/template-library.md` (or `node scripts/templates.mjs list`), 3 to 6 per category, with ratio and length.
+When they pick one, show its scene order and go to Stage 3.
 
 ## Follow the user (required)
 
-- The user's request **always wins** over template and style defaults. Examples:
-  - "my brand colors are teal and orange" → `"style": {"base": "pop-cartoon", "colors": {"accent": "#FF7A00", "accent2": "#14B8A6"}}`
-  - "use an elegant serif font" → override `fonts` (Google Font name plus the `google` parameter).
-  - "no subtitles" → `"captions": false`. "no progress bar" → `"progress": false`.
-  - "use my product photo" → an `image` scene or a prop `{ "src": "product.png" }`.
-  - "just slide between scenes" → `"transition": "slide"` per scene or in the style override.
-  - "faster, more energy" → a style with `motion: "crisp"`, shorter scenes, `textPunch`.
-  - "make the presenter look like me: dark curly hair, glasses, green shirt" → a `character` object: `{ "base": "leo", "glasses": true, "shirt": "#2E8B57" }`.
-- If the engine cannot do something (full-body realistic 3D humans, photoreal rendering, facial motion capture), say so plainly and offer the closest option.
+The user's request always beats template and style defaults:
+- "brand colors teal and orange" → `"style": {"base": "pop-cartoon", "colors": {"accent": "#FF7A00", "accent2": "#14B8A6"}}`
+- "elegant serif" → override `fonts`. "no subtitles" → `"captions": false`. "no sound effects" → `"sfx": false`.
+- "use my product photo" → an `image` scene or a prop `{ "src": "product.png" }`.
+- "make the presenter look like me" → a `character` look object (`{ "base": "leo", "glasses": true, "shirt": "#2E8B57" }`).
+- If the engine cannot do something (photoreal 3D, real maps with borders, facial motion capture), say so and offer the closest option.
 
-## Characters, dialog and lip-sync
+## What the engine has
 
-- `character` props are jointed 2D cartoon puppets. Eight presets: `kai maya nadia leo sora prof max robo`. Any look can be changed (skin, hair style, shirt, hijab, glasses, beard, cap, coat, robot).
-- Actions: `idle walk run jump wave point talk think cheer shrug nod sit`. Moods: `happy neutral sad surprised angry thinking excited`.
-- Characters walk between points (`walkTo` or `path`), face the direction they move, blink, and show speech bubbles (`say`).
-- Lip-sync: with `"talk": true` the mouth follows the scene's `vo` text. If the user supplies their own audio as `voFile`, the mouth follows its loudness frame by frame instead.
-- The `dialog` scene stages a conversation: `cast` plus `lines`, with bubbles and per-line action and mood.
-
-## 3D
-
-`scene3d` renders toon-shaded 3D with three.js (bundled, works offline): primitives (box, sphere, gem, torus, knot, coin…),
-ready models (earth, moon, sun, planet, cloud, tree, house, rocket), and chibi 3D characters that reuse the 2D presets.
-Objects can spin, float, orbit, move or walk; the camera orbits, dollies and rises. Labels follow objects on screen.
-Keep it simple: a few objects, one clear motion per scene.
-
-## Variants and other possibilities
-
-If the user asks for options or the request is open, make **3 variants** at once
-(see `references/scripting.md` § Variants): different visual style, different hook angle, different pacing.
-The core script may stay the same. Render each with `--style` or a separate spec,
-then show a side by side comparison (stills or MP4s) so the user can pick.
-
-## Audio
-
-This plugin makes the visuals. It does not generate voiceover; the user records or generates it with any tool they like.
-
-- `vo` text is the script: it becomes the captions and drives text-based lip-sync, with no audio needed.
-- If the user brings audio files, set `"voFile": "vo/01.mp3"` on a scene or a dialog line and render with `--fit-audio`: scene length follows the audio, the audio is mixed into the MP4, and characters lip-sync to it.
-- Background music: `"audio": {"src": "music.mp3", "volume": 0.15}` at the spec root.
-- Silent MP4s are fine too; the user can add sound later in any editor.
+- **Scenes (23)**: hook, textPunch, illustration, bigNumber, list, steps, compare, chart, timeline, versus, mythFact, quiz,
+  ranking, quote, image, dialog, scene3d, outro, plus clock, flipCounter, crossSection, branches, sunPath.
+- **Backdrops** (`"scenery"` on any scene): night-road, road, hills, farm, mountains, forest, desert, volcano, city, sea, room, space;
+  day, dusk or night; a car that drives, fish, an island or iceberg, an erupting volcano.
+- **Props**: icons, emoji, images, shapes, arrows, waves, characters, `stamp`, `thought`, `tag`.
+- **Characters**: 8 presets (`kai maya nadia leo sora prof max robo`), any look, 12 actions, 7 moods, walking, speech bubbles, lip-sync.
+- **3D**: toon-shaded objects and planets, chibi 3D characters, orbit and dolly cameras, isometric camera (`camera.iso`) for exploded views.
+- **Sound**: automatic effects; your voiceover and music files.
 
 ## Quality rules
 
-- Screen text is not the full voiceover: the screen shows keywords and short titles, `vo` tells the story.
-- Keep the safe zone: no props in the caption band (9:16: y 0.74 to 0.86) unless intended. Characters standing at the bottom should sit left or right of the caption pill.
-- Prop `x`, `y` are 0 to 1 relative to the frame; `size` is a percent of the shorter side.
-- Contrast: on dark styles use `@accent`, `@warm`, `@cool` for lines and arrows.
-- Do not copy characters, logos or assets that belong to other brands or creators; make original ones.
+- Screen text is short (≤ 12 words a card); the narration carries the explanation.
+- Keep out of the caption band (9:16: y 0.74 to 0.86; 16:9: below y 0.84).
+- Prop `x`, `y` are 0 to 1 of the frame; `size` is a percent of the shorter side.
+- Make original characters and art. Do not copy logos, characters or footage from other brands or creators.

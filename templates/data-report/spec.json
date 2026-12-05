@@ -1,0 +1,82 @@
+{
+  "title": "Data report (fill in)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "minimal-swiss",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "kicker": "[Report name, year]",
+      "title": "[Headline finding]",
+      "vo": "[The headline.]"
+    },
+    {
+      "type": "chart",
+      "duration": 6,
+      "title": "[Metric by year]",
+      "unit": "",
+      "items": [
+        {
+          "label": "2022",
+          "value": 40
+        },
+        {
+          "label": "2023",
+          "value": 55
+        },
+        {
+          "label": "2024",
+          "value": 62
+        },
+        {
+          "label": "2025",
+          "value": 81
+        }
+      ],
+      "highlightIndex": 3,
+      "vo": "[Describe the trend.]"
+    },
+    {
+      "type": "compare",
+      "duration": 5,
+      "title": "[Breakdown]",
+      "unit": "%",
+      "items": [
+        {
+          "label": "[Group A]",
+          "value": 48
+        },
+        {
+          "label": "[Group B]",
+          "value": 32
+        },
+        {
+          "label": "[Group C]",
+          "value": 20
+        }
+      ],
+      "vo": "[The breakdown.]"
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "[Key takeaway]",
+      "value": 81,
+      "suffix": "%",
+      "label": "[what it means]",
+      "vo": "[The takeaway.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "[Source: ...]",
+      "cta": "[Full report link]",
+      "vo": "[Where to read more.]"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Visual styles (16) and custom styles
+# Visual styles (24) and custom styles
 
 All styles live in `engine/styles.json`. One spec renders in any style
 (`--style <id>`), because spec colors use palette tokens (`@accent`, `@warm`, …).
@@ -22,13 +22,23 @@ Characters and 3D objects use the same tokens, so they recolor with the style to
 | `islamic-serene` | cream, green and gold, geometric pattern | religious talks, Ramadan, inspiring stories | smooth | zoom |
 | `kids-play` | rainbow, confetti, round | kids' education, letters and animals | bouncy | zoom |
 | `sport-energy` | black and neon, slanted capitals | sports, fitness, motivation | crisp | slide |
+| `night-storybook` | flat night landscapes, soft navy, rounded type | "why does X happen", astronomy for everyone, fables | bouncy | zoom |
+| `storybook-day` | sunny flat illustration, sky blue, rounded type | geography, nature, travel, records | bouncy | zoom |
+| `paper-collage` | kraft paper, cut-paper letters (ransom-note titles), grain | evolution, quirky animal facts, scrapbook look | wobbly | slide |
+| `royal-manuscript` | gold on indigo, Cinzel and Cormorant | kingdoms, empires, legends, ancient history | smooth | flash |
+| `vintage-map` | sepia paper, IM Fell English | routes, expeditions, history over a map | smooth | slide |
+| `holo-hud` | dark sci-fi screen, cyan, uppercase Rajdhani, scanlines | "what if" simulations, space debris, data-heavy science | crisp | flash |
+| `painted-dusk` | purple-orange dusk, Playfair and Lora | disasters, volcanoes, deep time, drama | smooth | zoom |
+| `low-poly` | soft pastel blue, Baloo 2, geometric | sun and shadow, simple 3D explainers, playful science | bouncy | zoom |
 
 ## Picking a style when the user does not name one
 
 1. Match the topic against "Good for".
 2. Match the audience: kids → `kids-play`; professionals → `minimal-swiss` or `neo-brutal`.
 3. Match the user's wording: "spooky" or "mystery" → `night-science` or `history-archive`,
-   "funny" → `pop-cartoon` or `comic-halftone`, "elegant" → `luxury-gold`.
+   "funny" → `pop-cartoon` or `comic-halftone`, "elegant" → `luxury-gold`, "storybook" → `night-storybook` or `storybook-day`,
+   "sci-fi" → `holo-hud`, "old map" → `vintage-map`, "cinematic" → `painted-dusk`.
+4. Offer 4 to 6 of them in the brief (see `brief.md` § Style menu) and let the user pick.
 
 ## Custom style (following a brand or the user's wishes)
 
@@ -61,6 +71,7 @@ Every key that can be overridden:
 | `outline` | line thickness (0 = no outlines) |
 | `radius` | card corner radius (px) |
 | `titleCase` | `none` · `uppercase` |
+| `titleEffect` | `ransom` (each title letter on a paper scrap, as in `paper-collage`) |
 | `titleSkew` | title slant in degrees (for example -8) |
 | `blobs` | `true/false` soft color blobs in the background |
 | `progress` | `true/false` progress bar |

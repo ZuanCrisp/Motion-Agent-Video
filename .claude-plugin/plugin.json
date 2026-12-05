@@ -1,21 +1,25 @@
 {
   "name": "motionagentvideo",
-  "version": "1.1.0",
-  "description": "Chat to video: prompt -> script -> storyboard -> motion graphics or cartoon explainer MP4. 16 visual styles, 18 scene types, 28 templates, animated 2D characters with lip-sync and dialog, and toon-shaded 3D scenes. Follows the brand colors, fonts, logo, images, ratio and length the user asks for.",
+  "version": "1.2.0",
+  "description": "Idea to video: a short brief, three concepts, a script per scene, then a motion graphics or cartoon explainer MP4, revised from plain sentences. 43 named ready templates, 24 visual styles, 23 scene types, illustrated backdrops, 2D characters with lip-sync and dialog, toon 3D and isometric scenes, automatic sound effects. Follows the brand colors, fonts, logo, images, ratio and length the user asks for.",
   "author": {
     "name": "ZuanCrisp"
   },
   "keywords": [
-    "video",
-    "motion-graphics",
-    "explainer",
-    "shorts",
-    "reels",
-    "tiktok",
-    "templates",
+    "3d",
+    "brief",
     "characters",
+    "explainer",
+    "isometric",
     "lip-sync",
-    "3d"
+    "motion-graphics",
+    "reels",
+    "shorts",
+    "sound-effects",
+    "storybook",
+    "templates",
+    "tiktok",
+    "video"
   ],
   "license": "MIT",
   "repository": "https://github.com/ZuanCrisp/Motion-Agent-Video"

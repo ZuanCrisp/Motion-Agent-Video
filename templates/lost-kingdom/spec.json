@@ -1,0 +1,86 @@
+{
+  "title": "The kingdom history forgot",
+  "format": "9:16",
+  "fps": 30,
+  "style": "royal-manuscript",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "kicker": "A kingdom whose name was",
+      "title": "LOST",
+      "props": [
+        {
+          "icon": "crown",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 18,
+          "at": 0.3
+        },
+        {
+          "icon": "ship",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 26,
+          "at": 0.6,
+          "loop": "bob"
+        }
+      ],
+      "y": 0.45,
+      "vo": "For centuries, even its name was forgotten."
+    },
+    {
+      "type": "timeline",
+      "duration": 7,
+      "title": "Srivijaya",
+      "events": [
+        {
+          "year": "600s",
+          "text": "Rises on Sumatra, rules the sea trade",
+          "icon": "ship"
+        },
+        {
+          "year": "671",
+          "text": "A Chinese monk counts over 1,000 monks there",
+          "icon": "book"
+        },
+        {
+          "year": "1200s",
+          "text": "Fades as rivals take the trade",
+          "icon": "flag"
+        }
+      ],
+      "vo": "Srivijaya grew rich on Sumatra by controlling the sea trade. In six seventy one, a Chinese monk found over a thousand monks studying there."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Buddhist monks studying",
+      "value": 1000,
+      "prefix": "",
+      "suffix": "+",
+      "label": "reported by the traveller Yijing",
+      "vo": "It was a major centre of learning in Asia."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4.5,
+      "title": "Rediscovered in",
+      "value": "1918",
+      "from": "1200",
+      "label": "by the historian George Cœdès",
+      "vo": "Then it vanished from memory until the historian George Cœdès named it again in nineteen eighteen."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Remember Srivijaya",
+      "cta": "Follow for more history",
+      "vo": "Remember Srivijaya. Follow for more history."
+    }
+  ]
+}

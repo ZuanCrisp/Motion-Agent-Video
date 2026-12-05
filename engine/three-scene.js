@@ -293,7 +293,12 @@
         return { o, obj, holder, sc, blob, label, at: o.at ?? 0.2 + i * 0.15 };
       });
 
-      const cam = new T.PerspectiveCamera(s.camera?.fov ?? 40, W / H, 0.1, 200);
+      // `camera.iso: true` gives an orthographic isometric view (diorama look); `zoom` sets the visible height in world units.
+      const iso = !!s.camera?.iso;
+      const viewH = s.camera?.zoom ?? (ctx.P ? 11 : 7);
+      const cam = iso
+        ? new T.OrthographicCamera((-viewH * W) / H / 2, (viewH * W) / H / 2, viewH / 2, -viewH / 2, 0.1, 200)
+        : new T.PerspectiveCamera(s.camera?.fov ?? 40, W / H, 0.1, 200);
       const tmp = new T.Vector3();
 
       ups.push((lt) => {
@@ -352,10 +357,16 @@
         const kE = ctx.Ease.inOutCubic(k);
         const d0 = c.distance ?? (ctx.P ? 13.5 : 8);
         const d = d0 + ((c.dollyTo ?? d0) - d0) * kE;
-        const ang = ((c.angle ?? 0) + (c.orbit ?? 25) * kE) * DEG;
-        const hgt = (c.height ?? 2.4) + ((c.heightTo ?? c.height ?? 2.4) - (c.height ?? 2.4)) * kE;
+        const ang = ((c.angle ?? (iso ? 45 : 0)) + (c.orbit ?? (iso ? 0 : 25)) * kE) * DEG;
+        const hgt = iso ? d * 0.5774 : (c.height ?? 2.4) + ((c.heightTo ?? c.height ?? 2.4) - (c.height ?? 2.4)) * kE;
         const [txx, tyy, tzz] = c.target || [0, 0.7, 0];
-        cam.position.set(txx + Math.sin(ang) * d, tyy + hgt, tzz + Math.cos(ang) * d);
+        if (iso) {
+          const z = 1 + ((c.zoomTo ?? viewH) / viewH - 1) * kE;
+          cam.zoom = 1 / z;
+          cam.updateProjectionMatrix();
+        }
+        const hd = iso ? d * 0.8165 : d;
+        cam.position.set(txx + Math.sin(ang) * hd, tyy + hgt, tzz + Math.cos(ang) * hd);
         cam.lookAt(txx, tyy, tzz);
         cam.updateMatrixWorld();
         renderer.render(scene, cam);

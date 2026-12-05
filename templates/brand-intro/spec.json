@@ -1,0 +1,30 @@
+{
+  "title": "Channel intro / logo opener (5 s)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "neo-brutal",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "textPunch",
+      "duration": 2.2,
+      "lines": [
+        "[LEARN]",
+        "[BUILD]",
+        "[SHARE]"
+      ],
+      "stack": true
+    },
+    {
+      "type": "outro",
+      "duration": 2.8,
+      "title": "[Channel name]",
+      "sub": "[Tagline]",
+      "cta": "Subscribe"
+    }
+  ],
+  "sfx": true
+}

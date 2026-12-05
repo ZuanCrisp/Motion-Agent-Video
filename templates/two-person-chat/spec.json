@@ -1,0 +1,82 @@
+{
+  "title": "Why is the sea salty? (two-person chat)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "pop-cartoon",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "Why is the sea SALTY?",
+      "highlight": [
+        "SALTY"
+      ],
+      "scenery": "sea",
+      "y": 0.2,
+      "vo": "Why is the sea salty, when rivers are not?"
+    },
+    {
+      "type": "dialog",
+      "title": "On the shore",
+      "scenery": {
+        "scenery": "hills",
+        "time": "day",
+        "ground": "#E9D3A0"
+      },
+      "cast": [
+        {
+          "id": "m",
+          "character": "maya"
+        },
+        {
+          "id": "r",
+          "character": "robo"
+        }
+      ],
+      "lines": [
+        {
+          "who": "m",
+          "text": "Rivers are fresh. Why is the sea salty?",
+          "action": "think"
+        },
+        {
+          "who": "r",
+          "text": "Rain wears down rocks and picks up minerals.",
+          "action": "point"
+        },
+        {
+          "who": "r",
+          "text": "Rivers carry them to the sea.",
+          "action": "talk"
+        },
+        {
+          "who": "m",
+          "text": "And the water evaporates, the salt stays!",
+          "action": "cheer",
+          "mood": "excited"
+        }
+      ]
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Salt in seawater",
+      "value": 3.5,
+      "decimals": 1,
+      "suffix": "%",
+      "label": "about 35 grams per liter",
+      "vo": "Seawater is about three and a half percent salt, around thirty five grams in every liter."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Millions of years of rivers",
+      "cta": "Follow for more",
+      "vo": "It took millions of years of rivers. Follow for more."
+    }
+  ]
+}

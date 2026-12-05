@@ -1,0 +1,91 @@
+{
+  "title": "Product ad (fill in your product)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "retro-pastel",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "[Problem your buyer has?]",
+      "highlight": [],
+      "props": [
+        {
+          "emoji": "😩",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 24,
+          "at": 0.4,
+          "loop": "wiggle"
+        }
+      ],
+      "y": 0.32,
+      "vo": "[A problem your buyer knows, in one line.]"
+    },
+    {
+      "type": "illustration",
+      "duration": 4,
+      "title": "[Product name]",
+      "props": [
+        {
+          "emoji": "🧋",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 36,
+          "at": 0.3,
+          "enter": "zoom",
+          "loop": "float"
+        },
+        {
+          "stamp": "NEW",
+          "x": 0.72,
+          "y": 0.34,
+          "at": 1,
+          "size": 7
+        }
+      ],
+      "vo": "[Meet the product. Swap the emoji for your photo with \"src\".]"
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "Why people love it",
+      "items": [
+        {
+          "icon": "check",
+          "text": "[Benefit 1]"
+        },
+        {
+          "icon": "check",
+          "text": "[Benefit 2]"
+        },
+        {
+          "icon": "check",
+          "text": "[Benefit 3]"
+        }
+      ],
+      "vo": "[Three benefits, plain words.]"
+    },
+    {
+      "type": "bigNumber",
+      "duration": 3.5,
+      "title": "Only",
+      "value": 25,
+      "prefix": "$",
+      "suffix": "",
+      "label": "[price note, e.g. this week only]",
+      "vo": "[Price and offer.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "[Order now]",
+      "cta": "[Link in bio]",
+      "vo": "[Call to action.]"
+    }
+  ]
+}

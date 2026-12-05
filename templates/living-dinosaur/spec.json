@@ -1,0 +1,121 @@
+{
+  "title": "Is a chicken a dinosaur?",
+  "format": "16:9",
+  "fps": 30,
+  "style": "paper-collage",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "A CHICKEN is a dinosaur?!",
+      "highlight": [
+        "CHICKEN"
+      ],
+      "props": [
+        {
+          "icon": "dino",
+          "x": 0.75,
+          "y": 0.62,
+          "size": 30,
+          "at": 0.5
+        },
+        {
+          "emoji": "🐔",
+          "x": 0.25,
+          "y": 0.66,
+          "size": 22,
+          "at": 0.8
+        }
+      ],
+      "vo": "Is the chicken in the yard actually a dinosaur?"
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "The asteroid hit",
+      "value": 66,
+      "suffix": " million",
+      "label": "years ago, most dinosaurs died out",
+      "vo": "Sixty six million years ago an asteroid ended the age of the dinosaurs. Most of them.",
+      "scenery": {
+        "scenery": "space"
+      },
+      "icon": "fire"
+    },
+    {
+      "type": "branches",
+      "duration": 6,
+      "title": "One family tree",
+      "root": "Early dinosaurs",
+      "tips": [
+        {
+          "emoji": "🦕",
+          "label": "Sauropods"
+        },
+        {
+          "emoji": "🦖",
+          "label": "T. rex"
+        },
+        {
+          "emoji": "🦅",
+          "label": "Raptor kin"
+        },
+        {
+          "emoji": "🐔",
+          "label": "Birds"
+        }
+      ],
+      "highlight": 3,
+      "note": "One branch survived: birds",
+      "highlightWords": [
+        "birds"
+      ],
+      "vo": "One group of feathered dinosaurs survived. Their descendants are the birds."
+    },
+    {
+      "type": "mythFact",
+      "duration": 5,
+      "myth": "Birds are just related to dinosaurs",
+      "fact": "Scientists classify birds as living dinosaurs",
+      "vo": "Biologists do not just call birds relatives. They classify them as dinosaurs."
+    },
+    {
+      "type": "illustration",
+      "duration": 4,
+      "title": "Still not extinct",
+      "scenery": {
+        "scenery": "farm",
+        "time": "day"
+      },
+      "props": [
+        {
+          "emoji": "🐔",
+          "x": 0.6,
+          "y": 0.7,
+          "size": 16,
+          "at": 0.4,
+          "loop": "bob"
+        },
+        {
+          "stamp": "NOT EXTINCT",
+          "x": 0.5,
+          "y": 0.35,
+          "at": 1.2,
+          "size": 6
+        }
+      ],
+      "vo": "So dinosaurs never fully went away. One is pecking in the yard."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Look again at your lunch",
+      "cta": "Follow for more",
+      "vo": "Follow for more."
+    }
+  ]
+}

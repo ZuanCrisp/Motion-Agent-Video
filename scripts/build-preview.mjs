@@ -32,10 +32,13 @@ const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 inlineAssets(spec, path.dirname(specPath));
 const styles = fs.readFileSync(path.join(ROOT, 'engine/styles.json'), 'utf8');
 // Engine plus its modules, inlined in load order (three.js first, so 3D scenes work offline).
-const engine = ['engine/vendor/three.iife.js', 'engine/motion-engine.js', 'engine/character.js', 'engine/three-scene.js']
+const engine = ['engine/vendor/three.iife.js', 'engine/motion-engine.js', 'engine/character.js', 'engine/three-scene.js', 'engine/scenery.js']
   .map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/<\/script/gi, '<\\/script'))
   .join('\n;\n');
 const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+// Template library, inlined so the picker works offline.
+const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates/index.json'), 'utf8')).templates
+  .map((t) => ({ id: t.id, name: t.name, category: t.category, format: t.format, seconds: t.seconds, style: t.style, summary: t.summary, spec: JSON.parse(fs.readFileSync(path.join(ROOT, t.path), 'utf8')) }));
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -66,6 +69,14 @@ const html = `<!DOCTYPE html>
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips button { padding: 4px 9px; font-size: 12px; }
   .chips button.on { background: #ff5a5f; border-color: #ff5a5f; color: #fff; }
+  details { border: 1px solid #26262e; border-radius: 10px; padding: 10px 12px; background: #131318; }
+  summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 10px; }
+  select, input[type=text] { width: 100%; }
+  input[type=text] { background: #16161c; color: #dcdce4; border: 1px solid #2c2c36; border-radius: 8px; padding: 7px 10px; font: inherit; }
+  .row { margin-bottom: 10px; }
+  #tplInfo { margin-top: 6px; }
+  #prompt { height: 150px; }
   @media (max-width: 900px) { body { grid-template-columns: 1fr; height: auto; } #viewport { height: 70vh; } }
 </style>
 </head>
@@ -80,7 +91,27 @@ const html = `<!DOCTYPE html>
 </main>
 <aside>
   <h1>motionagentvideo · preview</h1>
+  <details open>
+    <summary>Templates (${lib.length})</summary>
+    <select id="tpl" aria-label="Template"></select>
+    <div id="tplInfo" class="hint"></div>
+  </details>
+  <div><label>Format</label><div class="chips" id="formats"></div></div>
   <div><label>Visual style</label><div class="chips" id="chips"></div></div>
+  <details>
+    <summary>Prompt builder</summary>
+    <div class="row"><label for="pTopic">1. What is it about?</label><input type="text" id="pTopic" placeholder="why ice floats"></div>
+    <div class="row"><label>2. Who is it for?</label><div class="chips" data-q="aud"></div></div>
+    <div class="row"><label>3. Format</label><div class="chips" data-q="fmt"></div></div>
+    <div class="row"><label>4. Length</label><div class="chips" data-q="len"></div></div>
+    <div class="row"><label for="pStyle">5. Visual style</label><select id="pStyle"></select></div>
+    <div class="row"><label for="pDetail">Details: objects, camera, mood</label><input type="text" id="pDetail" placeholder="an iceberg and fish; calm camera; curious mood"></div>
+    <div class="row"><label for="pBrand">Brand: colors, logo, @handle</label><input type="text" id="pBrand" placeholder="@myhandle"></div>
+    <div class="row"><label>Sound</label><div class="chips" data-q="snd"></div></div>
+    <label for="prompt">Ready prompt: paste it into any chat agent that has the motionagentvideo skill or prompt</label>
+    <textarea id="prompt" readonly></textarea>
+    <div class="bar" style="margin-top:8px"><button id="copyPrompt">Copy prompt</button></div>
+  </details>
   <div>
     <label for="json">Spec JSON (paste the output from Claude, ChatGPT or Gemini, then press Apply)</label>
     <textarea id="json" spellcheck="false"></textarea>
@@ -92,6 +123,7 @@ const html = `<!DOCTYPE html>
 <script>${engine}</script>
 <script>
 const STYLES = ${styles};
+const LIB = ${json(lib)};
 let spec = ${json(spec)};
 let eng = null, styleId = null, t = 1.5, playing = false, last = 0;
 const $ = (id) => document.getElementById(id);
@@ -116,7 +148,7 @@ async function mount() {
   try {
     eng = await MotionAgent.mount($('stage'), spec, STYLES, { styleId });
     t = Math.min(t, eng.duration);
-    fit(); show(); chips();
+    fit(); show(); chips(); formats();
   } catch (e) { $('err').textContent = String(e.message || e); }
 }
 function chips() {
@@ -151,6 +183,72 @@ $('apply').onclick = () => {
   catch (e) { $('err').textContent = 'Invalid JSON: ' + e.message; }
 };
 $('copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText($('json').value);
+// ---- template picker
+(function () {
+  const sel = $('tpl');
+  const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Pick a template…'; sel.appendChild(o0);
+  let group = null, cat = '';
+  for (const t of LIB) {
+    if (t.category !== cat) { cat = t.category; group = document.createElement('optgroup'); group.label = cat; sel.appendChild(group); }
+    const o = document.createElement('option'); o.value = t.id; o.textContent = t.name + '  ·  ' + t.format + ' · ' + t.seconds + ' s'; group.appendChild(o);
+  }
+  sel.onchange = () => {
+    const t = LIB.find((x) => x.id === sel.value);
+    if (!t) return;
+    spec = JSON.parse(JSON.stringify(t.spec)); styleId = null; t0reset();
+    $('json').value = JSON.stringify(spec, null, 2);
+    $('tplInfo').textContent = t.summary + ' (id: ' + t.id + ')';
+    mount();
+  };
+})();
+function t0reset() { t = 1.5; playing = false; $('play').textContent = '▶ Play'; }
+// ---- format switch for the current spec
+function formats() {
+  $('formats').innerHTML = '';
+  for (const f of ['9:16', '16:9', '1:1', '4:5']) {
+    const b = document.createElement('button');
+    b.textContent = f;
+    if ((spec.format || '9:16') === f) b.className = 'on';
+    b.onclick = () => { spec.format = f; $('json').value = JSON.stringify(spec, null, 2); mount(); };
+    $('formats').appendChild(b);
+  }
+}
+// ---- prompt builder
+const Q = {
+  aud: ['everyone', 'students', 'kids', 'customers', 'a niche audience'],
+  fmt: ['9:16 vertical', '16:9 horizontal', '1:1 square', '4:5 feed'],
+  len: ['15-second', '30-second', '60-second', '2 to 3 minute'],
+  snd: ['silent + sound effects', 'my music file', 'my own voiceover per scene', 'no sound at all'],
+};
+const pick = { aud: 0, fmt: 0, len: 1, snd: 0 };
+document.querySelectorAll('[data-q]').forEach((box) => {
+  const q = box.dataset.q;
+  Q[q].forEach((v, i) => {
+    const b = document.createElement('button'); b.textContent = v;
+    b.onclick = () => { pick[q] = i; [...box.children].forEach((c, j) => c.className = j === i ? 'on' : ''); buildPrompt(); };
+    if (i === pick[q]) b.className = 'on';
+    box.appendChild(b);
+  });
+});
+for (const [id, st] of Object.entries(STYLES)) {
+  const o = document.createElement('option'); o.value = id; o.textContent = st.name + ' (' + id + ')'; $('pStyle').appendChild(o);
+}
+function buildPrompt() {
+  const st = STYLES[$('pStyle').value];
+  const topic = $('pTopic').value.trim() || '[topic]';
+  const lines = [
+    'Make a ' + Q.len[pick.len] + ' ' + Q.fmt[pick.fmt].split(' ')[0] + ' video about ' + topic + ' for ' + Q.aud[pick.aud] + '.',
+    'Style: ' + $('pStyle').value + (st ? ' (' + st.name + ', good for ' + st.bestFor + ')' : '') + '.',
+  ];
+  if ($('pDetail').value.trim()) lines.push('Details: ' + $('pDetail').value.trim() + '.');
+  if ($('pBrand').value.trim()) lines.push('Brand: ' + $('pBrand').value.trim() + '.');
+  lines.push('Sound: ' + Q.snd[pick.snd] + '.');
+  lines.push('First show me three concepts, then the script per scene, then build it.');
+  $('prompt').value = lines.join('\\n');
+}
+['pTopic', 'pDetail', 'pBrand', 'pStyle'].forEach((id) => $(id).addEventListener('input', buildPrompt));
+$('copyPrompt').onclick = () => navigator.clipboard && navigator.clipboard.writeText($('prompt').value);
+buildPrompt();
 window.addEventListener('resize', fit);
 mount().then(() => requestAnimationFrame((n) => { last = n; loop(n); }));
 </script>

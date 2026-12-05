@@ -1,0 +1,69 @@
+{
+  "title": "The city that stopped in a day",
+  "format": "9:16",
+  "fps": 30,
+  "style": "painted-dusk",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "A city lost in ONE day",
+      "highlight": [
+        "ONE"
+      ],
+      "scenery": "volcano",
+      "y": 0.22,
+      "vo": "A whole city buried in a single day."
+    },
+    {
+      "type": "timeline",
+      "duration": 6,
+      "title": "Pompeii, 79 AD",
+      "events": [
+        {
+          "year": "Noon",
+          "text": "Vesuvius erupts; ash and pumice rain down",
+          "icon": "fire"
+        },
+        {
+          "year": "Night",
+          "text": "Roofs collapse under the weight",
+          "icon": "house"
+        },
+        {
+          "year": "Morning",
+          "text": "Hot gas and ash bury the city",
+          "icon": "cloud"
+        }
+      ],
+      "vo": "In seventy nine A D, Mount Vesuvius buried Pompeii under metres of ash."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4.5,
+      "title": "Excavations began",
+      "value": "1748",
+      "from": "0079",
+      "label": "almost 1,700 years later",
+      "vo": "It stayed hidden until digging began in seventeen forty eight."
+    },
+    {
+      "type": "quote",
+      "duration": 4.5,
+      "text": "Streets, bread, even graffiti were preserved.",
+      "author": "a frozen moment",
+      "vo": "Streets, bakeries and even wall graffiti were preserved."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Time stopped here",
+      "cta": "Follow for more",
+      "vo": "Follow for more."
+    }
+  ]
+}

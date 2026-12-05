@@ -1,0 +1,115 @@
+{
+  "title": "How far is the Sun?",
+  "format": "16:9",
+  "fps": 30,
+  "style": "night-storybook",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "kicker": "Earth → Sun",
+      "title": "150 MILLION km",
+      "highlight": [
+        "MILLION"
+      ],
+      "props": [
+        {
+          "icon": "earth",
+          "face": true,
+          "x": 0.15,
+          "y": 0.75,
+          "size": 18,
+          "at": 0.4
+        },
+        {
+          "icon": "sun",
+          "face": true,
+          "x": 0.85,
+          "y": 0.72,
+          "size": 30,
+          "at": 0.6,
+          "loop": "pulse"
+        }
+      ],
+      "vo": "The Sun is about one hundred fifty million kilometres from Earth. What does that even mean?"
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Drive there at 100 km/h",
+      "scenery": {
+        "scenery": "road",
+        "time": "day",
+        "car": {
+          "at": 0.3,
+          "dur": 3,
+          "to": 0.6
+        }
+      },
+      "vo": "Picture driving there at a hundred kilometres an hour, never stopping."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4.5,
+      "title": "Leave in 2026, arrive in",
+      "value": "2197",
+      "from": "2026",
+      "label": "about 171 years on the road",
+      "highlight": [
+        "171"
+      ],
+      "vo": "You would arrive around the year twenty one ninety seven. About a hundred seventy one years."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Light is faster",
+      "value": 8,
+      "suffix": " min 20 s",
+      "label": "for sunlight to reach us",
+      "icon": "sun",
+      "vo": "Sunlight covers it in about eight minutes and twenty seconds."
+    },
+    {
+      "type": "illustration",
+      "duration": 4,
+      "title": "You see the Sun as it was",
+      "note": "8 minutes ago",
+      "noteY": 0.7,
+      "props": [
+        {
+          "icon": "sun",
+          "face": true,
+          "x": 0.5,
+          "y": 0.45,
+          "size": 30,
+          "at": 0.3
+        },
+        {
+          "stamp": "NOT LIVE",
+          "x": 0.68,
+          "y": 0.6,
+          "rotate": -10,
+          "at": 1.4,
+          "size": 6
+        }
+      ],
+      "scenery": "space",
+      "vo": "So the Sun you see is a picture from eight minutes ago."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Space is BIG",
+      "highlight": [
+        "BIG"
+      ],
+      "cta": "Follow for more",
+      "vo": "Space is big. Follow for more."
+    }
+  ]
+}

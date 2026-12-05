@@ -1,0 +1,65 @@
+{
+  "title": "News in 60 seconds (fill in)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "breaking-news",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "kicker": "Breaking",
+      "title": "[Headline in 6 words]",
+      "vo": "[Headline.]"
+    },
+    {
+      "type": "timeline",
+      "duration": 6,
+      "title": "What happened",
+      "events": [
+        {
+          "year": "[time]",
+          "text": "[event 1]"
+        },
+        {
+          "year": "[time]",
+          "text": "[event 2]"
+        },
+        {
+          "year": "[time]",
+          "text": "[event 3]"
+        }
+      ],
+      "vo": "[The sequence of events.]"
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "[Key number]",
+      "value": 100,
+      "label": "[what it counts, source]",
+      "vo": "[The number and source.]"
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "What it means",
+      "items": [
+        "[Effect 1]",
+        "[Effect 2]",
+        "[Effect 3]"
+      ],
+      "vo": "[Why it matters.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "[What's next]",
+      "cta": "Follow for updates",
+      "vo": "[What to watch.]"
+    }
+  ]
+}

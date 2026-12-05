@@ -1,0 +1,199 @@
+{
+  "title": "What is inside a phone? (exploded view)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "minimal-swiss",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "What is inside your phone?",
+      "highlight": [
+        "inside"
+      ],
+      "vo": "What is actually inside your phone?",
+      "props": [
+        {
+          "emoji": "📱",
+          "x": 0.5,
+          "y": 0.66,
+          "size": 22,
+          "at": 0.4,
+          "loop": "wiggle"
+        }
+      ],
+      "y": 0.36
+    },
+    {
+      "type": "scene3d",
+      "duration": 8,
+      "title": "Five layers",
+      "camera": {
+        "iso": true,
+        "zoom": 9,
+        "orbit": 8
+      },
+      "floor": false,
+      "objects": [
+        {
+          "shape": "box",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            2,
+            0.12,
+            4
+          ],
+          "color": "#2B2D42",
+          "label": "Back case",
+          "at": 0.3,
+          "moveTo": {
+            "pos": [
+              0,
+              -1.2,
+              0
+            ],
+            "at": 1.2,
+            "dur": 1.2
+          }
+        },
+        {
+          "shape": "box",
+          "pos": [
+            0,
+            0.13,
+            0
+          ],
+          "scale": [
+            1.6,
+            0.14,
+            2.2
+          ],
+          "color": "@green",
+          "label": "Battery",
+          "at": 0.4,
+          "moveTo": {
+            "pos": [
+              0,
+              -0.3,
+              0
+            ],
+            "at": 1.4,
+            "dur": 1.2
+          }
+        },
+        {
+          "shape": "box",
+          "pos": [
+            0,
+            0.26,
+            0
+          ],
+          "scale": [
+            1.8,
+            0.06,
+            3.6
+          ],
+          "color": "@accent2",
+          "label": "Circuit board",
+          "at": 0.5,
+          "moveTo": {
+            "pos": [
+              0,
+              0.6,
+              0
+            ],
+            "at": 1.6,
+            "dur": 1.2
+          }
+        },
+        {
+          "shape": "box",
+          "pos": [
+            0,
+            0.33,
+            0
+          ],
+          "scale": [
+            1.9,
+            0.06,
+            3.8
+          ],
+          "color": "@warm",
+          "label": "Display",
+          "at": 0.6,
+          "moveTo": {
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "at": 1.8,
+            "dur": 1.2
+          }
+        },
+        {
+          "shape": "box",
+          "pos": [
+            0,
+            0.4,
+            0
+          ],
+          "scale": [
+            2,
+            0.04,
+            4
+          ],
+          "color": "#BFE6F7",
+          "material": "glass",
+          "label": "Glass",
+          "at": 0.7,
+          "moveTo": {
+            "pos": [
+              0,
+              2.4,
+              0
+            ],
+            "at": 2,
+            "dur": 1.2
+          }
+        }
+      ],
+      "vo": "Pull it apart and you find five layers: the back case, the battery, the circuit board, the display and the glass."
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "What each layer does",
+      "items": [
+        {
+          "icon": "bulb",
+          "text": "Display: makes the picture"
+        },
+        {
+          "icon": "molecule",
+          "text": "Board: the brain and memory"
+        },
+        {
+          "icon": "fire",
+          "text": "Battery: stores the energy"
+        }
+      ],
+      "vo": "The display makes the picture, the board does the thinking, and the battery holds the energy."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Thin, but packed",
+      "cta": "Which gadget next?",
+      "vo": "Which gadget should we open next?"
+    }
+  ]
+}

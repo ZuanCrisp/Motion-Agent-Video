@@ -1,0 +1,169 @@
+{
+  "title": "Why does the Moon follow us?",
+  "format": "16:9",
+  "fps": 30,
+  "style": "night-storybook",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "Why does the MOON follow us?",
+      "highlight": [
+        "MOON"
+      ],
+      "y": 0.2,
+      "scenery": {
+        "scenery": "night-road",
+        "car": {
+          "at": 0.3,
+          "dur": 2.5,
+          "to": 0.4
+        },
+        "moon": [
+          0.86,
+          0.46
+        ]
+      },
+      "vo": "You are in the car at night, and the Moon keeps up with you the whole way."
+    },
+    {
+      "type": "illustration",
+      "duration": 4,
+      "scenery": {
+        "scenery": "night-road",
+        "car": {
+          "from": 0.3,
+          "to": 0.75,
+          "dur": 3.5
+        },
+        "moon": [
+          0.6,
+          0.3
+        ]
+      },
+      "props": [
+        {
+          "stamp": "NO!",
+          "x": 0.3,
+          "y": 0.3,
+          "at": 1.4
+        }
+      ],
+      "title": "Is it really following?",
+      "vo": "Is it really following us? No. It only looks that way."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "scenery": {
+        "scenery": "night-road",
+        "moon": [
+          0.75,
+          0.25
+        ]
+      },
+      "props": [
+        {
+          "tag": "Distance to the Moon",
+          "value": "384,400 km",
+          "x": 0.3,
+          "y": 0.3,
+          "at": 0.4
+        },
+        {
+          "tag": "A long drive home",
+          "value": "50 km",
+          "x": 0.3,
+          "y": 0.52,
+          "at": 1.6,
+          "valueColor": "@accent2"
+        }
+      ],
+      "vo": "The Moon is about three hundred eighty four thousand kilometres away. Your drive is tiny next to that."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "scenery": {
+        "scenery": "room",
+        "outside": "night",
+        "screen": false
+      },
+      "props": [
+        {
+          "character": "kai",
+          "x": 0.3,
+          "y": 0.92,
+          "size": 44,
+          "action": "think",
+          "mood": "thinking"
+        },
+        {
+          "thought": [
+            "🌳",
+            "🏠",
+            "🌙"
+          ],
+          "x": 0.66,
+          "y": 0.3,
+          "from": [
+            0.4,
+            0.5
+          ],
+          "at": 0.6
+        }
+      ],
+      "vo": "Trees and houses near the road fly past. Something that far away barely moves, so it seems to stay with you."
+    },
+    {
+      "type": "illustration",
+      "duration": 5,
+      "title": "Near things fly past, far things crawl",
+      "props": [
+        {
+          "tag": "Tree by the road",
+          "value": "10 m away",
+          "x": 0.28,
+          "y": 0.42,
+          "at": 0.3
+        },
+        {
+          "icon": "tree",
+          "x": 0.28,
+          "y": 0.68,
+          "size": 16,
+          "at": 0.4,
+          "loop": "shake"
+        },
+        {
+          "tag": "The Moon",
+          "value": "384,400 km away",
+          "x": 0.72,
+          "y": 0.42,
+          "at": 1.2,
+          "valueColor": "@accent2"
+        },
+        {
+          "icon": "moon",
+          "face": true,
+          "x": 0.72,
+          "y": 0.68,
+          "size": 16,
+          "at": 1.3
+        }
+      ],
+      "vo": "A tree ten metres away flies past your window. The Moon is so far away it barely seems to move. Mountains do the same."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Mystery solved",
+      "cta": "Follow for more",
+      "vo": "Mystery solved. Follow for more."
+    }
+  ]
+}

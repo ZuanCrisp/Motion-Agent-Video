@@ -1,0 +1,159 @@
+{
+  "title": "The animal that makes cube-shaped poop",
+  "format": "9:16",
+  "fps": 30,
+  "style": "paper-collage",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "This animal poops CUBES",
+      "highlight": [
+        "CUBES"
+      ],
+      "props": [
+        {
+          "emoji": "🟫",
+          "x": 0.35,
+          "y": 0.62,
+          "size": 14,
+          "at": 0.6,
+          "enter": "drop"
+        },
+        {
+          "emoji": "🟫",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 14,
+          "at": 0.8,
+          "enter": "drop"
+        },
+        {
+          "emoji": "🟫",
+          "x": 0.65,
+          "y": 0.62,
+          "size": 14,
+          "at": 1,
+          "enter": "drop"
+        }
+      ],
+      "y": 0.3,
+      "vo": "There is an animal that poops perfect little cubes."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Meet the wombat",
+      "scenery": {
+        "scenery": "hills",
+        "time": "day"
+      },
+      "props": [
+        {
+          "icon": "wombat",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 26,
+          "at": 0.3,
+          "loop": "bob"
+        },
+        {
+          "tag": "Lives in",
+          "value": "Australia",
+          "x": 0.5,
+          "y": 0.32,
+          "at": 1
+        }
+      ],
+      "vo": "Meet the wombat, a chunky burrowing animal from Australia."
+    },
+    {
+      "type": "illustration",
+      "duration": 5.5,
+      "title": "How the cubes form",
+      "note": "The gut walls are stiff in some places and stretchy in others, so they shape the poop into blocks",
+      "noteY": 0.6,
+      "props": [
+        {
+          "shape": "rect",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 12,
+          "color": "@accent",
+          "at": 0.3,
+          "rotate": 6
+        },
+        {
+          "shape": "rect",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 12,
+          "color": "@accent2",
+          "at": 0.5
+        },
+        {
+          "shape": "rect",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 12,
+          "color": "@warm",
+          "at": 0.7,
+          "rotate": -6
+        }
+      ],
+      "vo": "Parts of their gut are stiff and parts are stretchy. As the poop moves through, it gets pressed into blocks."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Cubes per night",
+      "value": 100,
+      "prefix": "up to ",
+      "suffix": "",
+      "label": "stacked on rocks and logs",
+      "vo": "A wombat can leave up to around a hundred cubes a night."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Why stack them?",
+      "props": [
+        {
+          "icon": "wombat",
+          "x": 0.32,
+          "y": 0.56,
+          "size": 26,
+          "at": 0.2
+        },
+        {
+          "thought": [
+            "🪨",
+            "🟫",
+            "📍"
+          ],
+          "x": 0.62,
+          "y": 0.32,
+          "from": [
+            0.36,
+            0.44
+          ],
+          "at": 0.6
+        }
+      ],
+      "note": "Cubes don't roll away, so they work as smelly signposts",
+      "noteY": 0.72,
+      "vo": "Cubes do not roll away, so they work as smelly signposts for other wombats."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Nature is weird",
+      "cta": "Follow for more",
+      "vo": "Nature is weird. Follow for more."
+    }
+  ]
+}

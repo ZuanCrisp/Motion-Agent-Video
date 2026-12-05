@@ -1,0 +1,73 @@
+{
+  "title": "How-to tutorial (fill in)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "school-notebook",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "[Do X] in 60 seconds",
+      "highlight": [],
+      "vo": "[Show the result first.]"
+    },
+    {
+      "type": "list",
+      "duration": 4.5,
+      "title": "You need",
+      "items": [
+        {
+          "icon": "check",
+          "text": "[Item 1]"
+        },
+        {
+          "icon": "check",
+          "text": "[Item 2]"
+        },
+        {
+          "icon": "check",
+          "text": "[Item 3]"
+        }
+      ],
+      "vo": "[What you need.]"
+    },
+    {
+      "type": "steps",
+      "duration": 7,
+      "title": "Steps",
+      "items": [
+        {
+          "head": "[Step 1]",
+          "text": "[detail]"
+        },
+        {
+          "head": "[Step 2]",
+          "text": "[detail]"
+        },
+        {
+          "head": "[Step 3]",
+          "text": "[detail]"
+        }
+      ],
+      "vo": "[Walk through the steps.]"
+    },
+    {
+      "type": "mythFact",
+      "duration": 4.5,
+      "myth": "[Common mistake]",
+      "fact": "[Do this instead]",
+      "vo": "[The mistake most people make.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Save this for later",
+      "cta": "Follow for more tips",
+      "vo": "[Call to action.]"
+    }
+  ]
+}

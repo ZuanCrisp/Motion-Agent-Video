@@ -1,0 +1,139 @@
+{
+  "title": "What if you fell through a hole in Earth?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "holo-hud",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "title": "What if you JUMPED into a hole through Earth?",
+      "highlight": [
+        "JUMPED"
+      ],
+      "props": [
+        {
+          "icon": "earth",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 30,
+          "at": 0.3
+        }
+      ],
+      "y": 0.25,
+      "vo": "What if you dug a hole straight through Earth and jumped in?"
+    },
+    {
+      "type": "crossSection",
+      "duration": 6,
+      "title": "Straight through the middle",
+      "layers": [
+        {
+          "name": "Crust",
+          "color": "#7A5C45"
+        },
+        {
+          "name": "Mantle",
+          "color": "#E07B39"
+        },
+        {
+          "name": "Outer core",
+          "color": "#F2A541"
+        },
+        {
+          "name": "Inner core",
+          "color": "#FFE066"
+        }
+      ],
+      "hole": {
+        "at": 1.6,
+        "dur": 1.6
+      },
+      "vo": "You would pass the crust, the mantle and the core, about twelve thousand seven hundred kilometres."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Temperature at the center",
+      "value": 5000,
+      "prefix": "~",
+      "suffix": " °C",
+      "label": "about as hot as the Sun's surface",
+      "icon": "fire",
+      "vo": "At the center it is about five thousand degrees, close to the surface of the Sun."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Ignoring heat and air",
+      "value": 42,
+      "prefix": "~",
+      "suffix": " min",
+      "label": "to fall to the other side",
+      "icon": "clock",
+      "vo": "If heat and air were no problem, you would fall for about forty two minutes and pop out on the other side."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Then you fall back",
+      "props": [
+        {
+          "character": "kai",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 26,
+          "action": "jump",
+          "mood": "surprised",
+          "at": 0.2,
+          "moveTo": {
+            "x": 0.5,
+            "y": 0.4,
+            "at": 0.4,
+            "dur": 1.5
+          }
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.3,
+            0.3
+          ],
+          "to": [
+            0.3,
+            0.65
+          ],
+          "dashed": true,
+          "at": 1.2,
+          "dur": 1
+        },
+        {
+          "shape": "arrow",
+          "from": [
+            0.7,
+            0.65
+          ],
+          "to": [
+            0.7,
+            0.3
+          ],
+          "dashed": true,
+          "at": 1.6,
+          "dur": 1
+        }
+      ],
+      "vo": "Then gravity pulls you back, and you swing back and forth forever."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Please don't dig",
+      "cta": "What should we try next?",
+      "vo": "So please do not dig. What should we try next?"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "title": "The ship with no one aboard",
+  "format": "9:16",
+  "fps": 30,
+  "style": "night-science",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "A ship with NO ONE aboard",
+      "highlight": [
+        "NO",
+        "ONE"
+      ],
+      "props": [
+        {
+          "icon": "ship",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 30,
+          "loop": "bob",
+          "at": 0.3
+        }
+      ],
+      "vo": "A ship found sailing with no one on board.",
+      "y": 0.3
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4,
+      "title": "December",
+      "value": "1872",
+      "from": "1800",
+      "label": "the Mary Celeste, drifting in the Atlantic",
+      "vo": "December eighteen seventy two. The Mary Celeste drifts in the Atlantic."
+    },
+    {
+      "type": "illustration",
+      "duration": 5.5,
+      "title": "Ten people, gone",
+      "props": [
+        {
+          "character": "prof",
+          "x": 0.2,
+          "y": 0.72,
+          "size": 26,
+          "at": 0.3,
+          "action": "idle"
+        },
+        {
+          "character": "maya",
+          "x": 0.42,
+          "y": 0.72,
+          "size": 24,
+          "at": 0.5
+        },
+        {
+          "character": {
+            "base": "kai",
+            "hairStyle": "long"
+          },
+          "x": 0.6,
+          "y": 0.72,
+          "size": 16,
+          "at": 0.7
+        },
+        {
+          "character": "max",
+          "x": 0.8,
+          "y": 0.72,
+          "size": 26,
+          "at": 0.9
+        }
+      ],
+      "note": "Captain Briggs, his wife, his daughter and seven crew",
+      "noteY": 0.3,
+      "vo": "Captain Benjamin Briggs, his wife Sarah, their daughter Sophia, and seven crew were never seen again."
+    },
+    {
+      "type": "mythFact",
+      "duration": 5,
+      "myth": "Breakfast was still warm on the table",
+      "fact": "A later story invented that detail",
+      "vo": "You may hear breakfast was still warm. That detail came from later fiction."
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "Theories",
+      "items": [
+        {
+          "icon": "cloud",
+          "text": "Fear of an explosion from the cargo"
+        },
+        {
+          "icon": "question",
+          "text": "A storm or a waterspout"
+        },
+        {
+          "icon": "magnifier",
+          "text": "Still unsolved"
+        }
+      ],
+      "vo": "Maybe they feared the alcohol cargo would explode. Maybe a storm. No one knows."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Still unsolved",
+      "cta": "What's your theory?",
+      "vo": "What is your theory?"
+    }
+  ]
+}

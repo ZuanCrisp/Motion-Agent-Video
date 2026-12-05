@@ -1,0 +1,95 @@
+{
+  "title": "Strange news story (fill in your story)",
+  "format": "16:9",
+  "fps": 30,
+  "style": "storybook-day",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "kicker": "[Place name]",
+      "title": "[A headline that raises a question?]",
+      "scenery": {
+        "scenery": "city",
+        "time": "day"
+      },
+      "vo": "[One sentence that sets up the surprising question.]"
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4,
+      "title": "It started in",
+      "value": "2018",
+      "from": "1990",
+      "label": "[What happened that year]",
+      "vo": "[When it began and what happened.]"
+    },
+    {
+      "type": "dialog",
+      "title": "[Where the story happens]",
+      "scenery": {
+        "scenery": "room",
+        "screen": true
+      },
+      "cast": [
+        {
+          "id": "a",
+          "character": "nadia"
+        },
+        {
+          "id": "b",
+          "character": "leo"
+        }
+      ],
+      "lines": [
+        {
+          "who": "a",
+          "text": "[Question a viewer would ask]",
+          "action": "think"
+        },
+        {
+          "who": "b",
+          "text": "[Short, factual answer]",
+          "action": "point"
+        },
+        {
+          "who": "a",
+          "text": "[Reaction]",
+          "action": "shrug",
+          "mood": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "[Key number]",
+      "value": 100,
+      "suffix": "",
+      "label": "[what the number means]",
+      "vo": "[The number and its source.]"
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "What we know",
+      "items": [
+        "[Fact 1]",
+        "[Fact 2]",
+        "[Fact 3]"
+      ],
+      "vo": "[Three checked facts, with sources in the description.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "[Takeaway]",
+      "cta": "What do you think?",
+      "vo": "[Question for the comments.]"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "How deep is the ocean?",
+  "format": "9:16",
+  "fps": 30,
+  "style": "night-science",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "title": "How deep does the ocean GO?",
+      "highlight": [
+        "GO"
+      ],
+      "scenery": {
+        "scenery": "sea",
+        "horizon": 0.3,
+        "fish": 4
+      },
+      "y": 0.18,
+      "vo": "How deep does the ocean really go?"
+    },
+    {
+      "type": "compare",
+      "duration": 5.5,
+      "title": "Depth (meters)",
+      "unit": " m",
+      "items": [
+        {
+          "label": "Scuba divers",
+          "value": 40,
+          "emoji": "🤿"
+        },
+        {
+          "label": "Sunlight ends",
+          "value": 1000,
+          "icon": "sun"
+        },
+        {
+          "label": "Average ocean",
+          "value": 3700,
+          "icon": "fish"
+        },
+        {
+          "label": "Challenger Deep",
+          "value": 10935,
+          "icon": "pin"
+        }
+      ],
+      "vo": "Recreational divers stay above about forty metres. Sunlight fades out by a thousand. The average ocean is three thousand seven hundred deep."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4.5,
+      "title": "Challenger Deep",
+      "value": 10935,
+      "prefix": "~",
+      "suffix": " m",
+      "label": "deeper than Everest is tall",
+      "icon": "mountain",
+      "vo": "The deepest known point, Challenger Deep, is about ten thousand nine hundred metres down. Deeper than Everest is tall."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Pressure down there",
+      "value": 1000,
+      "prefix": "~",
+      "suffix": "×",
+      "label": "the air pressure you feel now",
+      "vo": "The pressure is about a thousand times what you feel at the surface."
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Most of it is unexplored",
+      "cta": "Follow for more",
+      "vo": "Most of it is still unexplored. Follow for more."
+    }
+  ]
+}

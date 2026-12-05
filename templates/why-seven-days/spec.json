@@ -1,0 +1,123 @@
+{
+  "title": "Why does a week have 7 days?",
+  "format": "16:9",
+  "fps": 30,
+  "style": "royal-manuscript",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4,
+      "title": "Why does a week have 7 days?",
+      "highlight": [
+        "7"
+      ],
+      "props": [
+        {
+          "icon": "clock",
+          "x": 0.15,
+          "y": 0.68,
+          "size": 16,
+          "at": 0.4
+        },
+        {
+          "icon": "moon",
+          "x": 0.85,
+          "y": 0.66,
+          "size": 16,
+          "at": 0.6,
+          "face": true
+        }
+      ],
+      "vo": "Why seven days? Why not five, or ten?"
+    },
+    {
+      "type": "steps",
+      "duration": 6,
+      "title": "Follow the Moon",
+      "items": [
+        {
+          "icon": "moon",
+          "head": "New Moon",
+          "text": "day 0"
+        },
+        {
+          "icon": "moon",
+          "head": "First quarter",
+          "text": "about day 7"
+        },
+        {
+          "icon": "moon",
+          "head": "Full Moon",
+          "text": "about day 15"
+        }
+      ],
+      "vo": "The Moon changes shape in steps of about seven days. Ancient Babylonians tracked it closely."
+    },
+    {
+      "type": "list",
+      "duration": 6,
+      "title": "Seven wandering lights",
+      "items": [
+        {
+          "icon": "sun",
+          "text": "Sun"
+        },
+        {
+          "icon": "moon",
+          "text": "Moon"
+        },
+        {
+          "icon": "star",
+          "text": "Mercury, Venus, Mars, Jupiter, Saturn"
+        }
+      ],
+      "vo": "They also saw seven lights move across the sky: the Sun, the Moon and five planets."
+    },
+    {
+      "type": "versus",
+      "duration": 6,
+      "title": "Their names are still here",
+      "a": {
+        "name": "Saturn",
+        "icon": "star"
+      },
+      "b": {
+        "name": "Sun",
+        "icon": "sun"
+      },
+      "rows": [
+        {
+          "label": "English",
+          "a": "Saturday",
+          "b": "Sunday"
+        },
+        {
+          "label": "Latin",
+          "a": "dies Saturni",
+          "b": "dies Solis"
+        }
+      ],
+      "vo": "Saturday is Saturn's day and Sunday is the Sun's day, straight from the Latin names."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4,
+      "title": "Made official in Rome",
+      "value": "321",
+      "from": "100",
+      "label": "Emperor Constantine fixes the 7-day week",
+      "vo": "In three twenty one, Emperor Constantine made the seven day week official across Rome."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Thank the Moon for weekends",
+      "cta": "Follow for more",
+      "vo": "So thank the Moon for your weekend. Follow for more."
+    }
+  ]
+}

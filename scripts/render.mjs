@@ -3,7 +3,7 @@
  * motionagentvideo renderer: spec.json -> MP4
  *
  *   node scripts/render.mjs <spec.json> [--style <id>] [--out video.mp4]
- *        [--fps 30] [--workers 4] [--fit-audio] [--still <seconds,...>] [--quality 92]
+ *        [--fps 30] [--workers 4] [--fit-audio] [--still <seconds,...>] [--sheet [fraction]] [--quality 92]
  *
  * Needs Node 18+, playwright (with Chromium) and ffmpeg/ffprobe on PATH.
  *
@@ -11,6 +11,8 @@
  *   - spec.audio = { src, volume }            background music, looped and faded out
  *   - scene.voFile                            narration for the scene (starts at scene.voDelay, default 0.15 s)
  *   - dialog line.voFile                      one audio file per spoken line
+ *   - sound effects                           pop, whoosh, stamp, ding, tick, swoosh, boom; placed
+ *                                             automatically (spec.sfx: false to turn off) or via scene.sfx
  * Every voFile also drives lip-sync: its loudness envelope is measured per frame
  * and handed to the characters who speak it.
  */
@@ -78,7 +80,8 @@ function absolutize(node, baseDir) {
   if (Array.isArray(node)) return node.forEach((n) => absolutize(n, baseDir));
   if (!node || typeof node !== 'object') return;
   for (const [k, v] of Object.entries(node)) {
-    if (typeof v === 'string' && ['src', 'logo', 'voFile'].includes(k) && !/^(https?:|data:|file:)/.test(v)) {
+    const isFile = ['src', 'logo', 'voFile'].includes(k) || (k === 'sound' && /\.(wav|mp3|m4a|ogg|aac)$/i.test(v));
+    if (typeof v === 'string' && isFile && !/^(https?:|data:|file:)/.test(v)) {
       node[k] = pathToFileURL(path.resolve(baseDir, v)).href;
     } else absolutize(v, baseDir);
   }
@@ -115,6 +118,57 @@ function prepareAudio(spec, fps, fit) {
       if (fit || s.duration == null) s.duration = last.at + last.dur + 0.8;
     }
   }
+}
+
+// ---------------------------------------------------------------- sound effects
+const SFX = {
+  pop: ['-f', 'lavfi', '-i', "aevalsrc='0.8*sin(2*PI*(420+1400*t)*t)*exp(-28*t)':s=44100:d=0.18"],
+  whoosh: ['-f', 'lavfi', '-i', 'anoisesrc=d=0.55:c=pink:a=0.6:r=44100', '-af', 'bandpass=f=1100:w=900,afade=t=in:d=0.3:curve=qsin,afade=t=out:st=0.3:d=0.25,volume=1.6'],
+  stamp: ['-f', 'lavfi', '-i', "aevalsrc='(0.9*sin(2*PI*70*t)+0.6*sin(2*PI*140*t))*exp(-16*t)':s=44100:d=0.35", '-af', 'lowpass=f=900,volume=1.4'],
+  ding: ['-f', 'lavfi', '-i', "aevalsrc='(0.6*sin(2*PI*1318*t)+0.3*sin(2*PI*2637*t)+0.15*sin(2*PI*3951*t))*exp(-3.5*t)':s=44100:d=1.3"],
+  tick: ['-f', 'lavfi', '-i', "aevalsrc='0.7*sin(2*PI*2200*t)*exp(-90*t)':s=44100:d=0.05"],
+  swoosh: ['-f', 'lavfi', '-i', 'anoisesrc=d=0.35:c=white:a=0.4:r=44100', '-af', 'highpass=f=2500,afade=t=in:d=0.15,afade=t=out:st=0.15:d=0.2'],
+  boom: ['-f', 'lavfi', '-i', "aevalsrc='(sin(2*PI*45*t)+0.5*sin(2*PI*30*t))*exp(-4*t)':s=44100:d=1.2", '-af', 'lowpass=f=300,volume=1.8'],
+};
+const sfxCache = {};
+function sfxFile(name, dir) {
+  if (!SFX[name]) return null;
+  if (sfxCache[name]) return sfxCache[name];
+  const f = path.join(dir, `sfx-${name}.wav`);
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...SFX[name], f]);
+  if (r.status !== 0) return null;
+  return (sfxCache[name] = f);
+}
+
+// Where sounds go: scene transitions, stamps, reveals, pops, and any scene.sfx entries
+// ([{ "at": 1.2, "sound": "ding" | "path/to/file.wav", "volume": 1 }]).
+function sfxEvents(spec, timing) {
+  if (spec.sfx === false) return [];
+  const ev = [];
+  const add = (t, sound, volume) => ev.push(/\.(wav|mp3|m4a|ogg|aac)$/i.test(sound) ? { t, file: fileFromUrl(sound), volume } : { t, sound, volume });
+  (spec.scenes || []).forEach((s, i) => {
+    const t0 = timing[i]?.start ?? 0;
+    const d = s.duration ?? 4;
+    if (s.sfx === false) return;
+    if (i > 0 && (s.transition || '') !== 'cut') add(t0 - 0.12, 'whoosh', 0.7);
+    if (s.type === 'hook' || s.type === 'title') add(t0 + 0.25, 'pop', 0.8);
+    if (s.type === 'mythFact') add(t0 + (s.revealAt ?? d * 0.45) + 0.35, 'stamp');
+    if (s.type === 'quiz') add(t0 + (s.revealAt ?? d * 0.62), 'ding');
+    if (s.type === 'bigNumber' || s.type === 'stat') add(t0 + 0.25 + (s.countDur ?? Math.min(1.8, d * 0.5)), 'ding', 0.8);
+    if (s.type === 'flipCounter') add(t0 + 0.3 + (s.rollDur ?? 1.8), 'stamp', 0.8);
+    if (s.type === 'ranking') add(t0 + 0.2, 'boom', 0.6);
+    (s.props || []).forEach((pr, j) => {
+      const at = t0 + (pr.at ?? 0.2 + j * 0.15);
+      if (pr.stamp != null) add(at + 0.25, 'stamp');
+      else if (pr.thought != null) add(at + 0.3, 'pop', 0.7);
+      else if (pr.enter === 'slam') add(at + 0.15, 'stamp', 0.8);
+      else if (pr.enter === 'pop' || pr.icon || pr.emoji) add(at + 0.1, 'pop', 0.45);
+    });
+    (Array.isArray(s.sfx) ? s.sfx : []).forEach((x) => add(t0 + (x.at ?? 0), x.sound || 'pop', x.volume));
+  });
+  // keep it tidy: at most one sound per 0.12 s
+  ev.sort((a, b) => a.t - b.t);
+  return ev.filter((e, k) => k === 0 || e.t - ev[k - 1].t > 0.12).map((e) => ({ ...e, t: Math.max(0, e.t) }));
 }
 
 async function main() {
@@ -162,6 +216,38 @@ async function main() {
     return;
   }
 
+  if (args.sheet !== undefined) {
+    // Contact sheet: one frame per scene (at `--sheet <fraction>` of each scene, default 0.72), tiled into one PNG.
+    const page = await newPage();
+    const timing = await page.evaluate(() => window.__scenes);
+    const frac = Number(args.sheet) > 0 && Number(args.sheet) < 1 ? Number(args.sheet) : 0.72;
+    const tmpS = fs.mkdtempSync(path.join(os.tmpdir(), 'mav-sheet-'));
+    const files = [];
+    for (let i = 0; i < timing.length; i++) {
+      const t = timing[i].start + (timing[i].end - timing[i].start) * frac;
+      await page.evaluate((tt) => window.__seek(tt), t);
+      const f = path.join(tmpS, `s${String(i).padStart(2, '0')}.png`);
+      await page.screenshot({ path: f });
+      files.push(f);
+    }
+    await browser.close();
+    const cols = Math.min(files.length, W < H ? 6 : 3);
+    const rows = Math.ceil(files.length / cols);
+    const tw = W < H ? 360 : 640, th = Math.round((tw * H) / W);
+    const file = out.replace(/\.mp4$/, '') + '-sheet.png';
+    const inputs = files.flatMap((f) => ['-i', f]);
+    const scaled = files.map((_, i) => `[${i}:v]scale=${tw}:${th}[v${i}]`).join(';');
+    const layout = files.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|');
+    const filter = files.length > 1
+      ? `${scaled};${files.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${files.length}:layout=${layout}:fill=black[o]`
+      : `[0:v]scale=${tw}:${th}[o]`;
+    const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', filter, '-map', '[o]', '-frames:v', '1', file]);
+    if (r.status !== 0) throw new Error('ffmpeg sheet failed: ' + r.stderr);
+    fs.rmSync(tmpS, { recursive: true, force: true });
+    console.log(`sheet: ${file} (${files.length} scenes, ${cols}x${rows})`);
+    return;
+  }
+
   const probe = await newPage();
   const duration = await probe.evaluate(() => window.__duration);
   const timing = await probe.evaluate(() => window.__scenes);
@@ -201,6 +287,12 @@ async function main() {
     if (s.voFile) addVoice(s.voFile, start + (s.voDelay ?? 0.15), s.voVolume);
     if (s.type === 'dialog') for (const ln of s.lines || []) if (ln.voFile) addVoice(ln.voFile, start + ln.at, ln.volume);
   });
+  // Built-in sound effects, synthesized with ffmpeg (no sound files shipped). spec.sfx: false turns them off.
+  for (const ev of sfxEvents(spec, timing)) {
+    const file = ev.file || sfxFile(ev.sound, tmp);
+    if (!file) continue;
+    addVoice(file, ev.t, (ev.volume ?? 1) * (spec.sfxVolume ?? 0.55));
+  }
   if (spec.audio?.src) {
     ff.push('-stream_loop', '-1', '-i', fileFromUrl(spec.audio.src));
     const vol = spec.audio.volume ?? (mixIn.length ? 0.18 : 0.8);
@@ -209,7 +301,7 @@ async function main() {
     idx++;
   }
   if (mixIn.length) {
-    filters.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0,atrim=0:${duration}[aout]`);
+    filters.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0,apad,atrim=0:${duration}[aout]`);
     ff.push('-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k');
   }
   ff.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-movflags', '+faststart', '-t', String(duration), out);

@@ -1,0 +1,107 @@
+{
+  "title": "It fell from space",
+  "format": "9:16",
+  "fps": 30,
+  "style": "holo-hud",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3.5,
+      "kicker": "Incoming",
+      "title": "A space station FELL on a town",
+      "highlight": [
+        "FELL"
+      ],
+      "props": [
+        {
+          "icon": "rocket",
+          "x": 0.75,
+          "y": 0.28,
+          "size": 14,
+          "at": 0.2,
+          "rotate": 150,
+          "moveTo": {
+            "x": 0.3,
+            "y": 0.62,
+            "at": 0.4,
+            "dur": 2.6
+          }
+        }
+      ],
+      "y": 0.42,
+      "vo": "A space station once fell out of the sky onto a small town."
+    },
+    {
+      "type": "flipCounter",
+      "duration": 4,
+      "title": "Skylab came down in",
+      "value": "1979",
+      "from": "1973",
+      "label": "six years after launch",
+      "vo": "Skylab, America's first space station, came down in July nineteen seventy nine."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Its mass",
+      "value": 77,
+      "suffix": " tonnes",
+      "label": "most of it burned up on the way down",
+      "vo": "It weighed about seventy seven tonnes. Most of it burned up, but pieces reached the ground."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "Landing zone",
+      "scenery": {
+        "scenery": "desert",
+        "time": "night"
+      },
+      "props": [
+        {
+          "tag": "Debris found near",
+          "value": "Esperance, Australia",
+          "x": 0.5,
+          "y": 0.34,
+          "at": 0.4
+        }
+      ],
+      "vo": "Debris scattered over Western Australia, near the town of Esperance. No one was hurt."
+    },
+    {
+      "type": "illustration",
+      "duration": 4.5,
+      "title": "The town's reply",
+      "props": [
+        {
+          "stamp": "FINE: $400",
+          "x": 0.5,
+          "y": 0.42,
+          "at": 0.8,
+          "size": 9
+        },
+        {
+          "emoji": "🧾",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 16,
+          "at": 0.3
+        }
+      ],
+      "note": "for littering",
+      "noteY": 0.7,
+      "vo": "The town sent NASA a four hundred dollar fine for littering."
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "Space junk is real",
+      "cta": "Follow for more space",
+      "vo": "Space junk is real. Follow for more."
+    }
+  ]
+}

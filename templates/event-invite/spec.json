@@ -1,0 +1,55 @@
+{
+  "title": "Event invitation (fill in)",
+  "format": "9:16",
+  "fps": 30,
+  "style": "luxury-gold",
+  "meta": {
+    "handle": "@yourhandle",
+    "locale": "en-US"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "kicker": "You're invited",
+      "title": "[Event name]",
+      "vo": "[Invitation line.]"
+    },
+    {
+      "type": "flipCounter",
+      "duration": 3.5,
+      "title": "[Month] [day]",
+      "value": "2027",
+      "from": "2026",
+      "label": "[time and city]",
+      "vo": "[Date and place.]"
+    },
+    {
+      "type": "list",
+      "duration": 5,
+      "title": "What to expect",
+      "items": [
+        {
+          "icon": "star",
+          "text": "[Highlight 1]"
+        },
+        {
+          "icon": "star",
+          "text": "[Highlight 2]"
+        },
+        {
+          "icon": "star",
+          "text": "[Highlight 3]"
+        }
+      ],
+      "vo": "[What happens.]"
+    },
+    {
+      "type": "outro",
+      "duration": 3.5,
+      "title": "[RSVP by date]",
+      "cta": "[Link in bio]",
+      "vo": "[RSVP call.]"
+    }
+  ]
+}

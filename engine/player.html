@@ -12,7 +12,10 @@
 </head>
 <body>
 <div id="wrap"><div id="stage"></div></div>
+<script src="vendor/three.iife.js"></script>
 <script src="motion-engine.js"></script>
+<script src="character.js"></script>
+<script src="three-scene.js"></script>
 <script>
 /*
  * Render mode: the renderer injects window.__SPEC / window.__STYLES / window.__STYLE_ID
@@ -30,6 +33,7 @@
   window.__fps = eng.fps;
   window.__size = [eng.W, eng.H];
   window.__seek = (t) => eng.seek(t);
+  window.__scenes = eng.scenes;
   eng.seek(0);
   window.__ready = true;
 })().catch((e) => { window.__error = String(e && e.stack || e); console.error(e); });

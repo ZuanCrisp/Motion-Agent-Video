@@ -1,22 +1,22 @@
 {
-  "title": "Kenapa langit biru?",
+  "title": "Why is the sky blue?",
   "format": "9:16",
   "fps": 30,
-  "style": "pop-kartun",
+  "style": "pop-cartoon",
   "meta": {
-    "handle": "@akunkamu",
-    "locale": "id-ID"
+    "handle": "@yourhandle",
+    "locale": "en-US"
   },
   "scenes": [
     {
       "type": "hook",
       "duration": 3.2,
-      "kicker": "Pernah kepikiran?",
-      "title": "Kenapa langit warnanya BIRU?",
+      "kicker": "Ever wondered?",
+      "title": "Why is the sky BLUE?",
       "highlight": [
-        "BIRU?"
+        "BLUE?"
       ],
-      "vo": "Pernah kepikiran, kenapa langit warnanya biru?",
+      "vo": "Ever wondered why the sky is blue?",
       "props": [
         {
           "icon": "sun",
@@ -51,12 +51,12 @@
     {
       "type": "illustration",
       "duration": 4.8,
-      "title": "Cahaya matahari = campuran warna",
+      "title": "Sunlight is a mix of colors",
       "highlight": [
-        "campuran"
+        "mix"
       ],
-      "note": "Putih itu semua warna pelangi digabung",
-      "vo": "Cahaya matahari sebenarnya campuran semua warna pelangi.",
+      "note": "White light is every rainbow color combined",
+      "vo": "Sunlight is actually a mix of every color of the rainbow.",
       "props": [
         {
           "icon": "sun",
@@ -133,12 +133,12 @@
     {
       "type": "illustration",
       "duration": 5,
-      "title": "Beda warna, beda gelombang",
-      "note": "Biru = gelombang PENDEK",
+      "title": "Each color is a different wave",
+      "note": "Blue = SHORT waves",
       "highlight": [
-        "PENDEK"
+        "SHORT"
       ],
-      "vo": "Tiap warna punya panjang gelombang beda. Merah panjang, biru pendek.",
+      "vo": "Every color has a different wavelength. Red is long, blue is short.",
       "props": [
         {
           "shape": "wave",
@@ -149,7 +149,7 @@
           "amplitude": 5,
           "stroke": 1.5,
           "color": "#FF4D4D",
-          "label": "Merah",
+          "label": "Red",
           "at": 0.5,
           "dur": 1.2
         },
@@ -162,7 +162,7 @@
           "amplitude": 5,
           "stroke": 1.5,
           "color": "#3A86FF",
-          "label": "Biru",
+          "label": "Blue",
           "at": 1.4,
           "dur": 1.2
         }
@@ -171,13 +171,13 @@
     {
       "type": "illustration",
       "duration": 5.6,
-      "title": "Udara “menghamburkan” biru",
+      "title": "Air scatters blue light",
       "highlight": [
-        "“menghamburkan”"
+        "scatters"
       ],
-      "note": "Biru terpental ke segala arah, jadi seluruh langit kelihatan biru",
+      "note": "Blue bounces in every direction, so the whole sky looks blue",
       "noteAt": 2.8,
-      "vo": "Gelombang pendek kayak biru paling gampang dihamburkan molekul udara, ke segala arah.",
+      "vo": "Short waves like blue get scattered by air molecules the most, in every direction.",
       "props": [
         {
           "icon": "sun",
@@ -198,7 +198,7 @@
             0.42
           ],
           "color": "#FF4D4D",
-          "label": "merah: lurus",
+          "label": "red: straight",
           "at": 0.5,
           "dur": 1.3
         },
@@ -301,54 +301,54 @@
     {
       "type": "bigNumber",
       "duration": 4.2,
-      "title": "Seberapa kuat bedanya?",
+      "title": "How much stronger?",
       "value": 5.8,
       "decimals": 1,
-      "prefix": "±",
+      "prefix": "~",
       "suffix": "×",
-      "label": "biru (450 nm) dihamburkan lebih kuat dari merah (700 nm)",
-      "vo": "Biru dihamburkan hampir enam kali lebih kuat dari merah."
+      "label": "blue (450 nm) scatters more than red (700 nm)",
+      "vo": "Blue scatters almost six times more strongly than red."
     },
     {
       "type": "mythFact",
       "duration": 5.6,
-      "title": "Mitos atau fakta?",
-      "myth": "Langit biru karena memantulkan warna laut",
-      "fact": "Kebalikannya! Laut biru karena air menyerap cahaya merah",
-      "vo": "Katanya langit biru karena memantulkan laut. Salah! Laut biru karena air menyerap cahaya merah."
+      "title": "Myth or fact?",
+      "myth": "The sky is blue because it reflects the ocean",
+      "fact": "It's the other way around: the sea looks blue because water absorbs red light",
+      "vo": "Some say the sky reflects the ocean. Wrong. The sea looks blue because water absorbs red light."
     },
     {
       "type": "list",
       "duration": 6.2,
-      "title": "Bonus fakta",
+      "title": "Bonus facts",
       "items": [
         {
           "icon": "🌅",
-          "head": "Senja jadi oranye",
-          "text": "Cahaya lewat udara lebih tebal, birunya udah habis terhambur"
+          "head": "Sunsets turn orange",
+          "text": "Light crosses more air, so the blue is already scattered away"
         },
         {
           "icon": "eye",
-          "head": "Kok bukan ungu?",
-          "text": "Ungu dari matahari lebih sedikit, dan mata kita lebih peka ke biru"
+          "head": "Why not violet?",
+          "text": "The sun sends less violet, and our eyes are more sensitive to blue"
         },
         {
           "icon": "rocket",
-          "head": "Senja di Mars biru!",
-          "text": "Debu halus di sana menghamburkan cahaya dengan cara beda"
+          "head": "Sunsets on Mars are blue",
+          "text": "Fine Martian dust scatters light differently"
         }
       ],
-      "vo": "Bonus: senja oranye karena birunya habis terhambur. Ungu kalah karena mata kita lebih peka ke biru. Dan di Mars, senjanya justru biru!"
+      "vo": "Bonus: sunsets are orange because the blue is scattered away. Violet loses because our eyes prefer blue. And on Mars, sunsets are blue!"
     },
     {
       "type": "outro",
       "duration": 4,
-      "title": "Jadi langit biru karena HAMBURAN cahaya!",
+      "title": "So the sky is blue because of SCATTERING",
       "highlight": [
-        "HAMBURAN"
+        "SCATTERING"
       ],
-      "cta": "Follow buat fakta berikutnya",
-      "vo": "Jadi, langit biru karena hamburan cahaya. Follow buat fakta berikutnya!",
+      "cta": "Follow for more science",
+      "vo": "So the sky is blue because of light scattering. Follow for more science!",
       "props": [
         {
           "icon": "buddy",

@@ -1,14 +1,16 @@
 {
   "name": "motionagentvideo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Plugin AI agent: prompt -> naskah -> storyboard -> video motion graphic (MP4) dengan 16 gaya template.",
+  "description": "AI agent plugin: prompt -> script -> storyboard -> motion graphics video (MP4) with 16 styles, 2D characters and 3D scenes.",
   "scripts": {
     "render": "node scripts/render.mjs",
-    "preview": "node scripts/build-preview.mjs"
+    "preview": "node scripts/build-preview.mjs",
+    "gallery": "node scripts/gallery.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0"
-  }
+  },
+  "license": "MIT"
 }

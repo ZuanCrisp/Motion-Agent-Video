@@ -37,6 +37,11 @@
 
   const TRANSITION_WINDOW = 0.32;
 
+  // Extension registries: extra scene types and prop kinds (characters, 3D, ...)
+  // live in their own files and plug in through MotionAgent.registerScene/registerProp.
+  const EXT_SCENES = {};
+  const EXT_PROPS = {};
+
   // ---------------------------------------------------------------- helpers
 
   function mk(tag, parent, cls, css, html) {
@@ -93,7 +98,7 @@
   // ---------------------------------------------------------------- style
 
   function resolveStyle(specStyle, styles, overrideId) {
-    let base = 'pop-kartun';
+    let base = 'pop-cartoon';
     let over = {};
     if (typeof specStyle === 'string') base = specStyle;
     else if (specStyle && typeof specStyle === 'object') {
@@ -102,7 +107,7 @@
       delete over.base;
     }
     if (overrideId) base = overrideId;
-    if (!styles[base]) throw new Error(`Gaya "${base}" tidak ada. Pilihan: ${Object.keys(styles).join(', ')}`);
+    if (!styles[base]) throw new Error(`Unknown style "${base}". Available: ${Object.keys(styles).join(', ')}`);
     const st = deepMerge(styles[base], over);
     st.id = base;
     return st;
@@ -218,7 +223,7 @@
     };
     const darkBg = luminance(C.bg) < 0.3;
     const meta = spec.meta || {};
-    const locale = meta.locale || 'id-ID';
+    const locale = meta.locale || 'en-US';
 
     stage.innerHTML = '';
     Object.assign(stage.style, {
@@ -376,10 +381,15 @@
     }
 
     // ---- props: free-placed illustration elements, available on every scene
-    function buildProps(root, svgLayer, props, sceneDur) {
+    function buildProps(root, svgLayer, props, scene) {
       const items = [];
       (props || []).forEach((pr, idx) => {
         const at = pr.at ?? 0.2 + idx * 0.15;
+        const extKey = Object.keys(EXT_PROPS).find((k) => pr[k] != null);
+        if (extKey) {
+          items.push({ kind: 'ext', update: EXT_PROPS[extKey](ctx, root, pr, { at, scene, index: idx }) });
+          return;
+        }
         if (pr.shape === 'wave' || pr.shape === 'arrow' || pr.shape === 'line') {
           const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
           svgLayer.appendChild(g);
@@ -440,6 +450,7 @@
 
       return function update(lt) {
         for (const it of items) {
+          if (it.kind === 'ext') { it.update(lt); continue; }
           const pr = it.pr;
           if (it.kind === 'el') {
             const { p, e } = ep(lt, it.at, pr.enterDur);
@@ -579,7 +590,7 @@
         const num = mk('div', root, '', { fontFamily: `'${st.fonts.display}'`, fontWeight: 800, fontSize: (s.size || (P ? 24 : 22)) * U + 'px', lineHeight: 1, color: C.accent, whiteSpace: 'nowrap', textShadow: st.shadow === 'hard' || st.shadow === 'brutal' ? `${0.6 * U}px ${0.6 * U}px 0 ${C.line}` : st.shadow === 'glow' ? `0 0 ${3 * U}px ${hexA(C.accent, 0.6)}` : 'none', transform: st.titleSkew ? `skewX(${st.titleSkew}deg)` : '' });
         place(num, 0.5, cy);
         num.textContent = `${s.prefix || ''}${numberFmt(s.value, s.decimals ?? (String(s.value).split('.')[1] || '').length)}${s.suffix || ''}`;
-        fitText(num, ringSize * 0.86, ringSize * 0.6, 6 * U);
+        fitText(num, ringSize * 0.76, ringSize * 0.6, 6 * U);
         const label = textBlock(root, s.label || '', { size: P ? 5 : 4, weight: 700, font: st.fonts.body, maxW: 0.8, highlight: s.highlight, skew: false });
         place(label.el, 0.5, cy + ringSize / H / 2 + (P ? 0.06 : 0.09));
         fitText(label.el, 0.8 * W, 0.12 * H);
@@ -792,8 +803,8 @@
         place(holder, 0.5, P ? 0.46 : 0.55);
         const flip = mk('div', holder, '', { position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d' });
         const faces = [
-          { tag: s.mythLabel || 'MITOS', text: s.myth, col: C.accent, icon: 'cross' },
-          { tag: s.factLabel || 'FAKTA', text: s.fact, col: C.green, icon: 'check' },
+          { tag: s.mythLabel || 'MYTH', text: s.myth, col: C.accent, icon: 'cross' },
+          { tag: s.factLabel || 'FACT', text: s.fact, col: C.green, icon: 'check' },
         ].map((f, i) => {
           const face = mk('div', flip, '', { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2.4 * U + 'px', padding: 4 * U + 'px', backfaceVisibility: 'hidden', transform: i ? 'rotateY(180deg)' : '' });
           applyCard(face);
@@ -1034,10 +1045,18 @@
       });
     }
 
+    // Helpers handed to extension modules.
+    const ctx = {
+      W, H, U, P, R, st, C, motion, meta, darkBg, locale, spec,
+      mk, esc, hexA, luminance, clamp, lerp, Ease, rng, color, caseT,
+      ep, enterTf, loopTf, wob, applyCard, shadowCss, textBlock, styleHighlight, animWords, fitText,
+      place, setTf, visual, iconSvg: (name, o) => iconSvg(name, st, o), animateIcon, sceneTitle, numberFmt, autoTimes,
+    };
+
     const scenesRoot = mk('div', stage, '', { position: 'absolute', inset: 0 });
     let tCursor = 0;
     const scenes = (spec.scenes || []).map((s, idx) => {
-      s.duration = s.duration ?? 4;
+      s.duration = s.duration ?? EXT_SCENES[s.type]?.autoDuration?.(s, ctx) ?? 4;
       // Root stays displayed while building so fitText can measure; hidden right after.
       const root = mk('div', scenesRoot, 'mav-scene', { position: 'absolute', inset: 0, transformOrigin: '50% 50%' });
       if (s.bg) root.style.background = color(s.bg);
@@ -1045,9 +1064,10 @@
       svg.setAttribute('width', W); svg.setAttribute('height', H);
       Object.assign(svg.style, { position: 'absolute', inset: 0, overflow: 'visible', zIndex: 2 });
       root.appendChild(svg);
-      const builder = SCENES[s.type] || SCENES.illustration;
+      const ext = EXT_SCENES[s.type];
+      const builder = ext ? (r, sc) => ext.build(ctx, r, sc) : SCENES[s.type] || SCENES.illustration;
       const ups = builder(root, s) || [];
-      if (s.props) ups.push(buildProps(root, svg, s.props, s.duration));
+      if (s.props) ups.push(buildProps(root, svg, s.props, s));
       root.style.display = 'none';
       const start = tCursor;
       tCursor += s.duration;
@@ -1216,5 +1236,7 @@
       return createEngine(stage, JSON.parse(JSON.stringify(spec)), styles, opts);
     },
     resolveStyle,
+    registerScene(type, def) { EXT_SCENES[type] = def; },
+    registerProp(key, build) { EXT_PROPS[key] = build; },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

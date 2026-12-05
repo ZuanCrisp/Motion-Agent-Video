@@ -1,24 +1,25 @@
 # AGENTS.md: motionagentvideo
 
-Instruksi untuk agent coding (Codex, Cursor, Antigravity, Gemini CLI, Claude Code, dan lain-lain) yang membuka repo ini.
+Instructions for coding agents (Codex, Cursor, Antigravity, Gemini CLI, Claude Code and others) that open this repo.
 
-Kalau user minta dibuatkan video, ikuti `skills/motionagentvideo/SKILL.md`. Isinya alur lengkap:
-keinginan user → template → naskah → `spec.json` → cek still → render MP4.
+When the user asks for a video, follow `skills/motionagentvideo/SKILL.md`. It covers the whole flow:
+what the user wants → template → script → `spec.json` → check stills → render MP4.
 
-Referensi yang wajib dibaca sebelum menulis spec:
-- `skills/motionagentvideo/references/spec-schema.md`: semua jenis scene, props, dan zona aman
-- `skills/motionagentvideo/references/templates.md`: 24 kerangka video
-- `skills/motionagentvideo/references/styles.md`: 16 gaya dan cara membuat gaya custom
-- `skills/motionagentvideo/references/naskah.md`: hook, tempo, dan varian
+Read these before writing a spec:
+- `skills/motionagentvideo/references/spec-schema.md`: every scene type, props, characters, dialog, 3D and safe zones
+- `skills/motionagentvideo/references/templates.md`: 28 video outlines
+- `skills/motionagentvideo/references/styles.md`: 16 styles and how to build a custom one
+- `skills/motionagentvideo/references/scripting.md`: hooks, pacing, characters and variants
 
-Perintah:
+Commands:
 ```
-npm install && npx playwright install chromium   # sekali saja; butuh ffmpeg di PATH
-node scripts/render.mjs <spec.json> --still 1,6,12   # cek frame
-node scripts/render.mjs <spec.json> [--style <id>] [--out hasil.mp4]
+npm install && npx playwright install chromium        # once; needs ffmpeg on PATH
+node scripts/render.mjs <spec.json> --still 1,6,12     # check frames
+node scripts/render.mjs <spec.json> [--style <id>] [--out result.mp4]
 node scripts/build-preview.mjs <spec.json> --out preview.html
-node scripts/gallery.mjs <spec.json>             # satu still untuk tiap gaya
+node scripts/gallery.mjs <spec.json>                   # one still per style
 ```
 
-Jangan mengubah `engine/motion-engine.js` hanya untuk satu video. Atur lewat spec atau override `style`.
-Mengubah engine boleh kalau user meminta fitur baru. Setelah itu, render ulang `examples/*/spec.json` untuk memastikan tidak ada yang rusak.
+Do not change the engine files (`engine/*.js`) for a single video. Use the spec or a `style` override.
+Engine changes are fine when the user asks for a new feature. Afterwards, re-render `examples/*/spec.json` to make sure nothing broke.
+New scene types and props can be added without touching the core: see `MotionAgent.registerScene` and `MotionAgent.registerProp` in `engine/character.js` for a worked example.

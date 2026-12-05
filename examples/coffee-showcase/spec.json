@@ -1,0 +1,219 @@
+{
+  "title": "Coffee facts: a tour of every scene type",
+  "format": "9:16",
+  "fps": 30,
+  "style": "neo-brutal",
+  "meta": {
+    "handle": "@yourhandle"
+  },
+  "scenes": [
+    {
+      "type": "textPunch",
+      "duration": 3,
+      "lines": [
+        "Coffee.",
+        "The drink the world runs on."
+      ],
+      "highlight": [
+        "Coffee."
+      ],
+      "vo": "Coffee. The drink the world runs on."
+    },
+    {
+      "type": "timeline",
+      "duration": 6,
+      "title": "How coffee travelled",
+      "events": [
+        {
+          "year": "~850 AD",
+          "text": "Legend of Kaldi, a goat herder in Ethiopia",
+          "icon": "🐐"
+        },
+        {
+          "year": "1400s",
+          "text": "Brewed in Sufi monasteries in Yemen",
+          "icon": "☕"
+        },
+        {
+          "year": "1696",
+          "text": "The Dutch bring coffee plants to Java",
+          "icon": "pin"
+        },
+        {
+          "year": "Today",
+          "text": "Brazil grows more coffee than any other country",
+          "icon": "crown"
+        }
+      ],
+      "vo": "From a legend in Ethiopia, to Yemen, to Java. Today Brazil grows more coffee than anyone."
+    },
+    {
+      "type": "versus",
+      "duration": 5.5,
+      "title": "Coffee vs tea",
+      "a": {
+        "name": "Coffee",
+        "icon": "☕",
+        "sub": "brewed cup"
+      },
+      "b": {
+        "name": "Tea",
+        "icon": "🍵",
+        "sub": "black tea"
+      },
+      "rows": [
+        {
+          "label": "Caffeine",
+          "a": "~95 mg",
+          "b": "~47 mg",
+          "win": "a"
+        },
+        {
+          "label": "Bitterness",
+          "a": "High",
+          "b": "Medium"
+        },
+        {
+          "label": "Ways to brew",
+          "a": "Many",
+          "b": "Many"
+        }
+      ],
+      "vo": "Coffee versus tea. On caffeine, coffee has about twice as much."
+    },
+    {
+      "type": "chart",
+      "duration": 5,
+      "title": "Caffeine per serving",
+      "unit": " mg",
+      "items": [
+        {
+          "label": "Brewed coffee",
+          "value": 95
+        },
+        {
+          "label": "Espresso",
+          "value": 63
+        },
+        {
+          "label": "Black tea",
+          "value": 47
+        },
+        {
+          "label": "Green tea",
+          "value": 28
+        }
+      ],
+      "highlightIndex": 0,
+      "vo": "Rough caffeine per serving. Brewed coffee comes out on top."
+    },
+    {
+      "type": "quiz",
+      "duration": 6,
+      "question": "Where does coffee come from?",
+      "options": [
+        "Brazil",
+        "Ethiopia",
+        "Indonesia",
+        "Colombia"
+      ],
+      "answer": 1,
+      "vo": "Quiz! Where does coffee originally come from? The answer is Ethiopia."
+    },
+    {
+      "type": "steps",
+      "duration": 6,
+      "title": "Pour-over at home",
+      "items": [
+        {
+          "text": "Grind the beans medium"
+        },
+        {
+          "text": "Rinse the paper filter with hot water"
+        },
+        {
+          "text": "Let it bloom for 30 seconds"
+        },
+        {
+          "text": "Pour slowly in circles"
+        }
+      ],
+      "vo": "Pour-over in four steps. Grind medium, rinse the filter, bloom for thirty seconds, then pour slowly."
+    },
+    {
+      "type": "compare",
+      "duration": 4.5,
+      "title": "Brew time",
+      "unit": " min",
+      "decimals": 1,
+      "items": [
+        {
+          "label": "French press",
+          "value": 4,
+          "icon": "clock"
+        },
+        {
+          "label": "Pour-over",
+          "value": 3,
+          "icon": "☕"
+        },
+        {
+          "label": "Espresso",
+          "value": 0.5,
+          "icon": "fire"
+        }
+      ],
+      "vo": "Brew times range from four minutes down to half a minute."
+    },
+    {
+      "type": "ranking",
+      "duration": 4,
+      "rank": 1,
+      "icon": "crown",
+      "title": "Our favourite: iced palm sugar latte",
+      "highlight": [
+        "palm",
+        "sugar"
+      ],
+      "desc": "Our pick, not an official survey 😄",
+      "vo": "Number one for us: iced palm sugar latte."
+    },
+    {
+      "type": "quote",
+      "duration": 4,
+      "text": "Life is too short for bad coffee.",
+      "highlight": [
+        "short"
+      ],
+      "author": "Coffee lovers everywhere",
+      "vo": "Life is too short for bad coffee."
+    },
+    {
+      "type": "bigNumber",
+      "duration": 4,
+      "title": "Coffee drunk worldwide every day",
+      "value": 2,
+      "suffix": " billion",
+      "label": "cups (a widely quoted estimate)",
+      "icon": "☕",
+      "vo": "An estimated two billion cups of coffee are drunk every day."
+    },
+    {
+      "type": "outro",
+      "duration": 3.6,
+      "title": "Team coffee or team tea?",
+      "sub": "Tell us in the comments",
+      "cta": "Follow and save",
+      "vo": "Are you team coffee or team tea? Tell us in the comments!",
+      "props": [
+        {
+          "icon": "buddy",
+          "x": 0.5,
+          "y": 0.16,
+          "size": 20,
+          "loop": "bob"
+        }
+      ]
+    }
+  ]
+}

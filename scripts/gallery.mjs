@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Render one still per style into a single grid image.
- *   node scripts/gallery.mjs <spec.json> [--t 2.5] [--out galeri.png] [--cols 8] [--width 270]
+ *   node scripts/gallery.mjs <spec.json> [--t 2.5] [--out style-gallery.png] [--cols 8] [--width 270]
  */
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -17,18 +17,18 @@ const ENGINE = path.resolve(HERE, '../engine');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const specPath = argv.find((a) => a.endsWith('.json'));
-if (!specPath) { console.error('Pakai: node scripts/gallery.mjs <spec.json> [--t 2.5] [--out galeri.png]'); process.exit(1); }
+if (!specPath) { console.error('Usage: node scripts/gallery.mjs <spec.json> [--t 2.5] [--out gallery.png]'); process.exit(1); }
 
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 const styles = JSON.parse(fs.readFileSync(path.join(ENGINE, 'styles.json'), 'utf8'));
 const t = Number(opt('t', 2.5));
 const cols = Number(opt('cols', 8));
 const width = Number(opt('width', 270));
-const out = path.resolve(opt('out', path.join(path.dirname(specPath), 'galeri-gaya.png')));
+const out = path.resolve(opt('out', path.join(path.dirname(specPath), 'style-gallery.png')));
 const [W, H] = { '9:16': [1080, 1920], '16:9': [1920, 1080], '1:1': [1080, 1080], '4:5': [1080, 1350] }[spec.format || '9:16'];
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mav-gallery-'));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const ids = Object.keys(styles);
 await Promise.all(ids.map(async (id, i) => {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -47,4 +47,4 @@ const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(tmp, 
   '-vf', `scale=${width}:-1,tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', out]);
 fs.rmSync(tmp, { recursive: true, force: true });
 if (r.status !== 0) { console.error(String(r.stderr)); process.exit(1); }
-console.log('Galeri:', out, `(urutan: ${ids.join(', ')})`);
+console.log('Gallery:', out, `(order: ${ids.join(', ')})`);

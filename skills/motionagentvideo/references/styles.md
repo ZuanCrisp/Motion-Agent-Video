@@ -1,37 +1,38 @@
-# Katalog gaya visual (16) + gaya custom
+# Visual styles (16) and custom styles
 
-Semua gaya ada di `engine/styles.json`. Satu spec bisa dirender di gaya mana pun
-(`--style <id>`), karena warna di spec memakai token palet (`@accent`, `@warm`, …).
+All styles live in `engine/styles.json`. One spec renders in any style
+(`--style <id>`), because spec colors use palette tokens (`@accent`, `@warm`, …).
+Characters and 3D objects use the same tokens, so they recolor with the style too.
 
-| id | Nama | Mood | Cocok untuk | Gerak | Transisi |
-|---|---|---|---|---|---|
-| `pop-kartun` | Pop Kartun | cerah, outline tebal, lucu | explainer sains/fakta umum, edukasi | memantul | wipe |
-| `malam-sains` | Malam Sains | gelap, bintang, glow | luar angkasa, fisika, teknologi, misteri | halus | zoom |
-| `kertas-sekolah` | Kertas Sekolah | buku tulis, tulisan tangan, stabilo | tutorial, belajar, rangkuman | goyang | slide |
-| `neo-brutal` | Neo Brutal | bayangan keras, huruf kapital | bisnis, produk, startup, opini | tegas | slide |
-| `berita-kilat` | Berita Kilat | hitam-merah-kuning, tegas | berita, trending, "fakta mengejutkan" | tegas | wipe |
-| `minimal-swiss` | Minimal Swiss | bersih, grid, merah aksen | data, ekonomi, korporat | halus | slide |
-| `retro-pastel` | Retro Pastel | pastel, kotak catur | lifestyle, kuliner, musik | memantul | zoom |
-| `arsip-sejarah` | Arsip Sejarah | kertas tua, serif klasik | sejarah, kerajaan, biografi | halus | flash |
-| `cyber-neon` | Cyber Neon | neon, scanline | gaming, AI, teknologi | tegas | flash |
-| `alam-teduh` | Alam Teduh | hijau lembut, serif ramah | alam, kesehatan, lingkungan | halus | zoom |
-| `komik-halftone` | Komik Halftone | titik halftone, huruf komik | cerita lucu, drama, plot twist | memantul | flash |
-| `pixel-game` | Pixel Game | 8-bit, gerak patah-patah | gaming, nostalgia, kuis | bertahap | wipe |
-| `mewah-emas` | Mewah Emas | hitam-emas, serif elegan | properti, fashion, brand premium | halus | zoom |
-| `islami-teduh` | Islami Teduh | krem-hijau-emas, pola geometris | kajian, Ramadan, kisah teladan | halus | zoom |
-| `ceria-anak` | Ceria Anak | pelangi, konfeti, bulat | edukasi anak, mengenal huruf/hewan | memantul | zoom |
-| `sport-energi` | Sport Energi | hitam-neon, miring, kapital | olahraga, fitness, motivasi | tegas | slide |
+| id | Look | Good for | Motion | Transition |
+|---|---|---|---|---|
+| `pop-cartoon` | bright, thick outlines, playful | science and general facts, education | bouncy | wipe |
+| `night-science` | dark, stars, glow | space, physics, tech, mystery | smooth | zoom |
+| `school-notebook` | ruled paper, handwriting, highlighter | tutorials, study notes, summaries | wobbly | slide |
+| `neo-brutal` | hard shadows, capitals | business, products, startups, opinion | crisp | slide |
+| `breaking-news` | black, red and yellow, bold | news, trends, "shocking facts" | crisp | wipe |
+| `minimal-swiss` | clean grid, red accent | data, economics, corporate | smooth | slide |
+| `retro-pastel` | pastels, checkerboard | lifestyle, food, music | bouncy | zoom |
+| `history-archive` | old paper, classic serif | history, kingdoms, biographies | smooth | flash |
+| `cyber-neon` | neon, scanlines | gaming, AI, tech | crisp | flash |
+| `calm-nature` | soft greens, friendly serif | nature, health, environment | smooth | zoom |
+| `comic-halftone` | halftone dots, comic lettering | funny stories, drama, plot twists | bouncy | flash |
+| `pixel-game` | 8-bit, stepped motion | gaming, nostalgia, quizzes | stepped | wipe |
+| `luxury-gold` | black and gold, elegant serif | property, fashion, premium brands | smooth | zoom |
+| `islamic-serene` | cream, green and gold, geometric pattern | religious talks, Ramadan, inspiring stories | smooth | zoom |
+| `kids-play` | rainbow, confetti, round | kids' education, letters and animals | bouncy | zoom |
+| `sport-energy` | black and neon, slanted capitals | sports, fitness, motivation | crisp | slide |
 
-## Cara memilih (kalau user tidak menyebut gaya)
+## Picking a style when the user does not name one
 
-1. Cocokkan topik dengan kolom "Cocok untuk".
-2. Sesuaikan dengan audiens: anak → `ceria-anak`; profesional → `minimal-swiss`/`neo-brutal`.
-3. Sesuaikan dengan mood kata-kata user: "seram/misteri" → `malam-sains` atau `arsip-sejarah`,
-   "lucu" → `pop-kartun`/`komik-halftone`, "elegan" → `mewah-emas`.
+1. Match the topic against "Good for".
+2. Match the audience: kids → `kids-play`; professionals → `minimal-swiss` or `neo-brutal`.
+3. Match the user's wording: "spooky" or "mystery" → `night-science` or `history-archive`,
+   "funny" → `pop-cartoon` or `comic-halftone`, "elegant" → `luxury-gold`.
 
-## Gaya custom (mengikuti brand / keinginan user)
+## Custom style (following a brand or the user's wishes)
 
-`style` boleh berupa objek: ambil gaya dasar lalu timpa bagian yang diminta.
+`style` can be an object: take a base style and override what the user asked for.
 
 ```jsonc
 "style": {
@@ -45,26 +46,26 @@ Semua gaya ada di `engine/styles.json`. Satu spec bisa dirender di gaya mana pun
 }
 ```
 
-Semua kunci yang bisa ditimpa:
+Every key that can be overridden:
 
-| Kunci | Nilai |
+| Key | Values |
 |---|---|
 | `colors` | `bg bg2 ink line card accent accent2 accent3 warm cool green muted` (hex) |
-| `fonts` | `display`, `body` = nama Google Font; `google` = parameter URL Google Fonts (`Nama+Font:wght@600;800`, beberapa font digabung `&family=`) |
-| `motion` | `bouncy` (memantul) · `crisp` (cepat tegas) · `smooth` (halus) · `wobbly` (goyang tulisan tangan) · `stepped` (patah-patah ala pixel) |
+| `fonts` | `display`, `body` = Google Font names; `google` = Google Fonts URL parameter (`Font+Name:wght@600;800`, join several with `&family=`) |
+| `motion` | `bouncy` · `crisp` · `smooth` · `wobbly` (handwritten jitter) · `stepped` (pixel-style) |
 | `transition` | `wipe` · `slide` · `zoom` · `flash` · `cut` |
 | `caption` | `pill` · `box` · `glow` · `marker` · `plain` · `plain-dark` |
-| `highlight` | `marker` (stabilo) · `color` · `box` |
+| `highlight` | `marker` (highlighter) · `color` · `box` |
 | `pattern` | `dots grid swissgrid ruled stripes speedlines checker halftone scanlines pixelgrid grain finelines geometric confetti leaves stars none` |
 | `shadow` | `hard` · `brutal` · `soft` · `glow` · `none` |
-| `outline` | ketebalan garis (0 = tanpa garis) |
-| `radius` | kelengkungan sudut kartu (px) |
+| `outline` | line thickness (0 = no outlines) |
+| `radius` | card corner radius (px) |
 | `titleCase` | `none` · `uppercase` |
-| `titleSkew` | kemiringan judul dalam derajat (mis. -8) |
-| `blobs` | `true/false` gumpalan warna lembut di latar |
+| `titleSkew` | title slant in degrees (for example -8) |
+| `blobs` | `true/false` soft color blobs in the background |
 | `progress` | `true/false` progress bar |
 
-Kalau user memberi warna brand: taruh warna utama di `accent`, warna kedua di `accent2`;
-pastikan `ink` kontras dengan `bg` (teks gelap di latar terang atau sebaliknya).
+When the user gives brand colors: put the main color in `accent` and the second in `accent2`;
+make sure `ink` contrasts with `bg` (dark text on a light background or the reverse).
 
-Gaya baru permanen: tambahkan entri baru di `engine/styles.json` dengan semua kunci di atas.
+To add a permanent style, add an entry to `engine/styles.json` with all the keys above plus `name` and `bestFor`.

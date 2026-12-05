@@ -1,7 +1,22 @@
 {
   "name": "motionagentvideo",
-  "version": "1.0.0",
-  "description": "Ngobrol jadi video: prompt -> naskah -> storyboard -> video motion graphic/explainer kartun (MP4) dengan 16 gaya visual, 16 jenis scene, dan 24 template format video. Bisa ikut warna brand, font, logo, gambar, rasio, dan durasi yang diminta user.",
-  "author": { "name": "motionagentvideo" },
-  "keywords": ["video", "motion-graphics", "explainer", "shorts", "reels", "tiktok", "template", "indonesia"]
+  "version": "1.1.0",
+  "description": "Chat to video: prompt -> script -> storyboard -> motion graphics or cartoon explainer MP4. 16 visual styles, 18 scene types, 28 templates, animated 2D characters with lip-sync and dialog, and toon-shaded 3D scenes. Follows the brand colors, fonts, logo, images, ratio and length the user asks for.",
+  "author": {
+    "name": "ZuanCrisp"
+  },
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "explainer",
+    "shorts",
+    "reels",
+    "tiktok",
+    "templates",
+    "characters",
+    "lip-sync",
+    "3d"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/ZuanCrisp/Motion-Agent-Video"
 }

@@ -1,39 +1,41 @@
 # motionagentvideo
 
-Plugin Claude Code yang mengubah satu kalimat permintaan jadi video motion graphic MP4.
-Agent menulis naskah, memilih template dan gaya, menyusun scene, lalu merender videonya.
-Ada juga versi prompt untuk ChatGPT, Gemini, dan agent lain.
+A Claude Code plugin that turns one sentence into a motion graphics MP4.
+The agent writes the script, picks a template and a style, lays out the scenes and renders the video.
+Characters can walk, point and talk, two of them can hold a conversation, and some scenes can be 3D.
+There is also a prompt version for ChatGPT, Gemini and other chat agents.
 
 <p align="center">
-  <img src="docs/demo.gif" width="300" alt="Cuplikan video contoh: Kenapa langit warnanya biru?, gaya Pop Kartun">
+  <img src="docs/demo.gif" width="300" alt="Clip from the example video: How far away is the Moon?, with a waving character, a 3D Earth and Moon, and a dialog between two characters">
 </p>
 
 <p align="center">
-  Video di atas dibuat dari <a href="examples/langit-biru/spec.json">satu file spec</a>.
-  Versi lengkap 38 detik: <a href="docs/demo-langit-biru.mp4">docs/demo-langit-biru.mp4</a>
+  Made from <a href="examples/moon-trip/spec.json">one spec file</a>.
+  Full 37-second video: <a href="docs/demo-moon-trip.mp4">docs/demo-moon-trip.mp4</a>
 </p>
 
-## Dari prompt ke MP4
+## From prompt to MP4
 
-Kamu cukup bilang ke agent:
+You tell the agent:
 
 ```
-/motionagentvideo:buat short 35 detik "kenapa langit biru?", gaya kartun, handle @akunku
+/motionagentvideo:create 35-second short "how far away is the Moon?", cartoon style, a character explains it, handle @myaccount
 ```
 
-Agent lalu mengerjakan ini:
+The agent then:
 
-1. Memilih kerangka video (di contoh ini template `kenapa`: hook, mekanisme, angka kunci, mitos, bonus, penutup).
-2. Menulis naskah per scene. Naskah itu sekaligus jadi subtitle.
-3. Menyusun `spec.json`: jenis scene, durasi, teks di layar, ikon, panah, gelombang.
-4. Merender beberapa frame sebagai PNG, mengecek hasilnya, membetulkan yang tabrakan.
-5. Merender MP4 1080×1920.
+1. Picks a video outline (here the `scale` template: hook, 3D orbit, key number, 3D comparison, a short dialog, outro).
+2. Writes the script per scene. The script also becomes the captions.
+3. Writes `spec.json`: scene types, lengths, screen text, icons, characters and their actions, 3D objects and camera moves.
+4. Renders a few frames as PNGs, looks at them and fixes overlaps or anything cut off.
+5. Renders a 1080×1920 MP4.
 
-Engine-nya HTML biasa. Setiap properti visual dihitung dari waktu, jadi frame ke-500 bisa
-dirender tanpa memutar frame 1 sampai 499. Chromium headless memotret tiap frame, ffmpeg
-menggabungkannya. Di mesin uji 4 core, video 38 detik selesai dirender sekitar 31 detik.
+The engine is plain HTML, SVG and three.js. Every visual property is computed from the time,
+so frame 500 renders without playing frames 1 to 499. Headless Chromium captures each frame and
+ffmpeg joins them. On the 4-core machine used for testing, the 38.6-second sky example
+(1,158 frames) took about 30 seconds to capture, and the 37-second Moon example with two 3D scenes took about 32.
 
-## Pasang
+## Install
 
 ### Claude Code
 
@@ -45,158 +47,203 @@ menggabungkannya. Di mesin uji 4 core, video 38 detik selesai dirender sekitar 3
 /plugin install motionagentvideo@motionagentvideo-marketplace
 ```
 
-Renderer butuh Node 18+, ffmpeg, dan Chromium untuk Playwright. Jalankan sekali di folder plugin:
+The renderer needs Node 18+, ffmpeg and Chromium for Playwright. Run this once in the plugin folder:
 
 ```bash
 npm install && npx playwright install chromium
 ```
 
-Kalau belum terpasang, agent biasanya menawarkan untuk menjalankannya sendiri.
+If they are missing, the agent usually offers to run it for you.
 
-### ChatGPT, Gemini, Claude.ai, atau agent chat lain
+### ChatGPT, Gemini, Claude.ai or another chat agent
 
-Salin isi [`portable/SYSTEM_PROMPT.md`](portable/SYSTEM_PROMPT.md) ke Custom GPT, Gem, atau
-Project instructions. Agent akan membalas dengan spec JSON. Buka [`preview.html`](preview.html)
-di browser, tempel JSON-nya, klik Terapkan. Preview bisa diputar, digeser, dan diganti gayanya.
-Untuk jadi MP4 tetap perlu renderer di laptop (`node scripts/render.mjs spec.json`).
+Copy [`portable/SYSTEM_PROMPT.md`](portable/SYSTEM_PROMPT.md) into a Custom GPT, a Gem or
+Project instructions. The agent answers with a spec JSON. Open [`preview.html`](preview.html)
+in a browser, paste the JSON and press Apply. The preview plays, scrubs and switches styles.
+Turning it into an MP4 still needs the renderer on your computer (`node scripts/render.mjs spec.json`).
 
 ### Codex, Cursor, Antigravity, Gemini CLI
 
-Clone repo ini dan buka foldernya. [`AGENTS.md`](AGENTS.md) mengarahkan agent ke skill yang sama.
+Clone this repo and open the folder. [`AGENTS.md`](AGENTS.md) points the agent to the same skill.
 
-## Perintah
+## Commands
 
-| Perintah | Isinya |
+| Command | What it does |
 |---|---|
-| `/motionagentvideo:buat <prompt>` | Video lengkap dari prompt |
-| `/motionagentvideo:varian <topik>` | Tiga versi berbeda (gaya, hook, tempo) untuk dibandingkan |
-| `/motionagentvideo:gaya [brand]` | Katalog gaya, atau gaya custom dari warna dan font brand kamu |
+| `/motionagentvideo:create <prompt>` | A full video from a prompt |
+| `/motionagentvideo:variants <topic>` | Three versions (style, hook, pace) side by side |
+| `/motionagentvideo:styles [brand]` | The style catalog, or a custom style from your brand colors and fonts |
 
-Prompt biasa juga jalan, misalnya "bikinin video promo kopi susu aren buat Reels, warna brand
-coklat dan krem, ada foto produk di `produk.png`".
+Plain prompts work too, for example "make a Reels promo for my palm sugar iced latte, brand colors
+brown and cream, product photo in `product.png`".
 
-## 16 gaya visual
+## Characters, dialog and 3D
 
-![Satu scene yang sama dirender di 16 gaya](docs/galeri-gaya.png)
+![Hook with a waving character, 3D Earth and Moon, a professor pointing at a number, a 3D rocket, a dialog with speech bubbles, and an outro](docs/characters-and-3d.png)
 
-Baris atas dari kiri: `pop-kartun`, `malam-sains`, `kertas-sekolah`, `neo-brutal`, `berita-kilat`,
-`minimal-swiss`, `retro-pastel`, `arsip-sejarah`.
-Baris bawah: `cyber-neon`, `alam-teduh`, `komik-halftone`, `pixel-game`, `mewah-emas`,
-`islami-teduh`, `ceria-anak`, `sport-energi`.
-
-Setiap gaya punya palet, font, cara bergerak, transisi antar-scene, bentuk subtitle, dan pola latar
-sendiri. Gaya `pixel-game` misalnya bergerak patah-patah dan memakai font 8-bit, sedangkan
-`kertas-sekolah` sedikit bergoyang seperti tulisan tangan. Warna di spec ditulis sebagai token
-(`@accent`, `@warm`), jadi satu spec bisa langsung dirender ulang di gaya lain:
-
-```bash
-node scripts/render.mjs examples/langit-biru/spec.json --style malam-sains
-```
-
-Daftar lengkap dan panduan memilih ada di [`references/styles.md`](skills/motionagentvideo/references/styles.md).
-
-## 16 jenis scene
-
-![Scene dari video contoh langit biru](docs/scene-langit-biru.png)
-
-![Scene timeline, versus, chart, kuis, langkah, dan ranking](docs/scene-showcase.png)
-
-`hook` dan `textPunch` untuk pembuka. `illustration` adalah panggung bebas untuk ikon, emoji,
-gambar, panah, dan gelombang. `bigNumber` menghitung angka naik. `list` dan `steps` menampilkan
-poin satu per satu. `compare` dan `chart` untuk data. `timeline` untuk urutan waktu. `versus`
-untuk A lawan B. `mythFact` menampilkan kartu mitos yang berbalik jadi fakta. `quiz` punya timer
-dan jawaban. `ranking` untuk hitung mundur Top 5. Sisanya `quote`, `image` (foto dengan efek Ken
-Burns), dan `outro`.
-
-Semua layout menyesuaikan rasio. Ini spec yang sama dalam 16:9 untuk YouTube:
-
-![Scene timeline dan versus dalam format 16:9](docs/format-16x9.png)
-
-Ada 21 ikon kartun bawaan (matahari, bumi, molekul, roket, maskot kecil yang melambai, dan
-lainnya). Warnanya ikut gaya yang dipakai. Field setiap scene dijelaskan di
-[`references/spec-schema.md`](skills/motionagentvideo/references/spec-schema.md).
-
-## 24 template format
-
-Template menentukan urutan scene. Agent memilih yang paling pas, dan kamu boleh minta urutan lain.
-
-| Kelompok | Template |
-|---|---|
-| Edukasi dan fakta | kenapa, mitos-fakta, top-n, angka-gila, istilah, skala, kuis, anak |
-| Sejarah dan cerita | sejarah-singkat, misteri, biografi, plot-twist |
-| Tutorial dan tips | tutorial, resep, tips-cepat, before-after |
-| Bisnis dan promosi | promo-produk, peluncuran, perbandingan, data-laporan, event |
-| Berita dan opini | berita-60, opini, motivasi |
-
-Struktur tiap template ada di [`references/templates.md`](skills/motionagentvideo/references/templates.md).
-
-## Mengikuti permintaan kamu
-
-Default gaya dan template selalu kalah oleh permintaan user. Beberapa contoh terjemahannya ke spec:
+**Characters.** Eight 2D cartoon presets (`kai maya nadia leo sora prof max robo`), each with
+a jointed body, blinking eyes and mouth shapes. They can `walk run jump wave point talk think cheer shrug nod sit`,
+with moods from happy to surprised. They walk to a spot, turn to face where they go, and show speech bubbles.
+Hair, skin, clothes, hijab, glasses, beard, cap and coat can all be changed, so a host can look like you or your mascot:
 
 ```jsonc
-// "warna brand aku hijau tosca dan oranye, font Poppins"
+{ "character": { "base": "leo", "glasses": true, "shirt": "#2E8B57" },
+  "x": 0.2, "y": 0.8, "size": 30, "action": "point", "talk": true,
+  "walkTo": { "x": 0.35, "at": 0.5, "dur": 1.5 } }
+```
+
+**Lip-sync.** With `"talk": true` the mouth follows the scene's script text. If you add your own
+audio file (`"voFile"`, recorded or generated with any tool), the mouth follows its loudness frame by frame instead.
+
+**Dialog.** The `dialog` scene puts a cast on a stage and plays their lines one after another, each with a bubble, an action and a mood.
+
+**3D.** The `scene3d` scene renders toon-shaded objects with ink outlines: primitives (box, sphere, gem, torus, coin and more),
+ready models (earth, moon, sun, planet, tree, house, rocket, cloud) and chibi 3D characters that share the 2D presets.
+Objects spin, float, orbit or move; the camera orbits, dollies and rises; labels follow the objects.
+
+## 16 visual styles
+
+![One scene rendered in 16 styles](docs/style-gallery.png)
+
+Top row from the left: `pop-cartoon`, `night-science`, `school-notebook`, `neo-brutal`, `breaking-news`,
+`minimal-swiss`, `retro-pastel`, `history-archive`.
+Bottom row: `cyber-neon`, `calm-nature`, `comic-halftone`, `pixel-game`, `luxury-gold`,
+`islamic-serene`, `kids-play`, `sport-energy`.
+
+Each style has its own palette, fonts, way of moving, scene transition, caption shape and background pattern.
+`pixel-game` moves in steps with an 8-bit font, while `school-notebook` wobbles slightly like handwriting.
+Spec colors are written as tokens (`@accent`, `@warm`), so characters and 3D objects recolor too,
+and the same spec re-renders in another style:
+
+```bash
+node scripts/render.mjs examples/moon-trip/spec.json --style night-science
+```
+
+The full list and a guide to picking one are in [`references/styles.md`](skills/motionagentvideo/references/styles.md).
+
+## 18 scene types
+
+![Scenes from the sky example](docs/scenes-sky-blue.png)
+
+![Timeline, versus, chart, quiz, steps and ranking scenes](docs/scenes-coffee.png)
+
+`hook` and `textPunch` open a video. `illustration` is a free stage for icons, emoji, images,
+arrows, waves and characters. `bigNumber` counts a number up. `list` and `steps` reveal points one by one.
+`compare` and `chart` show data. `timeline` orders events. `versus` sets A against B. `mythFact` flips
+a myth card into a fact. `quiz` has a timer and an answer. `ranking` counts down a top 5. Then `quote`,
+`image` (photos with a Ken Burns move), `dialog`, `scene3d` and `outro`.
+
+Every layout adapts to the ratio. The sky spec in 16:9 for YouTube:
+
+![The same scenes in 16:9](docs/format-16x9.png)
+
+There are 21 built-in cartoon icons (sun, earth, molecule, rocket, a small waving mascot and more).
+They take the colors of the active style. Every field is documented in
+[`references/spec-schema.md`](skills/motionagentvideo/references/spec-schema.md).
+
+## 28 templates
+
+A template sets the scene order. The agent picks the best fit, and you can ask for another order.
+
+| Group | Templates |
+|---|---|
+| Education and facts | why, myth-fact, top-n, wild-number, what-is, scale, quiz, kids |
+| History and stories | short-history, mystery, biography, plot-twist |
+| Tutorials and tips | tutorial, recipe, quick-tips, before-after |
+| Business and promotion | product-promo, launch, a-vs-b, data-report, event |
+| News and opinion | news-60, opinion, motivation |
+| Characters and 3D | character-story, two-person-chat, explainer-3d, product-3d |
+
+The structure of each one is in [`references/templates.md`](skills/motionagentvideo/references/templates.md).
+
+## It follows your request
+
+Your request always beats the style and template defaults. A few requests and how they land in the spec:
+
+```jsonc
+// "my brand colors are teal and orange, use Poppins"
 "style": {
-  "base": "pop-kartun",
+  "base": "pop-cartoon",
   "colors": { "accent": "#FF7A00", "accent2": "#14B8A6" },
   "fonts": { "display": "Poppins", "body": "Poppins", "google": "Poppins:wght@600;800" }
 }
 
-// "tanpa subtitle"
+// "no captions"
 "captions": false
 
-// "pakai foto produk sama logo aku"
-{ "type": "image", "src": "produk.png", "frame": "polaroid", "title": "Kopi susu aren" }
-"meta": { "logo": "logo.png", "handle": "@tokokopi" }
+// "use my product photo and logo"
+{ "type": "image", "src": "product.png", "frame": "polaroid", "title": "Palm sugar iced latte" }
+"meta": { "logo": "logo.png", "handle": "@coffeeshop" }
 
-// "transisinya geser aja"
+// "just slide between scenes"
 "style": { "base": "neo-brutal", "transition": "slide" }
+
+// "a robot and a girl argue about it"
+{ "type": "dialog", "cast": [{ "id": "maya", "character": "maya" }, { "id": "robo", "character": "robo" }],
+  "lines": [{ "who": "maya", "text": "Could we drive there?" }, { "who": "robo", "text": "No road. No air.", "action": "shrug" }] }
 ```
 
-Rasio bisa 9:16, 16:9, 1:1, atau 4:5. Musik latar lewat `"audio"`. Voiceover bisa dipasang per
-scene dengan `"voFile"`, lalu `--fit-audio` membuat durasi scene mengikuti panjang suaranya.
+Ratios: 9:16, 16:9, 1:1 or 4:5. Background music goes in `"audio"`.
 
-## Render dari terminal
+## Sound
+
+The plugin makes the picture. It does not generate a voiceover, so you can use whatever you like:
+your own recording, a TTS service, or nothing and add sound later in an editor.
+If you drop audio files into the spec (`"voFile"` per scene or per dialog line), `--fit-audio` stretches
+each scene to its audio, mixes it into the MP4 and drives the lip-sync.
+
+## Rendering from the terminal
 
 ```bash
-node scripts/render.mjs spec.json                   # MP4 dengan gaya di spec
+node scripts/render.mjs spec.json                   # MP4 in the spec's style
 ```
 
 ```bash
-node scripts/render.mjs spec.json --still 1,6,12    # PNG di detik tertentu, buat ngecek
+node scripts/render.mjs spec.json --still 1,6,12    # PNGs at given seconds, for checking
 ```
 
 ```bash
-node scripts/render.mjs spec.json --style arsip-sejarah --out sejarah.mp4
+node scripts/render.mjs spec.json --style history-archive --out history.mp4
 ```
 
 ```bash
-node scripts/gallery.mjs spec.json                  # satu frame di tiap gaya, jadi satu gambar
+node scripts/gallery.mjs spec.json                  # one frame per style, tiled into one image
 ```
 
 ```bash
 node scripts/build-preview.mjs spec.json --out preview.html
 ```
 
-## Isi repo
+## Repo layout
 
 ```
-.claude-plugin/     manifest plugin dan marketplace
-commands/           /buat, /varian, /gaya
+.claude-plugin/     plugin and marketplace manifests
+commands/           /create, /variants, /styles
 skills/motionagentvideo/
-  SKILL.md          alur kerja agent
-  references/       skema spec, 24 template, 16 gaya, panduan naskah
-engine/             motion-engine.js, styles.json, player.html
+  SKILL.md          the agent's workflow
+  references/       spec schema, 28 templates, 16 styles, scripting guide
+engine/             motion-engine.js, character.js, three-scene.js, styles.json, player.html
+engine/vendor/      three.js r170 (MIT), bundled so 3D works offline
 scripts/            render.mjs, gallery.mjs, build-preview.mjs
-portable/           prompt untuk ChatGPT, Gemini, dan agent lain
-examples/           langit-biru (contoh utama), showcase-kopi (semua jenis scene)
-preview.html        preview mandiri, bisa dibuka tanpa server
+portable/           prompt for ChatGPT, Gemini and other agents
+examples/           moon-trip (characters, dialog, 3D), why-is-the-sky-blue (main 2D example),
+                    coffee-showcase (every data scene type)
+preview.html        standalone preview, opens without a server
 ```
 
-## Batasan
+To add a scene type or prop without editing the core, register it from your own script:
+`MotionAgent.registerScene(type, { build, autoDuration })` and `MotionAgent.registerProp(key, build)`.
+`engine/character.js` and `engine/three-scene.js` are both built this way.
 
-- Ini motion graphic 2D: teks, ikon, diagram, foto. Belum ada karakter yang berjalan, lip-sync, atau 3D.
-- Font diambil dari Google Fonts, jadi render pertama butuh internet.
-- Emoji tampil sesuai font emoji di sistem yang merender.
-- Voiceover tidak dibuat oleh plugin ini. Pakai file audio sendiri atau konektor TTS seperti ElevenLabs.
-- Agent bisa salah fakta. Cek angka dan klaim sebelum video diunggah.
+## Limits
+
+- Characters are 2D puppets with a fixed body plan. They do not do hand gestures beyond the listed actions, and lip-sync is mouth shapes from text or loudness, not phoneme-accurate.
+- 3D is built from simple shapes and toon shading. It does not load external 3D models (GLB, FBX) or render photoreal scenes.
+- No voiceover is generated. Bring your own audio if you want sound.
+- Fonts come from Google Fonts, so the first render needs internet.
+- Emoji look like the emoji font of the machine that renders.
+- The agent can get facts wrong. Check numbers and claims before you post.
+
+## License
+
+[MIT](LICENSE), © 2026 ZuanCrisp. The bundled three.js in `engine/vendor/` is MIT licensed by the three.js authors ([license](engine/vendor/THREE-LICENSE.txt)).

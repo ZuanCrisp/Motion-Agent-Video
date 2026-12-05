@@ -1,11 +1,13 @@
 {
   "name": "motionagentvideo-marketplace",
-  "owner": { "name": "motionagentvideo" },
+  "owner": {
+    "name": "ZuanCrisp"
+  },
   "plugins": [
     {
       "name": "motionagentvideo",
       "source": "./",
-      "description": "Prompt jadi video motion graphic / explainer kartun (MP4) dengan banyak template gaya."
+      "description": "Prompt to motion graphics or cartoon explainer video (MP4): 16 styles, 28 templates, 2D characters, dialog and 3D scenes."
     }
   ]
 }

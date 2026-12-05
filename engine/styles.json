@@ -1,0 +1,130 @@
+{
+  "pop-kartun": {
+    "name": "Pop Kartun",
+    "cocokUntuk": "explainer sains/fakta umum, edukasi, konten santai",
+    "fonts": { "display": "Fredoka", "body": "Fredoka", "google": "Fredoka:wght@500;600;700" },
+    "colors": { "bg": "#FFF3D6", "bg2": "#FFE2A0", "ink": "#1F1A33", "line": "#1F1A33", "card": "#FFFFFF", "accent": "#FF5A5F", "accent2": "#2EC4B6", "accent3": "#3A86FF", "warm": "#FFC93C", "cool": "#4D9DE0", "green": "#7BC950", "muted": "#8A7F99" },
+    "outline": 5, "radius": 34, "shadow": "hard", "pattern": "dots",
+    "motion": "bouncy", "transition": "wipe", "caption": "pill", "highlight": "marker", "titleCase": "none", "blobs": true, "progress": true
+  },
+  "malam-sains": {
+    "name": "Malam Sains",
+    "cocokUntuk": "luar angkasa, fisika, teknologi, misteri alam",
+    "fonts": { "display": "Sora", "body": "Sora", "google": "Sora:wght@400;600;800" },
+    "colors": { "bg": "#0B1026", "bg2": "#1B2250", "ink": "#EAF0FF", "line": "#EAF0FF", "card": "#151C3F", "accent": "#7CF5FF", "accent2": "#FF7AD9", "accent3": "#9D8CFF", "warm": "#FFD166", "cool": "#5AA9FF", "green": "#5EF2A0", "muted": "#8D95C2" },
+    "outline": 3, "radius": 26, "shadow": "glow", "pattern": "stars",
+    "motion": "smooth", "transition": "zoom", "caption": "glow", "highlight": "color", "titleCase": "none", "blobs": true, "progress": true
+  },
+  "kertas-sekolah": {
+    "name": "Kertas Sekolah",
+    "cocokUntuk": "tutorial, belajar, tips, rangkuman materi",
+    "fonts": { "display": "Patrick Hand", "body": "Patrick Hand", "google": "Patrick+Hand" },
+    "colors": { "bg": "#FBF8EF", "bg2": "#F1EBD9", "ink": "#2B2B2B", "line": "#2B2B2B", "card": "#FFFFFF", "accent": "#E63946", "accent2": "#1D4ED8", "accent3": "#2A9D8F", "warm": "#F4C542", "cool": "#5B8DEF", "green": "#6BBF59", "muted": "#9A948A" },
+    "outline": 4, "radius": 14, "shadow": "soft", "pattern": "ruled",
+    "motion": "wobbly", "transition": "slide", "caption": "marker", "highlight": "marker", "titleCase": "none", "blobs": false, "progress": false
+  },
+  "neo-brutal": {
+    "name": "Neo Brutal",
+    "cocokUntuk": "bisnis, produk, startup, opini tegas",
+    "fonts": { "display": "Space Grotesk", "body": "Space Grotesk", "google": "Space+Grotesk:wght@500;700" },
+    "colors": { "bg": "#F2F0E6", "bg2": "#FFE600", "ink": "#000000", "line": "#000000", "card": "#FFFFFF", "accent": "#FF4D00", "accent2": "#4D7CFE", "accent3": "#FF6AD5", "warm": "#FFE600", "cool": "#4D7CFE", "green": "#3BD16F", "muted": "#555555" },
+    "outline": 6, "radius": 6, "shadow": "brutal", "pattern": "grid",
+    "motion": "crisp", "transition": "slide", "caption": "box", "highlight": "box", "titleCase": "uppercase", "blobs": false, "progress": true
+  },
+  "berita-kilat": {
+    "name": "Berita Kilat",
+    "cocokUntuk": "berita, trending, rangkuman cepat, fakta mengejutkan",
+    "fonts": { "display": "Anton", "body": "Inter", "google": "Anton&family=Inter:wght@500;700" },
+    "colors": { "bg": "#121212", "bg2": "#D7263D", "ink": "#FFFFFF", "line": "#000000", "card": "#1E1E1E", "accent": "#FFD400", "accent2": "#D7263D", "accent3": "#00B4D8", "warm": "#FFD400", "cool": "#00B4D8", "green": "#38B000", "muted": "#9A9A9A" },
+    "outline": 0, "radius": 4, "shadow": "none", "pattern": "stripes",
+    "motion": "crisp", "transition": "wipe", "caption": "box", "highlight": "box", "titleCase": "uppercase", "blobs": false, "progress": true
+  },
+  "minimal-swiss": {
+    "name": "Minimal Swiss",
+    "cocokUntuk": "data, ekonomi, korporat, presentasi serius",
+    "fonts": { "display": "Inter", "body": "Inter", "google": "Inter:wght@400;600;800" },
+    "colors": { "bg": "#F5F5F2", "bg2": "#E8E8E3", "ink": "#111111", "line": "#111111", "card": "#FFFFFF", "accent": "#E10600", "accent2": "#111111", "accent3": "#0057FF", "warm": "#FFB000", "cool": "#0057FF", "green": "#00A86B", "muted": "#8C8C8C" },
+    "outline": 0, "radius": 0, "shadow": "none", "pattern": "swissgrid",
+    "motion": "smooth", "transition": "slide", "caption": "plain", "highlight": "color", "titleCase": "none", "blobs": false, "progress": true
+  },
+  "retro-pastel": {
+    "name": "Retro Pastel",
+    "cocokUntuk": "lifestyle, kuliner, musik, nostalgia",
+    "fonts": { "display": "Righteous", "body": "Nunito", "google": "Righteous&family=Nunito:wght@600;800" },
+    "colors": { "bg": "#FDE2E4", "bg2": "#CDEAC0", "ink": "#3D2C5C", "line": "#3D2C5C", "card": "#FFF8F0", "accent": "#FF7B9C", "accent2": "#5BC0BE", "accent3": "#A78BFA", "warm": "#FFC75F", "cool": "#7EC8E3", "green": "#8BD3A7", "muted": "#A08DB5" },
+    "outline": 4, "radius": 40, "shadow": "hard", "pattern": "checker",
+    "motion": "bouncy", "transition": "zoom", "caption": "pill", "highlight": "marker", "titleCase": "none", "blobs": true, "progress": false
+  },
+  "arsip-sejarah": {
+    "name": "Arsip Sejarah",
+    "cocokUntuk": "sejarah, kerajaan, misteri lama, biografi",
+    "fonts": { "display": "Playfair Display", "body": "Lora", "google": "Playfair+Display:wght@700;900&family=Lora:wght@500;700" },
+    "colors": { "bg": "#EFE4CC", "bg2": "#E2D2AE", "ink": "#3B2F2F", "line": "#3B2F2F", "card": "#F8F1E1", "accent": "#A23E48", "accent2": "#2F5D62", "accent3": "#B9852F", "warm": "#D9A441", "cool": "#5C8A94", "green": "#6E8B3D", "muted": "#8C7B65" },
+    "outline": 3, "radius": 8, "shadow": "soft", "pattern": "grain",
+    "motion": "smooth", "transition": "flash", "caption": "plain-dark", "highlight": "color", "titleCase": "none", "blobs": false, "progress": false
+  },
+  "cyber-neon": {
+    "name": "Cyber Neon",
+    "cocokUntuk": "gaming, AI, teknologi, hacker, masa depan",
+    "fonts": { "display": "Chakra Petch", "body": "Chakra Petch", "google": "Chakra+Petch:wght@500;700" },
+    "colors": { "bg": "#07060F", "bg2": "#15102E", "ink": "#E8E6FF", "line": "#00F0FF", "card": "#100C24", "accent": "#00F0FF", "accent2": "#FF2E97", "accent3": "#B6FF00", "warm": "#FFB800", "cool": "#00F0FF", "green": "#B6FF00", "muted": "#7B78A6" },
+    "outline": 3, "radius": 2, "shadow": "glow", "pattern": "scanlines",
+    "motion": "crisp", "transition": "flash", "caption": "glow", "highlight": "color", "titleCase": "uppercase", "blobs": true, "progress": true
+  },
+  "alam-teduh": {
+    "name": "Alam Teduh",
+    "cocokUntuk": "alam, kesehatan, lingkungan, mindfulness",
+    "fonts": { "display": "DM Serif Display", "body": "DM Sans", "google": "DM+Serif+Display&family=DM+Sans:wght@500;700" },
+    "colors": { "bg": "#EEF3E8", "bg2": "#DDE8D2", "ink": "#1F3A2D", "line": "#1F3A2D", "card": "#FFFFFF", "accent": "#E07A5F", "accent2": "#3D8361", "accent3": "#81B29A", "warm": "#F2CC8F", "cool": "#6FA8DC", "green": "#3D8361", "muted": "#7C8F80" },
+    "outline": 0, "radius": 28, "shadow": "soft", "pattern": "leaves",
+    "motion": "smooth", "transition": "zoom", "caption": "pill", "highlight": "marker", "titleCase": "none", "blobs": true, "progress": false
+  },
+  "komik-halftone": {
+    "name": "Komik Halftone",
+    "cocokUntuk": "cerita lucu, drama, aksi, 'plot twist'",
+    "fonts": { "display": "Bangers", "body": "Comic Neue", "google": "Bangers&family=Comic+Neue:wght@700" },
+    "colors": { "bg": "#FFF7E0", "bg2": "#FFD400", "ink": "#111111", "line": "#111111", "card": "#FFFFFF", "accent": "#FF3B3B", "accent2": "#1E90FF", "accent3": "#FFD400", "warm": "#FFD400", "cool": "#1E90FF", "green": "#2ECC71", "muted": "#777777" },
+    "outline": 6, "radius": 10, "shadow": "brutal", "pattern": "halftone",
+    "motion": "bouncy", "transition": "flash", "caption": "box", "highlight": "box", "titleCase": "uppercase", "blobs": false, "progress": false
+  },
+  "pixel-game": {
+    "name": "Pixel Game",
+    "cocokUntuk": "gaming, nostalgia, kuis, level-up / progres",
+    "fonts": { "display": "Press Start 2P", "body": "VT323", "google": "Press+Start+2P&family=VT323" },
+    "colors": { "bg": "#1A1C2C", "bg2": "#333C57", "ink": "#F4F4F4", "line": "#000000", "card": "#29366F", "accent": "#FFCD75", "accent2": "#38B764", "accent3": "#41A6F6", "warm": "#FFCD75", "cool": "#41A6F6", "green": "#38B764", "muted": "#94B0C2" },
+    "outline": 5, "radius": 0, "shadow": "brutal", "pattern": "pixelgrid",
+    "motion": "stepped", "transition": "wipe", "caption": "box", "highlight": "color", "titleCase": "uppercase", "blobs": false, "progress": true
+  },
+  "mewah-emas": {
+    "name": "Mewah Emas",
+    "cocokUntuk": "properti, fashion, brand premium, motivasi",
+    "fonts": { "display": "Cormorant Garamond", "body": "Montserrat", "google": "Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;700" },
+    "colors": { "bg": "#0E0E0E", "bg2": "#1C1A16", "ink": "#F5EFE6", "line": "#D4AF37", "card": "#16140F", "accent": "#D4AF37", "accent2": "#8C6D2C", "accent3": "#F5EFE6", "warm": "#D4AF37", "cool": "#9DB4C0", "green": "#9CB380", "muted": "#8A8170" },
+    "outline": 2, "radius": 2, "shadow": "none", "pattern": "finelines",
+    "motion": "smooth", "transition": "zoom", "caption": "plain", "highlight": "color", "titleCase": "none", "blobs": false, "progress": false
+  },
+  "islami-teduh": {
+    "name": "Islami Teduh",
+    "cocokUntuk": "kajian, Ramadan, kisah teladan, quote religi",
+    "fonts": { "display": "Marcellus", "body": "Nunito", "google": "Marcellus&family=Nunito:wght@600;800" },
+    "colors": { "bg": "#F3EEE3", "bg2": "#E5DCC7", "ink": "#1E4D40", "line": "#1E4D40", "card": "#FFFDF7", "accent": "#C9A227", "accent2": "#2E7D6B", "accent3": "#1E4D40", "warm": "#C9A227", "cool": "#5A9E95", "green": "#2E7D6B", "muted": "#8E8A7A" },
+    "outline": 2, "radius": 22, "shadow": "soft", "pattern": "geometric",
+    "motion": "smooth", "transition": "zoom", "caption": "plain-dark", "highlight": "color", "titleCase": "none", "blobs": false, "progress": false
+  },
+  "ceria-anak": {
+    "name": "Ceria Anak",
+    "cocokUntuk": "edukasi anak, lagu, mengenal huruf/angka/hewan",
+    "fonts": { "display": "Baloo 2", "body": "Baloo 2", "google": "Baloo+2:wght@600;800" },
+    "colors": { "bg": "#E8F7FF", "bg2": "#FFF1B8", "ink": "#253858", "line": "#253858", "card": "#FFFFFF", "accent": "#FF6B6B", "accent2": "#4ECDC4", "accent3": "#A66CFF", "warm": "#FFD93D", "cool": "#4D96FF", "green": "#6BCB77", "muted": "#8899AA" },
+    "outline": 5, "radius": 40, "shadow": "hard", "pattern": "confetti",
+    "motion": "bouncy", "transition": "zoom", "caption": "pill", "highlight": "marker", "titleCase": "none", "blobs": true, "progress": false
+  },
+  "sport-energi": {
+    "name": "Sport Energi",
+    "cocokUntuk": "olahraga, fitness, motivasi, highlight pertandingan",
+    "fonts": { "display": "Bebas Neue", "body": "Barlow", "google": "Bebas+Neue&family=Barlow:wght@600;800" },
+    "colors": { "bg": "#0D0D0D", "bg2": "#1F1F1F", "ink": "#FFFFFF", "line": "#000000", "card": "#1A1A1A", "accent": "#C6FF00", "accent2": "#FF3D00", "accent3": "#00E5FF", "warm": "#FFC400", "cool": "#00E5FF", "green": "#C6FF00", "muted": "#8A8A8A" },
+    "outline": 0, "radius": 0, "shadow": "none", "pattern": "speedlines",
+    "motion": "crisp", "transition": "slide", "caption": "box", "highlight": "box", "titleCase": "uppercase", "titleSkew": -8, "blobs": false, "progress": true
+  }
+}

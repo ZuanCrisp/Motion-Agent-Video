@@ -1,0 +1,11 @@
+{
+  "name": "motionagentvideo-marketplace",
+  "owner": { "name": "motionagentvideo" },
+  "plugins": [
+    {
+      "name": "motionagentvideo",
+      "source": "./",
+      "description": "Prompt jadi video motion graphic / explainer kartun (MP4) dengan banyak template gaya."
+    }
+  ]
+}

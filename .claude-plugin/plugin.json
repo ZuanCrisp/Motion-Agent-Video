@@ -1,0 +1,7 @@
+{
+  "name": "motionagentvideo",
+  "version": "1.0.0",
+  "description": "Ngobrol jadi video: prompt -> naskah -> storyboard -> video motion graphic/explainer kartun (MP4) dengan 16 gaya visual, 16 jenis scene, dan 24 template format video. Bisa ikut warna brand, font, logo, gambar, rasio, dan durasi yang diminta user.",
+  "author": { "name": "motionagentvideo" },
+  "keywords": ["video", "motion-graphics", "explainer", "shorts", "reels", "tiktok", "template", "indonesia"]
+}

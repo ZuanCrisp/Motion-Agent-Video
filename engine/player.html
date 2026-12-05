@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motionagentvideo · player</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  body.render { overflow: hidden; }
+  #wrap { position: relative; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<script src="motion-engine.js"></script>
+<script>
+/*
+ * Render mode: the renderer injects window.__SPEC / window.__STYLES / window.__STYLE_ID
+ * before load, then drives window.__seek(t) frame by frame.
+ * Manual mode: open player.html?spec=path/to/spec.json over http (e.g. `npx serve`).
+ */
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const spec = window.__SPEC || await (await fetch(q.get('spec'))).json();
+  const styles = window.__STYLES || await (await fetch('styles.json')).json();
+  const styleId = window.__STYLE_ID || q.get('style') || undefined;
+  document.body.classList.add('render');
+  const eng = await MotionAgent.mount(document.getElementById('stage'), spec, styles, { styleId });
+  window.__duration = eng.duration;
+  window.__fps = eng.fps;
+  window.__size = [eng.W, eng.H];
+  window.__seek = (t) => eng.seek(t);
+  eng.seek(0);
+  window.__ready = true;
+})().catch((e) => { window.__error = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>

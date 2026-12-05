@@ -1,0 +1,14 @@
+{
+  "name": "motionagentvideo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plugin AI agent: prompt -> naskah -> storyboard -> video motion graphic (MP4) dengan 16 gaya template.",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "preview": "node scripts/build-preview.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

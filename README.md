@@ -68,8 +68,7 @@ If they are missing, the agent usually offers to run it for you.
 
 ### Claude.ai chat, Claude Desktop and Cowork (upload the ZIP)
 
-1. On GitHub, press **Code > Download ZIP** (or download **Source code (zip)** from the
-   [latest release](https://github.com/ZuanCrisp/Motion-Agent-Video/releases/latest)). Do not unzip it.
+1. On GitHub, press **Code > Download ZIP**. Do not unzip it.
 2. In Claude, open **Customize > Plugins**, choose **Add > Upload plugin** and pick the ZIP.
 3. Start a new chat and ask for a video, or type the name of a template.
 
@@ -77,9 +76,9 @@ The ZIP holds `.claude-plugin/plugin.json` inside one top-level folder, which is
 expects. It leaves out `docs/` (demo videos and README images, 13 MB), so it is about 0.5 MB.
 Plugins in Claude chat need a paid plan, and the skill needs **Settings > Capabilities > Code execution and file creation** turned on.
 
-To upload it as a single skill instead (**Customize > Skills**), use `motionagentvideo-skill.zip` from the
-[latest release](https://github.com/ZuanCrisp/Motion-Agent-Video/releases/latest). A skill ZIP must contain one folder
-named after the skill, so the GitHub source ZIP does not work there. To build it yourself: `npm run pack:skill`.
+To upload it as a single skill instead (**Customize > Skills**), you need a different ZIP: a skill ZIP must contain
+one folder named after the skill (`motionagentvideo/`), so the GitHub ZIP is refused there. Build it from a clone with
+`npm run pack:skill`, which writes `motionagentvideo-skill.zip` (about 0.5 MB).
 
 In the chat sandbox Chromium and ffmpeg are usually missing, so the agent builds an HTML file that plays
 the video in any browser, and gives you the spec. The MP4 is rendered on a computer with the renderer installed.
